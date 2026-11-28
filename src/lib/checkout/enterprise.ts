@@ -5,7 +5,7 @@ import { orderDetails, orders } from '@/lib/db/schema'
 import { clearCart } from '@/lib/checkout/cart'
 import { cartPricingLines, cartStockIssues } from '@/lib/commerce/catalog'
 import { estimateDelivery } from '@/lib/commerce/delivery'
-import { buildQuote, type Quote } from '@/lib/commerce/pricing'
+import { buildQuote, toPricingCaps, type Quote } from '@/lib/commerce/pricing'
 import type { Capabilities } from '@/lib/flags/capabilities'
 
 /**
@@ -41,8 +41,19 @@ export function checkoutCapabilities(caps: Capabilities): Capabilities {
   return caps
 }
 
-export function quoteForCart(cartId: string, caps: Capabilities, shippingMethod: 'standard' | 'express', coupon?: string | null) {
-  const quote = buildQuote({ lines: cartPricingLines(cartId), caps, shippingMethod, coupon })
+export function quoteForCart(
+  cartId: string,
+  caps: Capabilities,
+  shippingMethod: 'standard' | 'express',
+  coupon?: string | null,
+  values?: Record<string, string | number | boolean | null>,
+) {
+  const quote = buildQuote({
+    lines: cartPricingLines(cartId),
+    caps: toPricingCaps(caps, values),
+    shippingMethod,
+    coupon,
+  })
   const delivery = caps.deliveryEstimates
     ? {
         standard: estimateDelivery('standard'),
@@ -59,9 +70,14 @@ const fail = (status: number, error: string, extra: Record<string, unknown> = {}
   body: { success: false, error, ...extra },
 })
 
-export function runEnterpriseCheckout(cartId: string, input: CheckoutRequest, caps: Capabilities): Result {
-  // Legacy one-button flow whenever the modern checkout is not effectively enabled.
-  const mode = caps.newCheckout ? input.mode : 'legacy'
+export function runEnterpriseCheckout(
+  cartId: string,
+  input: CheckoutRequest,
+  caps: Capabilities,
+  values?: Record<string, string | number | boolean | null>,
+): Result {
+  const modernCheckout = caps.newCheckout && !caps.legacyCheckoutPath
+  const mode = modernCheckout ? input.mode : 'legacy'
   if (mode === 'express' && !caps.expressCheckout) {
     return fail(422, 'Express checkout is not available right now. Please use the standard checkout.', { capability: 'express_checkout' })
   }
@@ -85,7 +101,7 @@ export function runEnterpriseCheckout(cartId: string, input: CheckoutRequest, ca
     return fail(422, 'Wallet payments are not available right now. Use the demo card.', { capability: 'wallet_payments' })
   }
   const coupon = mode === 'legacy' ? null : input.coupon || null
-  const { quote, delivery } = quoteForCart(cartId, caps, shippingMethod, coupon)
+  const { quote, delivery } = quoteForCart(cartId, caps, shippingMethod, coupon, values)
   if (quote.lines.length === 0) return fail(400, 'Your cart is empty.')
   if (quote.couponError) return fail(422, quote.couponError, { capability: 'coupon_codes' })
 

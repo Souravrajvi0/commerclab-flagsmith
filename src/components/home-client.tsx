@@ -2,16 +2,20 @@
 
 import Link from 'next/link'
 import { useFlagValue, FLAGS } from '@/hooks/useFlag'
-import { useCapability, useCapabilityValue } from '@/hooks/useCapability'
+import { useCapability, useCapabilityValue, useFlagProfile } from '@/hooks/useCapability'
+import { OverlapHints } from '@/components/enterprise/overlap-hints'
 
 const CATEGORIES = ['Electronics', 'Fashion', 'Home', 'Beauty', 'Sports', 'Books']
 const DEFAULT_HEADLINE = 'Good days start with great finds ✦'
 
 export function HomeClient() {
+  const profile = useFlagProfile()
   const flash = useCapability('flashSales')
   const recs = useCapability('recommendationsV2')
   const headline = useCapabilityValue('homepageHeadline', DEFAULT_HEADLINE)
-  const threshold = useFlagValue(FLAGS.shippingFreeThreshold, '75')
+  const enterpriseThreshold = useCapabilityValue('shippingThresholdFlag', '')
+  const storeThreshold = useFlagValue(FLAGS.shippingFreeThreshold, '75')
+  const threshold = profile === 'enterprise' && enterpriseThreshold ? enterpriseThreshold : storeThreshold
   const freeShip = Number(threshold) || 75
   const cta = useFlagValue(FLAGS.checkoutCtaCopy, 'Shop the catalog')
 
@@ -36,6 +40,9 @@ export function HomeClient() {
           </Link>
         </div>
         <p className="mt-6 text-sm font-medium text-emerald-700">Free shipping over ${freeShip}</p>
+        <div className="mt-4">
+          <OverlapHints surface="home" />
+        </div>
       </section>
 
       <section>

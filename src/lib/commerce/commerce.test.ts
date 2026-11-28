@@ -1,11 +1,24 @@
 import { describe, expect, it } from 'vitest'
-import { buildQuote, groupCartLines, type PricingCaps } from './pricing'
+import { buildQuote, groupCartLines, toPricingCaps, type PricingCaps } from './pricing'
+import type { Capabilities } from '@/lib/flags/capabilities'
 import { basicSearch, editDistance, smartSearch } from './search'
 import { estimateDelivery } from './delivery'
 import { CAPABILITIES, flagNamesForProfile, resolveCapabilities } from '@/lib/flags/capabilities'
 
-const OFF: PricingCaps = { discountEngine: false, couponCodes: false, expressShipping: false, loyaltyRewards: false }
-const ON: PricingCaps = { discountEngine: true, couponCodes: true, expressShipping: true, loyaltyRewards: true }
+const OFF: PricingCaps = {
+  discountEngine: false,
+  discountPercentage: false,
+  couponCodes: false,
+  expressShipping: false,
+  loyaltyRewards: false,
+}
+const ON: PricingCaps = {
+  discountEngine: true,
+  discountPercentage: false,
+  couponCodes: true,
+  expressShipping: true,
+  loyaltyRewards: true,
+}
 const lines = [
   { productId: 'p1', name: 'A', quantity: 2, priceCents: 2000, discountPct: 15 },
   { productId: 'p2', name: 'B', quantity: 1, priceCents: 1000, discountPct: 0 },
@@ -50,6 +63,26 @@ describe('buildQuote', () => {
   it('gives free standard shipping over the threshold', () => {
     const big = [{ productId: 'x', name: 'X', quantity: 1, priceCents: 9000, discountPct: 0 }]
     expect(buildQuote({ lines: big, caps: OFF }).shippingCents).toBe(0)
+  })
+
+  it('uses discount_percentage fallback when discount_engine is off', () => {
+    const q = buildQuote({
+      lines,
+      caps: { ...OFF, discountPercentage: true },
+    })
+    expect(q.productDiscountCents).toBe(200)
+    expect(q.discountDriver).toBe('discount_percentage')
+  })
+
+  it('maps shipping_threshold flag value into pricing caps', () => {
+    const base = resolveCapabilities('enterprise', {})
+    const caps = { ...base, discountEngine: false, discountPercentage: false } as Capabilities
+    const priced = toPricingCaps(caps, { shipping_threshold: '50' })
+    const q = buildQuote({
+      lines: [{ productId: 'x', name: 'X', quantity: 1, priceCents: 5100, discountPct: 0 }],
+      caps: priced,
+    })
+    expect(q.shippingCents).toBe(0)
   })
 
   it('groups duplicate cart rows', () => {

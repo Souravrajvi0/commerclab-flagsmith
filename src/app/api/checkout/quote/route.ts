@@ -12,10 +12,10 @@ export async function POST(req: Request) {
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message || 'Invalid request' }, { status: 400 })
   }
-  const { caps, source, profile } = await getServerCapabilities()
+  const { caps, source, profile, values } = await getServerCapabilities()
   const { quote, delivery } = cartId
-    ? quoteForCart(cartId, caps, parsed.data.shippingMethod, parsed.data.coupon)
-    : quoteForCart('', caps, 'standard')
+    ? quoteForCart(cartId, caps, parsed.data.shippingMethod, parsed.data.coupon, values)
+    : quoteForCart('', caps, 'standard', null, values)
   return NextResponse.json({
     profile,
     flagSource: source,

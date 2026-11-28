@@ -107,6 +107,10 @@ export const CAPABILITIES = {
   stockAwareRecommendations: { enterprise: 'stock_aware_recommendations', store: false, behaviour: 'Hide OOS from recommendation sections' },
   stockDisplayRedesign: { enterprise: 'stock_display_redesign', store: false, behaviour: 'Alternate stock line styling' },
   testFlag: { enterprise: 'test', store: false, behaviour: 'Internal test flag indicator' },
+  // Bucket-three overlap flags (co-drive or override primary capabilities on enterprise)
+  discountPercentage: { enterprise: 'discount_percentage', store: false, behaviour: 'Alternate % discount path when discount_engine is off' },
+  legacyCheckoutPath: { enterprise: 'legacy_checkout', store: false, behaviour: 'Force legacy checkout when on (overrides new_checkout UI)' },
+  shippingThresholdFlag: { enterprise: 'shipping_threshold', store: false, behaviour: 'Free-shipping threshold (overlaps shipping_free_threshold name in code)' },
 } as const satisfies Record<string, CapabilityDef>
 
 export type CapabilityId = keyof typeof CAPABILITIES

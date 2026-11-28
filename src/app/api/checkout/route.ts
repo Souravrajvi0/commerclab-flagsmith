@@ -18,6 +18,11 @@ export async function POST(req: Request) {
   }
 
   if (getFlagProfile() === 'enterprise') {
+    const { caps, source, values } = await getServerCapabilities()
+    const modernCheckout = caps.newCheckout && !caps.legacyCheckoutPath
+    if (!modernCheckout) {
+      return legacyCheckout(cartId, { skipAdvanced: true })
+    }
     const raw = await req.json().catch(() => ({}))
     const parsed = CheckoutRequest.safeParse(raw ?? {})
     if (!parsed.success) {
@@ -26,8 +31,7 @@ export async function POST(req: Request) {
         { status: 400 },
       )
     }
-    const { caps, source } = await getServerCapabilities()
-    const result = runEnterpriseCheckout(cartId, parsed.data, caps)
+    const result = runEnterpriseCheckout(cartId, parsed.data, caps, values)
     return NextResponse.json({ ...result.body, flagSource: source }, { status: result.status })
   }
 
@@ -35,7 +39,7 @@ export async function POST(req: Request) {
 }
 
 /** Original CommerceLab Store behaviour (store profile) — unchanged. */
-async function legacyCheckout(cartId: string) {
+async function legacyCheckout(cartId: string, opts?: { skipAdvanced?: boolean }) {
   const { totalCents } = getCartLines(cartId)
   if (totalCents <= 0) {
     return NextResponse.json({ success: false, error: 'Your cart is empty.' }, { status: 400 })
@@ -45,7 +49,7 @@ async function legacyCheckout(cartId: string) {
   const identityId = 'storefront-guest'
   const { enabled } = await evaluateFlagsForIdentity(envKey, identityId, {})
 
-  if (enabled[FLAGS.newCheckout]) {
+  if (!opts?.skipAdvanced && enabled[FLAGS.newCheckout]) {
     const result = await runAdvancedCheckoutPipeline({
       cartId,
       identityId,

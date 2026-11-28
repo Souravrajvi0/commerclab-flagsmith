@@ -1,17 +1,23 @@
 /** Pure, server-authoritative pricing for the simulated checkout. All amounts in cents. */
 
+import type { Capabilities } from '@/lib/flags/capabilities'
+
 export const STANDARD_SHIPPING_CENTS = 590
 export const EXPRESS_SHIPPING_CENTS = 1490
 export const FREE_SHIPPING_THRESHOLD_CENTS = 7500
 export const POINTS_PER_DOLLAR = 1
+export const DISCOUNT_PERCENTAGE_FALLBACK_PCT = 5
 
 export type ShippingMethod = 'standard' | 'express'
 
 export type PricingCaps = {
   discountEngine: boolean
+  discountPercentage: boolean
   couponCodes: boolean
   expressShipping: boolean
   loyaltyRewards: boolean
+  freeShippingThresholdCents?: number
+  discountDriver?: 'discount_engine' | 'discount_percentage' | 'none'
 }
 
 export type CouponDef =
@@ -38,7 +44,28 @@ export type QuoteLine = PricingInputLine & {
   lineCents: number
 }
 
+export function toPricingCaps(
+  caps: Capabilities,
+  values?: Record<string, string | number | boolean | null>,
+): PricingCaps {
+  const thresholdRaw = values?.shipping_threshold ?? values?.shipping_free_threshold
+  let freeShippingThresholdCents: number | undefined
+  if (thresholdRaw != null && `${thresholdRaw}`.trim() !== '') {
+    const dollars = Number(thresholdRaw)
+    if (!Number.isNaN(dollars) && dollars > 0) freeShippingThresholdCents = Math.round(dollars * 100)
+  }
+  return {
+    discountEngine: caps.discountEngine,
+    discountPercentage: caps.discountPercentage,
+    couponCodes: caps.couponCodes,
+    expressShipping: caps.expressShipping,
+    loyaltyRewards: caps.loyaltyRewards,
+    freeShippingThresholdCents,
+  }
+}
+
 export type Quote = {
+  discountDriver?: 'discount_engine' | 'discount_percentage'
   lines: QuoteLine[]
   itemCount: number
   subtotalListCents: number
@@ -62,9 +89,17 @@ export function buildQuote(input: {
   coupon?: string | null
 }): Quote {
   const { caps } = input
+  let discountDriver: PricingCaps['discountDriver'] = 'none'
   const lines: QuoteLine[] = input.lines.map((l) => {
     const lineListCents = l.priceCents * l.quantity
-    const pct = caps.discountEngine && l.discountPct && l.discountPct > 0 ? l.discountPct : 0
+    let pct = 0
+    if (caps.discountEngine && l.discountPct && l.discountPct > 0) {
+      pct = l.discountPct
+      discountDriver = 'discount_engine'
+    } else if (caps.discountPercentage && l.discountPct && l.discountPct > 0) {
+      pct = DISCOUNT_PERCENTAGE_FALLBACK_PCT
+      discountDriver = 'discount_percentage'
+    }
     const lineDiscountCents = Math.round((lineListCents * pct) / 100)
     return { ...l, lineListCents, lineDiscountCents, lineCents: lineListCents - lineDiscountCents }
   })
@@ -92,10 +127,11 @@ export function buildQuote(input: {
     shippingError = 'Express shipping is currently unavailable.'
   }
   const merchandise = subtotalCents - couponDiscountCents
+  const freeThreshold = caps.freeShippingThresholdCents ?? FREE_SHIPPING_THRESHOLD_CENTS
   let shippingCents =
     shippingMethod === 'express'
       ? EXPRESS_SHIPPING_CENTS
-      : merchandise >= FREE_SHIPPING_THRESHOLD_CENTS || coupon?.kind === 'free_shipping'
+      : merchandise >= freeThreshold || coupon?.kind === 'free_shipping'
         ? 0
         : STANDARD_SHIPPING_CENTS
   if (lines.length === 0) shippingCents = 0
@@ -104,6 +140,7 @@ export function buildQuote(input: {
   const loyaltyPoints = caps.loyaltyRewards ? Math.floor(merchandise / 100) * POINTS_PER_DOLLAR : 0
 
   return {
+    ...(discountDriver !== 'none' ? { discountDriver } : {}),
     lines,
     itemCount: sum(lines.map((l) => l.quantity)),
     subtotalListCents,
