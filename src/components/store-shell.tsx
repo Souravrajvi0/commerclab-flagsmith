@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { PremiumSupport } from './premium-support'
-import { useCapability } from '@/hooks/useCapability'
+import { useCapability, useFlagProfile } from '@/hooks/useCapability'
 
 const NAV = [
   { href: '/', label: 'Home' },
@@ -14,6 +14,7 @@ const NAV = [
 
 export function StoreShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
+  const profile = useFlagProfile()
   const premium = useCapability('premiumSupport')
 
   return (
@@ -27,11 +28,19 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
             <div>
               <p className="text-base font-semibold tracking-tight text-stone-900">
                 CommerceLab
-                <span className="ms-2 rounded-md bg-violet-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-violet-800">
-                  Enterprise
-                </span>
+                {profile === 'enterprise' ? (
+                  <span className="ms-2 rounded-md bg-violet-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-violet-800">
+                    Enterprise
+                  </span>
+                ) : (
+                  <span className="ms-2 rounded-md bg-sky-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-sky-800">
+                    Store
+                  </span>
+                )}
               </p>
-              <p className="text-[11px] text-stone-500">80-flag demo · Flags drive checkout & catalog</p>
+              <p className="text-[11px] text-stone-500">
+                {profile === 'enterprise' ? '80-flag demo · port 3001' : 'Legacy Store project · port 3000'}
+              </p>
             </div>
           </Link>
           <nav className="flex flex-wrap items-center gap-1 text-sm">

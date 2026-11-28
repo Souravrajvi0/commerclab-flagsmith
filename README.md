@@ -1,33 +1,58 @@
 # CommerceLab Ultimate
 
-E-commerce demo storefront wired to **CommerceLab Enterprise** (80-feature Flag Atlas dataset) and a
-six-stage checkout workflow driven by effective Flagsmith flags.
+E-commerce demo storefront with **dual Flagsmith wiring** for side-by-side comparison:
+
+| Port | Profile | Flagsmith project | Environment |
+|------|---------|-------------------|-------------|
+| **3000** | `store` | CommerceLab Store | Development |
+| **3001** | `enterprise` | CommerceLab Enterprise | Development |
+
+Same Next.js build; profile and client environment key are read at request time (`COMMERCELAB_FLAG_PROFILE`).
 
 ## Quick start (this VM)
 
 ```bash
 git clone https://github.com/Souravrajvi0/commerclab-flagsmith.git
 cd commerclab-flagsmith
-cp .env.example .env.local   # set FLAGSMITH_ENVIRONMENT_KEY to Enterprise / Development
+cp .env.example .env.local          # store defaults (port 3000)
+cp .env.enterprise.local .env.enterprise.local.example  # reference for 3001
 npm run seed
 npm run build
-npm start   # port 3000
 ```
 
-**Browser (port 80 already open in EC2):**
+**Run both demos:**
 
-- Storefront: `http://YOUR_PUBLIC_IP/` (or `NEXT_PUBLIC_BASE_PATH` if set)
-- Flagsmith UI: `http://YOUR_PUBLIC_IP/` or nip.io host — **CommerceLab Enterprise** project
+```bash
+# Store (port 3000) — uses .env.local
+npm run start -- -p 3000
+
+# Enterprise (port 3001) — enterprise env overrides
+set -a && source .env.local && source .env.enterprise.local && set +a && npm run start -- -p 3001
+```
+
+**Browser** (`YOUR_PUBLIC_IP` e.g. `3.107.45.77`):
+
+- Store: `http://YOUR_PUBLIC_IP:3000/`
+- Enterprise: `http://YOUR_PUBLIC_IP:3001/`
+- Flagsmith admin: nip.io host or `:8000`
 
 Login: `demo@flagsmith.local` / `DemoPass123!`
 
-## Flagsmith
+Keys for this installation also live in `~/flagsmith-validate/.env` (Store) and provisioning output / `.env.enterprise.local` (Enterprise).
 
-Provision and verify the Enterprise project with the toolkit in [`commercelab-enterprise/`](commercelab-enterprise/README.md).
-The legacy **CommerceLab Store** Flagsmith project is no longer used by this app (its thirteen feature
-definitions were copied into Enterprise Development). Store snapshots remain read-only for demos.
+## What differs between profiles
 
-Set `FLAGSMITH_ENVIRONMENT_KEY` in `.env.local` to the **CommerceLab Enterprise / Development** client key.
+Capability mapping is in `src/lib/flags/capabilities.ts`. Examples:
+
+- **Flash sales:** Store uses `flash_sale_mode`; Enterprise uses `flash_sales` (plus extra catalog/checkout integrations on Enterprise).
+- **Checkout:** Enterprise multi-step checkout when `new_checkout` is on; Store may use legacy checkout when profile is `store` and the flag is off.
+- **Catalog:** Enterprise exposes smart search, category tiles, redesigned cards when those flags are enabled.
+
+## CommerceLab Enterprise toolkit
+
+Manifest-driven provisioning, verification and the 80-feature dataset: [`commercelab-enterprise/`](commercelab-enterprise/README.md).
+
+Store flags were copied into Enterprise via `commercelab-enterprise/scripts/copy_store_flags.py` (historical); both projects remain in Flagsmith for demos.
 
 ## Tests
 
@@ -37,9 +62,7 @@ npm run test
 
 ## Docs
 
-- `commercelab-enterprise/README.md` — provisioning, verification, manifests
-- `VM_AGENT_INSTRUCTIONS.md` — full VM agent runbook
-- `FLAGSMITH_SETUP.md` — historical Store setup (superseded for the storefront)
-- `FEATURE_DEPENDENCY_CATALOG.md`
+- `commercelab-enterprise/README.md`
+- `VM_AGENT_INSTRUCTIONS.md`
+- `FLAGSMITH_SETUP.md`
 - `DEMO_SCENARIOS.md`
-- `ARCHITECTURE.md`

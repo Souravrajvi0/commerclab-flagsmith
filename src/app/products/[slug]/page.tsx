@@ -16,7 +16,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   const { slug } = await params
   const row = db.select().from(products).where(eq(products.slug, slug)).get()
   if (!row) notFound()
-  const { caps } = await getServerCapabilities()
+  const { caps, profile } = await getServerCapabilities()
   const price = row.priceCents / 100
   const sale = caps.salePriceDisplay && row.discountPct ? price * (1 - row.discountPct / 100) : null
   const low = caps.lowStockAlerts && row.stock > 0 && row.stock <= LOW_STOCK_THRESHOLD
@@ -74,7 +74,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
               Add to cart
             </button>
           </form>
-          {!caps.discountEngine && row.discountPct ? (
+          {profile === 'enterprise' && !caps.discountEngine && row.discountPct ? (
             <p className="text-xs text-stone-400">Promotional pricing is currently not applied.</p>
           ) : null}
         </div>
