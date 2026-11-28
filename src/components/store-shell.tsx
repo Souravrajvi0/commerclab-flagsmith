@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { PremiumSupport } from './premium-support'
+import { EnterpriseGlobalChrome } from './enterprise/global-chrome'
 import { useCapability, useFlagProfile } from '@/hooks/useCapability'
 
 const NAV = [
@@ -19,6 +20,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen text-stone-800">
+      <EnterpriseGlobalChrome />
       <header className="sticky top-0 z-40 border-b border-stone-200/80 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
           <Link href="/" className="flex items-center gap-3">

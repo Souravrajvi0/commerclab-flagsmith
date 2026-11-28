@@ -2,25 +2,22 @@
 
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import type { Capabilities } from '@/lib/flags/capabilities'
+import {
+  CheckoutAddressValidationHint,
+  CheckoutGroupOneChrome,
+  CheckoutOrderSummaryExtra,
+  CheckoutPaymentExtras,
+  CheckoutShippingExtras,
+  OrderConfirmationExtras,
+  checkoutPrimaryButtonClass,
+} from '@/components/enterprise/checkout-group-one'
 
 /**
  * Enterprise checkout (simulated). Every option shown here comes from the server's effective
  * capability evaluation (/api/checkout/quote) and is re-validated by /api/checkout.
  * No real payment is processed and no card data is collected.
  */
-
-type Caps = {
-  newCheckout: boolean
-  expressCheckout: boolean
-  walletPayments: boolean
-  paymentRetry: boolean
-  discountEngine: boolean
-  couponCodes: boolean
-  expressShipping: boolean
-  deliveryEstimates: boolean
-  loyaltyRewards: boolean
-  checkoutProgressIndicator: boolean
-}
 
 type Quote = {
   lines: { productId: string; name: string; quantity: number; lineCents: number; lineListCents: number; lineDiscountCents: number }[]
@@ -39,7 +36,7 @@ type Quote = {
 
 type Estimate = { label: string }
 type QuoteResponse = {
-  capabilities: Caps
+  capabilities: Capabilities
   quote: Quote
   delivery: { standard: Estimate; express: Estimate | null } | null
   flagSource: 'flagsmith' | 'fallback'
@@ -77,6 +74,10 @@ export function EnterpriseCheckout() {
   const [decline, setDecline] = useState<Decline | null>(null)
   const [placed, setPlaced] = useState<Placed | null>(null)
   const [locked, setLocked] = useState(false)
+  const [installment, setInstallment] = useState<'full' | '3'>('full')
+  const [trustDevice, setTrustDevice] = useState(false)
+  const [redeemPoints, setRedeemPoints] = useState(false)
+  const [shipDemo, setShipDemo] = useState<'standard' | 'express' | 'same_day'>('standard')
 
   const loadQuote = useCallback(async () => {
     try {
@@ -186,6 +187,7 @@ export function EnterpriseCheckout() {
             </p>
           )}
         </div>
+        <OrderConfirmationExtras caps={caps!} orderId={placed.orderId} />
         <Link href="/products" className="btn-primary inline-flex">
           Continue shopping
         </Link>
@@ -225,6 +227,7 @@ export function EnterpriseCheckout() {
       {quote.coupon && <Row testId="summary-coupon" label={`Coupon ${quote.coupon.code}`} value={quote.couponDiscountCents ? `−${money(quote.couponDiscountCents)}` : quote.coupon.label} green />}
       <Row label={`Shipping (${quote.shippingMethod})`} value={quote.shippingCents ? money(quote.shippingCents) : 'Free'} />
       <Row label="Total" value={money(quote.totalCents)} bold />
+      {caps.checkoutOrderSummary && <CheckoutOrderSummaryExtra />}
       {caps.loyaltyRewards && quote.loyaltyPoints > 0 && (
         <p data-testid="summary-points" className="pt-1 text-xs font-medium text-violet-700">
           You&apos;ll earn {quote.loyaltyPoints} reward points with this order.
@@ -264,6 +267,8 @@ export function EnterpriseCheckout() {
         <h1 className="text-3xl font-bold text-stone-900">Checkout</h1>
         <p className="mt-1 text-sm text-stone-500">Demonstration checkout — no real payment is taken.</p>
       </div>
+
+      <CheckoutGroupOneChrome caps={caps} quoteTotalCents={quote.totalCents} />
 
       {caps.checkoutProgressIndicator && (
         <ol data-testid="checkout-progress" className="flex flex-wrap gap-2">
@@ -318,6 +323,7 @@ export function EnterpriseCheckout() {
                 <input aria-label="City" placeholder="City" className={input} value={address.city} onChange={(e) => setAddress({ ...address, city: e.target.value })} />
                 <input aria-label="Postcode" placeholder="Postcode" className={input} value={address.postcode} onChange={(e) => setAddress({ ...address, postcode: e.target.value })} />
               </div>
+              <CheckoutAddressValidationHint caps={caps} field="Address" />
             </Section>
           )}
 
@@ -337,6 +343,7 @@ export function EnterpriseCheckout() {
                   Express shipping is currently unavailable.
                 </p>
               )}
+              <CheckoutShippingExtras caps={caps} shippingMethod={shipDemo} setShippingMethod={setShipDemo} />
               {quote.shippingError && <Alert>{quote.shippingError}</Alert>}
             </div>
           </Section>
@@ -353,6 +360,17 @@ export function EnterpriseCheckout() {
               ) : (
                 <p data-testid="wallet-unavailable" className="rounded-lg bg-stone-50 px-3 py-2 text-xs text-stone-500">Wallet payments are not available.</p>
               )}
+              <CheckoutPaymentExtras
+                caps={caps}
+                quoteTotalCents={quote.totalCents}
+                btnClass="btn-primary"
+                installment={installment}
+                setInstallment={setInstallment}
+                redeemPoints={redeemPoints}
+                setRedeemPoints={setRedeemPoints}
+                trustDevice={trustDevice}
+                onTrustDevice={setTrustDevice}
+              />
               <label className="mt-3 flex items-center gap-2 text-xs text-stone-600">
                 Demo payment outcome:
                 <select data-testid="payment-outcome" value={outcome} onChange={(e) => setOutcome(e.target.value as 'approve' | 'decline')} className="rounded border border-stone-200 px-2 py-1">
@@ -394,7 +412,13 @@ export function EnterpriseCheckout() {
           {error && <Alert>{error}</Alert>}
 
           {!locked && !decline?.retryable && (
-            <button type="button" data-testid="place-order" onClick={() => submit()} disabled={busy} className="btn-primary w-full disabled:opacity-50 sm:w-auto">
+            <button
+              type="button"
+              data-testid="place-order"
+              onClick={() => submit()}
+              disabled={busy}
+              className={checkoutPrimaryButtonClass(caps, 'btn-primary w-full disabled:opacity-50 sm:w-auto')}
+            >
               {busy ? 'Processing…' : mode === 'express' ? '⚡ Pay now' : 'Place order'}
             </button>
           )}

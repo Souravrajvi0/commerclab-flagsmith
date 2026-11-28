@@ -3,6 +3,7 @@ import { ProductsToolbarSuspense } from '@/components/products-toolbar-suspense'
 import { allProducts, categoryCounts } from '@/lib/commerce/catalog'
 import { basicSearch, smartSearch } from '@/lib/commerce/search'
 import { getServerCapabilities } from '@/lib/flagsmith/server-capabilities'
+import { PersonalizedSearchNote, PromotedProductsRow } from '@/components/enterprise/product-surfaces'
 
 export const dynamic = 'force-dynamic'
 
@@ -40,7 +41,9 @@ export default async function ProductsPage({
             {searchNote}
           </p>
         )}
+        <PersonalizedSearchNote caps={caps} />
       </header>
+      <PromotedProductsRow caps={caps} names={rows.slice(0, 5).map((p) => p.name)} />
       <ProductsToolbarSuspense
         categories={CATEGORIES}
         activeCategory={category}

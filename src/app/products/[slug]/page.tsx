@@ -9,6 +9,7 @@ import { LOW_STOCK_THRESHOLD, recommendationsFor } from '@/lib/commerce/catalog'
 import { estimateDelivery } from '@/lib/commerce/delivery'
 import { isLocalSvg, productImageSrc } from '@/lib/commerce/images'
 import { getServerCapabilities } from '@/lib/flagsmith/server-capabilities'
+import { ProductDetailGroupOne } from '@/components/enterprise/product-surfaces'
 
 export const dynamic = 'force-dynamic'
 
@@ -68,6 +69,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
               )}
             </div>
           )}
+          <ProductDetailGroupOne caps={caps} row={row} />
           <form action="/api/cart" method="post" className="pt-2">
             <input type="hidden" name="productId" value={row.id} />
             <button type="submit" className="btn-primary w-full sm:w-auto">

@@ -100,8 +100,10 @@ describe('capabilities', () => {
     expect(caps.realTimeStock).toBe(false)
     expect(Object.values(resolveCapabilities('enterprise', {})).every((v) => v === false)).toBe(true)
   })
-  it('enterprise profile references 19 distinct flags', () => {
-    expect(flagNamesForProfile('enterprise')).toHaveLength(19)
-    expect(Object.keys(CAPABILITIES)).toHaveLength(20) // salePriceDisplay shares discount_engine
+  it('enterprise profile references storefront capability flags', () => {
+    const names = flagNamesForProfile('enterprise')
+    expect(names.length).toBeGreaterThanOrEqual(19)
+    expect(new Set(names).size).toBe(names.length)
+    expect(Object.keys(CAPABILITIES).length).toBeGreaterThanOrEqual(60)
   })
 })

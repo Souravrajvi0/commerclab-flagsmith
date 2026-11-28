@@ -24,6 +24,7 @@ export type CardDisplay = {
   stockCount?: boolean // real_time_stock
   lowStock?: boolean // low_stock_alerts
   lowStockThreshold?: number
+  inventoryBadges?: boolean // inventory_badges
 }
 
 const LEGACY_DISPLAY: CardDisplay = { salePrice: true, lowStock: true, lowStockThreshold: 10 }
@@ -41,6 +42,13 @@ export function ProductCard({ product, display = LEGACY_DISPLAY }: { product: Pr
   const low = Boolean(display.lowStock) && product.stock > 0 && product.stock <= threshold
   const img = productImageSrc(product.imageUrl)
 
+  const badge =
+    display.inventoryBadges && (
+      <span data-testid="inventory-badge" className="absolute left-2 top-2 z-10 rounded bg-indigo-600 px-2 py-0.5 text-[10px] font-bold uppercase text-white">
+        {product.reviewCount > 50 ? 'Popular' : 'New'}
+      </span>
+    )
+
   if (display.redesign) {
     return (
       <div
@@ -48,6 +56,7 @@ export function ProductCard({ product, display = LEGACY_DISPLAY }: { product: Pr
         className="group flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm transition hover:shadow-lg"
       >
         <Link href={`/products/${product.slug}`} className="relative block aspect-square w-full overflow-hidden bg-stone-100">
+          {badge}
           <Image src={img} alt={product.name} fill unoptimized={isLocalSvg(product.imageUrl)} className="object-cover transition duration-500 group-hover:scale-105" sizes="(max-width: 640px) 100vw, 33vw" />
           {sale && (
             <span className="absolute right-3 top-3 rounded-full bg-rose-500 px-2.5 py-1 text-[11px] font-bold text-white">
@@ -92,6 +101,7 @@ export function ProductCard({ product, display = LEGACY_DISPLAY }: { product: Pr
       className="group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-md shadow-stone-200/40 transition hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-lg hover:shadow-sky-100/60"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-stone-100">
+        {badge}
         <Image
           src={img}
           alt={product.name}
@@ -135,6 +145,7 @@ export function cardDisplayFrom(caps: {
   salePriceDisplay: boolean
   realTimeStock: boolean
   lowStockAlerts: boolean
+  inventoryBadges?: boolean
 }): CardDisplay {
   return {
     redesign: caps.productCardRedesign,
@@ -142,5 +153,6 @@ export function cardDisplayFrom(caps: {
     stockCount: caps.realTimeStock,
     lowStock: caps.lowStockAlerts,
     lowStockThreshold: 8,
+    inventoryBadges: caps.inventoryBadges,
   }
 }

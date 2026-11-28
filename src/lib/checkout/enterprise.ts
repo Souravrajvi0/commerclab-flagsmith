@@ -36,20 +36,9 @@ export const QuoteRequest = z.object({
   coupon: text(40).optional().nullable(),
 })
 
-/** The capability subset the checkout UI needs (all already effective/prerequisite-aware). */
-export function checkoutCapabilities(caps: Capabilities) {
-  return {
-    newCheckout: caps.newCheckout,
-    expressCheckout: caps.expressCheckout,
-    walletPayments: caps.walletPayments,
-    paymentRetry: caps.paymentRetry,
-    discountEngine: caps.discountEngine,
-    couponCodes: caps.couponCodes,
-    expressShipping: caps.expressShipping,
-    deliveryEstimates: caps.deliveryEstimates,
-    loyaltyRewards: caps.loyaltyRewards,
-    checkoutProgressIndicator: caps.checkoutProgressIndicator,
-  }
+/** Full effective capabilities for checkout UI (includes group-one surfaces). */
+export function checkoutCapabilities(caps: Capabilities): Capabilities {
+  return caps
 }
 
 export function quoteForCart(cartId: string, caps: Capabilities, shippingMethod: 'standard' | 'express', coupon?: string | null) {
