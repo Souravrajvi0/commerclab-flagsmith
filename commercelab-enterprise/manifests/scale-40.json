@@ -1,0 +1,504 @@
+{
+  "schema_version": 1,
+  "project": "CommerceLab Scale 40",
+  "protected_projects": [
+    "CommerceLab Store",
+    "CommerceLab Enterprise"
+  ],
+  "fixture": true,
+  "environments": [
+    {
+      "key": "development",
+      "name": "Development",
+      "file": "scale-40.development.json"
+    }
+  ],
+  "domains": [
+    "payments",
+    "checkout",
+    "inventory",
+    "shipping"
+  ],
+  "roles": [
+    "foundation",
+    "dependent",
+    "independent"
+  ],
+  "implementations": [
+    "storefront-live",
+    "simulated-demo"
+  ],
+  "extra_tag_vocabulary": [
+    "critical-infrastructure",
+    "experimental",
+    "customer-facing",
+    "internal-capability"
+  ],
+  "targets": {
+    "features": 40,
+    "per_domain": 10,
+    "per_domain_roles": {
+      "foundation": 2,
+      "dependent": 6,
+      "independent": 2
+    },
+    "foundation": 8,
+    "dependent": 24,
+    "independent": 8,
+    "development_relationships": 52
+  },
+  "features": [
+    {
+      "name": "s40_payments_core",
+      "domain": "payments",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Core payments platform capability. Synthetic medium stress-test foundation."
+    },
+    {
+      "name": "s40_payments_data_platform",
+      "domain": "payments",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "payments data and integration platform. Synthetic medium stress-test foundation."
+    },
+    {
+      "name": "s40_checkout_core",
+      "domain": "checkout",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Core checkout platform capability. Synthetic medium stress-test foundation."
+    },
+    {
+      "name": "s40_checkout_data_platform",
+      "domain": "checkout",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "checkout data and integration platform. Synthetic medium stress-test foundation."
+    },
+    {
+      "name": "s40_inventory_core",
+      "domain": "inventory",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Core inventory platform capability. Synthetic medium stress-test foundation."
+    },
+    {
+      "name": "s40_inventory_data_platform",
+      "domain": "inventory",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "inventory data and integration platform. Synthetic medium stress-test foundation."
+    },
+    {
+      "name": "s40_shipping_core",
+      "domain": "shipping",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Core shipping platform capability. Synthetic medium stress-test foundation."
+    },
+    {
+      "name": "s40_shipping_data_platform",
+      "domain": "shipping",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "shipping data and integration platform. Synthetic medium stress-test foundation."
+    },
+    {
+      "name": "s40_payments_automation",
+      "domain": "payments",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s40_payments_core",
+        "s40_payments_data_platform"
+      ],
+      "description": "Automated payments workflows. Synthetic medium stress-test dependent."
+    },
+    {
+      "name": "s40_payments_insights",
+      "domain": "payments",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s40_payments_core",
+        "s40_payments_data_platform",
+        "s40_inventory_core"
+      ],
+      "description": "payments insights and reporting. Synthetic medium stress-test dependent."
+    },
+    {
+      "name": "s40_payments_self_service",
+      "domain": "payments",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s40_payments_core",
+        "s40_payments_data_platform"
+      ],
+      "description": "Customer self-service for payments. Synthetic medium stress-test dependent."
+    },
+    {
+      "name": "s40_payments_notifications",
+      "domain": "payments",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s40_payments_core",
+        "s40_payments_data_platform"
+      ],
+      "description": "payments event notifications. Synthetic medium stress-test dependent."
+    },
+    {
+      "name": "s40_payments_api_v2",
+      "domain": "payments",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s40_payments_core",
+        "s40_payments_data_platform",
+        "s40_inventory_core"
+      ],
+      "description": "Public API v2 for payments. Synthetic medium stress-test dependent."
+    },
+    {
+      "name": "s40_payments_bulk_actions",
+      "domain": "payments",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s40_payments_data_platform"
+      ],
+      "description": "Bulk operations for payments. Synthetic medium stress-test dependent."
+    },
+    {
+      "name": "s40_payments_ui_refresh",
+      "domain": "payments",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Visual refresh of payments screens. Synthetic medium stress-test independent."
+    },
+    {
+      "name": "s40_payments_help_content",
+      "domain": "payments",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Help content for payments. Synthetic medium stress-test independent."
+    },
+    {
+      "name": "s40_checkout_automation",
+      "domain": "checkout",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s40_checkout_core",
+        "s40_checkout_data_platform"
+      ],
+      "description": "Automated checkout workflows. Synthetic medium stress-test dependent."
+    },
+    {
+      "name": "s40_checkout_insights",
+      "domain": "checkout",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s40_checkout_core",
+        "s40_checkout_data_platform",
+        "s40_shipping_core"
+      ],
+      "description": "checkout insights and reporting. Synthetic medium stress-test dependent."
+    },
+    {
+      "name": "s40_checkout_self_service",
+      "domain": "checkout",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s40_checkout_core",
+        "s40_checkout_data_platform"
+      ],
+      "description": "Customer self-service for checkout. Synthetic medium stress-test dependent."
+    },
+    {
+      "name": "s40_checkout_notifications",
+      "domain": "checkout",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s40_checkout_core",
+        "s40_checkout_data_platform"
+      ],
+      "description": "checkout event notifications. Synthetic medium stress-test dependent."
+    },
+    {
+      "name": "s40_checkout_api_v2",
+      "domain": "checkout",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s40_checkout_core",
+        "s40_checkout_data_platform",
+        "s40_shipping_core"
+      ],
+      "description": "Public API v2 for checkout. Synthetic medium stress-test dependent."
+    },
+    {
+      "name": "s40_checkout_bulk_actions",
+      "domain": "checkout",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s40_checkout_data_platform"
+      ],
+      "description": "Bulk operations for checkout. Synthetic medium stress-test dependent."
+    },
+    {
+      "name": "s40_checkout_ui_refresh",
+      "domain": "checkout",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Visual refresh of checkout screens. Synthetic medium stress-test independent."
+    },
+    {
+      "name": "s40_checkout_help_content",
+      "domain": "checkout",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Help content for checkout. Synthetic medium stress-test independent."
+    },
+    {
+      "name": "s40_inventory_automation",
+      "domain": "inventory",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s40_inventory_core",
+        "s40_inventory_data_platform"
+      ],
+      "description": "Automated inventory workflows. Synthetic medium stress-test dependent."
+    },
+    {
+      "name": "s40_inventory_insights",
+      "domain": "inventory",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s40_inventory_core",
+        "s40_inventory_data_platform",
+        "s40_payments_core"
+      ],
+      "description": "inventory insights and reporting. Synthetic medium stress-test dependent."
+    },
+    {
+      "name": "s40_inventory_self_service",
+      "domain": "inventory",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s40_inventory_core",
+        "s40_inventory_data_platform"
+      ],
+      "description": "Customer self-service for inventory. Synthetic medium stress-test dependent."
+    },
+    {
+      "name": "s40_inventory_notifications",
+      "domain": "inventory",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s40_inventory_core",
+        "s40_inventory_data_platform"
+      ],
+      "description": "inventory event notifications. Synthetic medium stress-test dependent."
+    },
+    {
+      "name": "s40_inventory_api_v2",
+      "domain": "inventory",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s40_inventory_core",
+        "s40_inventory_data_platform",
+        "s40_payments_core"
+      ],
+      "description": "Public API v2 for inventory. Synthetic medium stress-test dependent."
+    },
+    {
+      "name": "s40_inventory_bulk_actions",
+      "domain": "inventory",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s40_inventory_data_platform"
+      ],
+      "description": "Bulk operations for inventory. Synthetic medium stress-test dependent."
+    },
+    {
+      "name": "s40_inventory_ui_refresh",
+      "domain": "inventory",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Visual refresh of inventory screens. Synthetic medium stress-test independent."
+    },
+    {
+      "name": "s40_inventory_help_content",
+      "domain": "inventory",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Help content for inventory. Synthetic medium stress-test independent."
+    },
+    {
+      "name": "s40_shipping_automation",
+      "domain": "shipping",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s40_shipping_core",
+        "s40_shipping_data_platform"
+      ],
+      "description": "Automated shipping workflows. Synthetic medium stress-test dependent."
+    },
+    {
+      "name": "s40_shipping_insights",
+      "domain": "shipping",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s40_shipping_core",
+        "s40_shipping_data_platform",
+        "s40_checkout_core"
+      ],
+      "description": "shipping insights and reporting. Synthetic medium stress-test dependent."
+    },
+    {
+      "name": "s40_shipping_self_service",
+      "domain": "shipping",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s40_shipping_core",
+        "s40_shipping_data_platform"
+      ],
+      "description": "Customer self-service for shipping. Synthetic medium stress-test dependent."
+    },
+    {
+      "name": "s40_shipping_notifications",
+      "domain": "shipping",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s40_shipping_core",
+        "s40_shipping_data_platform"
+      ],
+      "description": "shipping event notifications. Synthetic medium stress-test dependent."
+    },
+    {
+      "name": "s40_shipping_api_v2",
+      "domain": "shipping",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s40_shipping_core",
+        "s40_shipping_data_platform",
+        "s40_checkout_core"
+      ],
+      "description": "Public API v2 for shipping. Synthetic medium stress-test dependent."
+    },
+    {
+      "name": "s40_shipping_bulk_actions",
+      "domain": "shipping",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s40_shipping_data_platform"
+      ],
+      "description": "Bulk operations for shipping. Synthetic medium stress-test dependent."
+    },
+    {
+      "name": "s40_shipping_ui_refresh",
+      "domain": "shipping",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Visual refresh of shipping screens. Synthetic medium stress-test independent."
+    },
+    {
+      "name": "s40_shipping_help_content",
+      "domain": "shipping",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Help content for shipping. Synthetic medium stress-test independent."
+    }
+  ]
+}

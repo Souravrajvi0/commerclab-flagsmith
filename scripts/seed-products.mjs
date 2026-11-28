@@ -45,8 +45,10 @@ for (const [cat, names] of categories) {
       n % 5 === 0 ? 15 : 0,
       3.5 + (n % 15) / 10,
       10 + (n % 90),
-      50 - (n % 20),
-      `https://picsum.photos/seed/${slug}/600/600`,
+      // every 7th product has low demo stock so low_stock_alerts has something to show
+      n % 7 === 0 ? 2 + (n % 6) : 50 - (n % 20),
+      // locally generated, category-matched artwork (src/app/product-images/[file]/route.ts)
+      `/product-images/${slug}.svg`,
       `${cat},demo,flag-commerce`,
     )
   }

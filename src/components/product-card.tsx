@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { isLocalSvg, productImageSrc } from '@/lib/commerce/images'
 
 export type ProductRow = {
   id: string
@@ -16,12 +17,74 @@ export type ProductRow = {
   imageUrl: string
 }
 
-export function ProductCard({ product }: { product: ProductRow }) {
+/** What the card may show, resolved server-side from effective flags. */
+export type CardDisplay = {
+  redesign?: boolean // product_card_redesign
+  salePrice?: boolean // discount_engine (enterprise) / always (store)
+  stockCount?: boolean // real_time_stock
+  lowStock?: boolean // low_stock_alerts
+  lowStockThreshold?: number
+}
+
+const LEGACY_DISPLAY: CardDisplay = { salePrice: true, lowStock: true, lowStockThreshold: 10 }
+
+function prices(product: ProductRow, showSale: boolean) {
   const price = product.priceCents / 100
   const sale =
-    product.discountPct && product.discountPct > 0
-      ? price * (1 - product.discountPct / 100)
-      : null
+    showSale && product.discountPct && product.discountPct > 0 ? price * (1 - product.discountPct / 100) : null
+  return { price, sale }
+}
+
+export function ProductCard({ product, display = LEGACY_DISPLAY }: { product: ProductRow; display?: CardDisplay }) {
+  const { price, sale } = prices(product, Boolean(display.salePrice))
+  const threshold = display.lowStockThreshold ?? 8
+  const low = Boolean(display.lowStock) && product.stock > 0 && product.stock <= threshold
+  const img = productImageSrc(product.imageUrl)
+
+  if (display.redesign) {
+    return (
+      <div
+        data-testid="product-card-redesign"
+        className="group flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm transition hover:shadow-lg"
+      >
+        <Link href={`/products/${product.slug}`} className="relative block aspect-square w-full overflow-hidden bg-stone-100">
+          <Image src={img} alt={product.name} fill unoptimized={isLocalSvg(product.imageUrl)} className="object-cover transition duration-500 group-hover:scale-105" sizes="(max-width: 640px) 100vw, 33vw" />
+          {sale && (
+            <span className="absolute right-3 top-3 rounded-full bg-rose-500 px-2.5 py-1 text-[11px] font-bold text-white">
+              −{product.discountPct}%
+            </span>
+          )}
+          {low && (
+            <span className="absolute left-3 top-3 rounded-full bg-amber-400 px-2.5 py-1 text-[11px] font-bold text-amber-950">
+              Only {product.stock} left
+            </span>
+          )}
+        </Link>
+        <div className="flex flex-1 flex-col gap-2 p-5">
+          <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+            <span>{product.brand}</span>
+            <span className="text-amber-600">★ {product.rating.toFixed(1)} · {product.reviewCount}</span>
+          </div>
+          <Link href={`/products/${product.slug}`} className="text-lg font-semibold leading-snug text-stone-900 hover:text-sky-700">
+            {product.name}
+          </Link>
+          {display.stockCount && <p className="text-xs text-emerald-700">{product.stock} in stock</p>}
+          <div className="mt-auto flex items-center justify-between gap-3 pt-3">
+            <div className="flex items-baseline gap-2">
+              <span className="text-xl font-bold text-stone-900">${(sale ?? price).toFixed(2)}</span>
+              {sale && <span className="text-sm text-stone-400 line-through">${price.toFixed(2)}</span>}
+            </div>
+            <form action="/api/cart" method="post">
+              <input type="hidden" name="productId" value={product.id} />
+              <button type="submit" className="rounded-xl bg-stone-900 px-3 py-2 text-xs font-semibold text-white hover:bg-stone-700">
+                Add to cart
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <Link
@@ -30,15 +93,16 @@ export function ProductCard({ product }: { product: ProductRow }) {
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-stone-100">
         <Image
-          src={product.imageUrl}
+          src={img}
           alt={product.name}
           fill
+          unoptimized={isLocalSvg(product.imageUrl)}
           className="object-cover transition duration-500 group-hover:scale-105"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         />
-        {product.stock < 10 && (
+        {low && (
           <span className="absolute left-3 top-3 rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-950">
-            Limited
+            {display === LEGACY_DISPLAY ? 'Limited' : `Only ${product.stock} left`}
           </span>
         )}
       </div>
@@ -46,6 +110,7 @@ export function ProductCard({ product }: { product: ProductRow }) {
         <p className="text-[11px] font-semibold uppercase tracking-wider text-sky-600">{product.category}</p>
         <h3 className="font-semibold text-stone-900 leading-snug group-hover:text-sky-700">{product.name}</h3>
         <p className="text-sm text-stone-500 line-clamp-2 leading-relaxed">{product.description}</p>
+        {display.stockCount && <p className="text-xs text-emerald-700">{product.stock} in stock</p>}
         <div className="flex items-center justify-between pt-2">
           <div className="flex items-baseline gap-2">
             {sale ? (
@@ -62,4 +127,20 @@ export function ProductCard({ product }: { product: ProductRow }) {
       </div>
     </Link>
   )
+}
+
+/** Build card display options from resolved capabilities. */
+export function cardDisplayFrom(caps: {
+  productCardRedesign: boolean
+  salePriceDisplay: boolean
+  realTimeStock: boolean
+  lowStockAlerts: boolean
+}): CardDisplay {
+  return {
+    redesign: caps.productCardRedesign,
+    salePrice: caps.salePriceDisplay,
+    stockCount: caps.realTimeStock,
+    lowStock: caps.lowStockAlerts,
+    lowStockThreshold: 8,
+  }
 }

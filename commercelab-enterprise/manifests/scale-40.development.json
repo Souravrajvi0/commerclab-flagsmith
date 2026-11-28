@@ -1,0 +1,21 @@
+{
+  "environment": "development",
+  "name": "Development",
+  "purpose": "Synthetic medium scale fixture for Flag Atlas performance testing. Not storefront functionality.",
+  "default_enabled": true,
+  "disabled": [
+    "s40_inventory_core",
+    "s40_checkout_automation",
+    "s40_inventory_insights",
+    "s40_shipping_self_service",
+    "s40_payments_help_content",
+    "s40_checkout_help_content",
+    "s40_inventory_help_content",
+    "s40_shipping_help_content"
+  ],
+  "values": {},
+  "prerequisite_changes": {
+    "add": [],
+    "remove": []
+  }
+}

@@ -32,3 +32,8 @@ export const orders = sqliteTable('orders', {
   pipeline: text('pipeline').notNull(),
   createdAt: text('created_at').notNull(),
 })
+export const orderDetails = sqliteTable('order_details', {
+  orderId: text('order_id').primaryKey(),
+  details: text('details').notNull(),
+  createdAt: text('created_at').notNull(),
+})

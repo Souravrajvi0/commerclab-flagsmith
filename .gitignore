@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # local sqlite (regenerate with npm run seed)
 /data/*.db
@@ -43,3 +44,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# CommerceLab Enterprise tooling
+/commercelab-enterprise/.env
+/commercelab-enterprise/snapshots/
+__pycache__/

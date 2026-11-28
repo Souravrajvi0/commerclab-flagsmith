@@ -1,0 +1,32 @@
+{
+  "environment": "staging",
+  "name": "Staging",
+  "purpose": "Upcoming release. Warehouse and logistics foundations are ON (outage fixed), refund_infrastructure is OFF (refund rework under test), several unreleased experiments are OFF, and selected payment/checkout features gain an extra security or authentication prerequisite.",
+  "default_enabled": true,
+  "disabled": [
+    "refund_infrastructure",
+
+    "one_click_payment",
+    "installment_payments",
+    "same_day_delivery",
+    "vip_checkout",
+    "dynamic_checkout_discounts",
+    "personalized_search",
+    "stock_aware_recommendations",
+    "contextual_product_discovery",
+
+    "seasonal_theme",
+    "customer_dashboard_redesign"
+  ],
+  "values": {
+    "homepage_headline": "Staging preview: next season's finds"
+  },
+  "prerequisite_changes": {
+    "add": [
+      { "feature": "express_checkout", "prerequisite": "authentication_v2", "reason": "Staging release requires signed-in customers for express checkout." },
+      { "feature": "wallet_payments", "prerequisite": "security_engine", "reason": "Wallet payments are risk-screened before the next release." },
+      { "feature": "saved_payment_methods", "prerequisite": "security_engine", "reason": "Stored payment methods must pass risk evaluation in the upcoming release." }
+    ],
+    "remove": []
+  }
+}

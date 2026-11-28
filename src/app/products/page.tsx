@@ -1,7 +1,8 @@
-import { db } from '@/lib/db/client'
-import { products } from '@/lib/db/schema'
-import { ProductCard } from '@/components/product-card'
+import { ProductCard, cardDisplayFrom } from '@/components/product-card'
 import { ProductsToolbarSuspense } from '@/components/products-toolbar-suspense'
+import { allProducts, categoryCounts } from '@/lib/commerce/catalog'
+import { basicSearch, smartSearch } from '@/lib/commerce/search'
+import { getServerCapabilities } from '@/lib/flagsmith/server-capabilities'
 
 export const dynamic = 'force-dynamic'
 
@@ -13,28 +14,47 @@ export default async function ProductsPage({
   searchParams: Promise<{ category?: string; q?: string }>
 }) {
   const { category, q } = await searchParams
-  let rows = db.select().from(products).all()
+  const { caps } = await getServerCapabilities()
+  let rows = allProducts()
   if (category) rows = rows.filter((r) => r.category === category)
+  let searchNote: string | null = null
   if (q) {
-    const needle = q.toLowerCase()
-    rows = rows.filter(
-      (r) => r.name.toLowerCase().includes(needle) || r.brand.toLowerCase().includes(needle),
-    )
+    if (caps.smartSearch) {
+      const hits = smartSearch(rows, q)
+      rows = hits.map((h) => h.product)
+      const fields = new Set(hits.flatMap((h) => h.matchedFields))
+      searchNote = `Smart search · ranked by relevance${fields.size ? ` · matched ${[...fields].join(', ')}` : ''}`
+    } else {
+      rows = basicSearch(rows, q)
+    }
   }
+  const display = cardDisplayFrom(caps)
 
   return (
     <div className="space-y-8">
       <header>
         <h1 className="text-3xl font-bold text-stone-900">Shop</h1>
         <p className="mt-2 text-stone-500">{rows.length} products available</p>
+        {searchNote && (
+          <p data-testid="smart-search-note" className="mt-1 text-xs font-medium text-sky-700">
+            {searchNote}
+          </p>
+        )}
       </header>
-      <ProductsToolbarSuspense categories={CATEGORIES} activeCategory={category} query={q} />
+      <ProductsToolbarSuspense
+        categories={CATEGORIES}
+        activeCategory={category}
+        query={q}
+        variant={caps.categoryNavigationV2 ? 'tiles' : 'chips'}
+        counts={caps.categoryNavigationV2 ? categoryCounts() : undefined}
+        smartSearch={caps.smartSearch}
+      />
       {rows.length === 0 ? (
         <div className="glass-panel p-10 text-center text-stone-500">Nothing here — try another filter.</div>
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {rows.map((p) => (
-            <ProductCard key={p.id} product={p} />
+            <ProductCard key={p.id} product={p} display={display} />
           ))}
         </div>
       )}

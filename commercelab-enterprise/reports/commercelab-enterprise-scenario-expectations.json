@@ -1,0 +1,84 @@
+{
+  "scenario_1_payment_v2_off": {
+    "changes": {
+      "payment_v2": false
+    },
+    "newly_blocked": [
+      "customer_wallet",
+      "express_checkout",
+      "fraud_detection",
+      "high_value_order_verification",
+      "instant_refunds",
+      "one_click_payment",
+      "one_click_purchase",
+      "payment_retry",
+      "saved_payment_methods",
+      "secure_checkout",
+      "vip_checkout",
+      "wallet_payments"
+    ],
+    "newly_enabled": [],
+    "already_disabled_dependents": [
+      "installment_payments"
+    ],
+    "still_blocked_dependents": []
+  },
+  "scenario_2_logistics_on": {
+    "changes": {
+      "logistics_integration": true
+    },
+    "newly_blocked": [],
+    "newly_enabled": [
+      "express_shipping",
+      "order_tracking",
+      "smart_shipping_quotes"
+    ],
+    "already_disabled_dependents": [],
+    "still_blocked_dependents": [
+      {
+        "feature": "multi_warehouse_stock",
+        "unsatisfied_after": [
+          "warehouse_management"
+        ]
+      },
+      {
+        "feature": "same_day_delivery",
+        "unsatisfied_after": [
+          "warehouse_management"
+        ]
+      },
+      {
+        "feature": "scheduled_delivery",
+        "unsatisfied_after": [
+          "warehouse_management"
+        ]
+      }
+    ]
+  },
+  "scenario_2_logistics_and_warehouse_on": {
+    "changes": {
+      "logistics_integration": true,
+      "warehouse_management": true
+    },
+    "newly_blocked": [],
+    "newly_enabled": [
+      "backorder_management",
+      "express_shipping",
+      "inventory_reservation",
+      "multi_warehouse_stock",
+      "order_tracking",
+      "same_day_delivery",
+      "scheduled_delivery",
+      "smart_shipping_quotes",
+      "stock_aware_checkout"
+    ],
+    "already_disabled_dependents": [],
+    "still_blocked_dependents": []
+  },
+  "scenario_4_same_day_delivery_prerequisites": [
+    "inventory_v2",
+    "logistics_integration",
+    "shipping_v2",
+    "warehouse_management"
+  ]
+}

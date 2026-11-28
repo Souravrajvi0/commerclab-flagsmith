@@ -1,0 +1,2368 @@
+{
+  "schema_version": 1,
+  "project": "CommerceLab Stress 200",
+  "protected_projects": [
+    "CommerceLab Store",
+    "CommerceLab Enterprise"
+  ],
+  "fixture": true,
+  "environments": [
+    {
+      "key": "development",
+      "name": "Development",
+      "file": "stress-200.development.json"
+    }
+  ],
+  "domains": [
+    "payments",
+    "checkout",
+    "inventory",
+    "shipping",
+    "security",
+    "marketing",
+    "loyalty",
+    "search",
+    "reviews",
+    "pricing",
+    "tax",
+    "returns",
+    "notifications",
+    "analytics",
+    "b2b",
+    "marketplace",
+    "subscriptions",
+    "gift_cards",
+    "localization",
+    "support"
+  ],
+  "roles": [
+    "foundation",
+    "dependent",
+    "independent"
+  ],
+  "implementations": [
+    "storefront-live",
+    "simulated-demo"
+  ],
+  "extra_tag_vocabulary": [
+    "critical-infrastructure",
+    "experimental",
+    "customer-facing",
+    "internal-capability"
+  ],
+  "targets": {
+    "features": 200,
+    "per_domain": 10,
+    "per_domain_roles": {
+      "foundation": 2,
+      "dependent": 6,
+      "independent": 2
+    },
+    "foundation": 40,
+    "dependent": 120,
+    "independent": 40,
+    "development_relationships": 300
+  },
+  "features": [
+    {
+      "name": "s200_payments_core",
+      "domain": "payments",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Core payments platform capability. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_payments_data_platform",
+      "domain": "payments",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "payments data and integration platform. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_checkout_core",
+      "domain": "checkout",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Core checkout platform capability. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_checkout_data_platform",
+      "domain": "checkout",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "checkout data and integration platform. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_inventory_core",
+      "domain": "inventory",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Core inventory platform capability. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_inventory_data_platform",
+      "domain": "inventory",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "inventory data and integration platform. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_shipping_core",
+      "domain": "shipping",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Core shipping platform capability. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_shipping_data_platform",
+      "domain": "shipping",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "shipping data and integration platform. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_security_core",
+      "domain": "security",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Core security platform capability. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_security_data_platform",
+      "domain": "security",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "security data and integration platform. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_marketing_core",
+      "domain": "marketing",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Core marketing platform capability. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_marketing_data_platform",
+      "domain": "marketing",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "marketing data and integration platform. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_loyalty_core",
+      "domain": "loyalty",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Core loyalty platform capability. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_loyalty_data_platform",
+      "domain": "loyalty",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "loyalty data and integration platform. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_search_core",
+      "domain": "search",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Core search platform capability. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_search_data_platform",
+      "domain": "search",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "search data and integration platform. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_reviews_core",
+      "domain": "reviews",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Core reviews platform capability. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_reviews_data_platform",
+      "domain": "reviews",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "reviews data and integration platform. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_pricing_core",
+      "domain": "pricing",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Core pricing platform capability. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_pricing_data_platform",
+      "domain": "pricing",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "pricing data and integration platform. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_tax_core",
+      "domain": "tax",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Core tax platform capability. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_tax_data_platform",
+      "domain": "tax",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "tax data and integration platform. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_returns_core",
+      "domain": "returns",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Core returns platform capability. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_returns_data_platform",
+      "domain": "returns",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "returns data and integration platform. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_notifications_core",
+      "domain": "notifications",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Core notifications platform capability. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_notifications_data_platform",
+      "domain": "notifications",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "notifications data and integration platform. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_analytics_core",
+      "domain": "analytics",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Core analytics platform capability. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_analytics_data_platform",
+      "domain": "analytics",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "analytics data and integration platform. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_b2b_core",
+      "domain": "b2b",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Core b2b platform capability. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_b2b_data_platform",
+      "domain": "b2b",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "b2b data and integration platform. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_marketplace_core",
+      "domain": "marketplace",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Core marketplace platform capability. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_marketplace_data_platform",
+      "domain": "marketplace",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "marketplace data and integration platform. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_subscriptions_core",
+      "domain": "subscriptions",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Core subscriptions platform capability. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_subscriptions_data_platform",
+      "domain": "subscriptions",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "subscriptions data and integration platform. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_gift_cards_core",
+      "domain": "gift_cards",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Core gift cards platform capability. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_gift_cards_data_platform",
+      "domain": "gift_cards",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "gift cards data and integration platform. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_localization_core",
+      "domain": "localization",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Core localization platform capability. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_localization_data_platform",
+      "domain": "localization",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "localization data and integration platform. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_support_core",
+      "domain": "support",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Core support platform capability. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_support_data_platform",
+      "domain": "support",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "support data and integration platform. Synthetic large stress-test foundation."
+    },
+    {
+      "name": "s200_payments_automation",
+      "domain": "payments",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_payments_core"
+      ],
+      "description": "Automated payments workflows. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_payments_insights",
+      "domain": "payments",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_payments_core",
+        "s200_payments_data_platform"
+      ],
+      "description": "payments insights and reporting. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_payments_self_service",
+      "domain": "payments",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_payments_core",
+        "s200_payments_data_platform",
+        "s200_shipping_core"
+      ],
+      "description": "Customer self-service for payments. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_payments_notifications",
+      "domain": "payments",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_payments_core",
+        "s200_payments_data_platform",
+        "s200_security_core",
+        "s200_security_data_platform"
+      ],
+      "description": "payments event notifications. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_payments_api_v2",
+      "domain": "payments",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_payments_core"
+      ],
+      "description": "Public API v2 for payments. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_payments_bulk_actions",
+      "domain": "payments",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_payments_core",
+        "s200_payments_data_platform"
+      ],
+      "description": "Bulk operations for payments. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_payments_ui_refresh",
+      "domain": "payments",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Visual refresh of payments screens. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_payments_help_content",
+      "domain": "payments",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Help content for payments. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_checkout_automation",
+      "domain": "checkout",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_checkout_core",
+        "s200_checkout_data_platform",
+        "s200_inventory_core"
+      ],
+      "description": "Automated checkout workflows. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_checkout_insights",
+      "domain": "checkout",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_checkout_core",
+        "s200_checkout_data_platform",
+        "s200_shipping_core",
+        "s200_shipping_data_platform"
+      ],
+      "description": "checkout insights and reporting. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_checkout_self_service",
+      "domain": "checkout",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_checkout_core"
+      ],
+      "description": "Customer self-service for checkout. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_checkout_notifications",
+      "domain": "checkout",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_checkout_core",
+        "s200_checkout_data_platform"
+      ],
+      "description": "checkout event notifications. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_checkout_api_v2",
+      "domain": "checkout",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_checkout_core",
+        "s200_checkout_data_platform",
+        "s200_loyalty_core"
+      ],
+      "description": "Public API v2 for checkout. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_checkout_bulk_actions",
+      "domain": "checkout",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_checkout_core",
+        "s200_checkout_data_platform",
+        "s200_search_core",
+        "s200_search_data_platform"
+      ],
+      "description": "Bulk operations for checkout. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_checkout_ui_refresh",
+      "domain": "checkout",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Visual refresh of checkout screens. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_checkout_help_content",
+      "domain": "checkout",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Help content for checkout. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_inventory_automation",
+      "domain": "inventory",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_inventory_core"
+      ],
+      "description": "Automated inventory workflows. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_inventory_insights",
+      "domain": "inventory",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_inventory_core",
+        "s200_inventory_data_platform"
+      ],
+      "description": "inventory insights and reporting. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_inventory_self_service",
+      "domain": "inventory",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_inventory_core",
+        "s200_inventory_data_platform",
+        "s200_marketing_core"
+      ],
+      "description": "Customer self-service for inventory. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_inventory_notifications",
+      "domain": "inventory",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_inventory_core",
+        "s200_inventory_data_platform",
+        "s200_loyalty_core",
+        "s200_loyalty_data_platform"
+      ],
+      "description": "inventory event notifications. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_inventory_api_v2",
+      "domain": "inventory",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_inventory_core"
+      ],
+      "description": "Public API v2 for inventory. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_inventory_bulk_actions",
+      "domain": "inventory",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_inventory_core",
+        "s200_inventory_data_platform"
+      ],
+      "description": "Bulk operations for inventory. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_inventory_ui_refresh",
+      "domain": "inventory",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Visual refresh of inventory screens. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_inventory_help_content",
+      "domain": "inventory",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Help content for inventory. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_shipping_automation",
+      "domain": "shipping",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_shipping_core",
+        "s200_shipping_data_platform",
+        "s200_security_core"
+      ],
+      "description": "Automated shipping workflows. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_shipping_insights",
+      "domain": "shipping",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_shipping_core",
+        "s200_shipping_data_platform",
+        "s200_marketing_core",
+        "s200_marketing_data_platform"
+      ],
+      "description": "shipping insights and reporting. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_shipping_self_service",
+      "domain": "shipping",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_shipping_core"
+      ],
+      "description": "Customer self-service for shipping. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_shipping_notifications",
+      "domain": "shipping",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_shipping_core",
+        "s200_shipping_data_platform"
+      ],
+      "description": "shipping event notifications. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_shipping_api_v2",
+      "domain": "shipping",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_shipping_core",
+        "s200_shipping_data_platform",
+        "s200_reviews_core"
+      ],
+      "description": "Public API v2 for shipping. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_shipping_bulk_actions",
+      "domain": "shipping",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_shipping_core",
+        "s200_shipping_data_platform",
+        "s200_pricing_core",
+        "s200_pricing_data_platform"
+      ],
+      "description": "Bulk operations for shipping. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_shipping_ui_refresh",
+      "domain": "shipping",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Visual refresh of shipping screens. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_shipping_help_content",
+      "domain": "shipping",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Help content for shipping. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_security_automation",
+      "domain": "security",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_security_core"
+      ],
+      "description": "Automated security workflows. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_security_insights",
+      "domain": "security",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_security_core",
+        "s200_security_data_platform"
+      ],
+      "description": "security insights and reporting. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_security_self_service",
+      "domain": "security",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_security_core",
+        "s200_security_data_platform",
+        "s200_search_core"
+      ],
+      "description": "Customer self-service for security. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_security_notifications",
+      "domain": "security",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_security_core",
+        "s200_security_data_platform",
+        "s200_reviews_core",
+        "s200_reviews_data_platform"
+      ],
+      "description": "security event notifications. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_security_api_v2",
+      "domain": "security",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_security_core"
+      ],
+      "description": "Public API v2 for security. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_security_bulk_actions",
+      "domain": "security",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_security_core",
+        "s200_security_data_platform"
+      ],
+      "description": "Bulk operations for security. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_security_ui_refresh",
+      "domain": "security",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Visual refresh of security screens. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_security_help_content",
+      "domain": "security",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Help content for security. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_marketing_automation",
+      "domain": "marketing",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_marketing_core",
+        "s200_marketing_data_platform",
+        "s200_loyalty_core"
+      ],
+      "description": "Automated marketing workflows. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_marketing_insights",
+      "domain": "marketing",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_marketing_core",
+        "s200_marketing_data_platform",
+        "s200_search_core",
+        "s200_search_data_platform"
+      ],
+      "description": "marketing insights and reporting. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_marketing_self_service",
+      "domain": "marketing",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_marketing_core"
+      ],
+      "description": "Customer self-service for marketing. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_marketing_notifications",
+      "domain": "marketing",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_marketing_core",
+        "s200_marketing_data_platform"
+      ],
+      "description": "marketing event notifications. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_marketing_api_v2",
+      "domain": "marketing",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_marketing_core",
+        "s200_marketing_data_platform",
+        "s200_tax_core"
+      ],
+      "description": "Public API v2 for marketing. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_marketing_bulk_actions",
+      "domain": "marketing",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_marketing_core",
+        "s200_marketing_data_platform",
+        "s200_returns_core",
+        "s200_returns_data_platform"
+      ],
+      "description": "Bulk operations for marketing. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_marketing_ui_refresh",
+      "domain": "marketing",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Visual refresh of marketing screens. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_marketing_help_content",
+      "domain": "marketing",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Help content for marketing. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_loyalty_automation",
+      "domain": "loyalty",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_loyalty_core"
+      ],
+      "description": "Automated loyalty workflows. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_loyalty_insights",
+      "domain": "loyalty",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_loyalty_core",
+        "s200_loyalty_data_platform"
+      ],
+      "description": "loyalty insights and reporting. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_loyalty_self_service",
+      "domain": "loyalty",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_loyalty_core",
+        "s200_loyalty_data_platform",
+        "s200_pricing_core"
+      ],
+      "description": "Customer self-service for loyalty. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_loyalty_notifications",
+      "domain": "loyalty",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_loyalty_core",
+        "s200_loyalty_data_platform",
+        "s200_tax_core",
+        "s200_tax_data_platform"
+      ],
+      "description": "loyalty event notifications. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_loyalty_api_v2",
+      "domain": "loyalty",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_loyalty_core"
+      ],
+      "description": "Public API v2 for loyalty. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_loyalty_bulk_actions",
+      "domain": "loyalty",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_loyalty_core",
+        "s200_loyalty_data_platform"
+      ],
+      "description": "Bulk operations for loyalty. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_loyalty_ui_refresh",
+      "domain": "loyalty",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Visual refresh of loyalty screens. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_loyalty_help_content",
+      "domain": "loyalty",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Help content for loyalty. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_search_automation",
+      "domain": "search",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_search_core",
+        "s200_search_data_platform",
+        "s200_reviews_core"
+      ],
+      "description": "Automated search workflows. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_search_insights",
+      "domain": "search",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_search_core",
+        "s200_search_data_platform",
+        "s200_pricing_core",
+        "s200_pricing_data_platform"
+      ],
+      "description": "search insights and reporting. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_search_self_service",
+      "domain": "search",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_search_core"
+      ],
+      "description": "Customer self-service for search. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_search_notifications",
+      "domain": "search",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_search_core",
+        "s200_search_data_platform"
+      ],
+      "description": "search event notifications. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_search_api_v2",
+      "domain": "search",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_search_core",
+        "s200_search_data_platform",
+        "s200_notifications_core"
+      ],
+      "description": "Public API v2 for search. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_search_bulk_actions",
+      "domain": "search",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_search_core",
+        "s200_search_data_platform",
+        "s200_analytics_core",
+        "s200_analytics_data_platform"
+      ],
+      "description": "Bulk operations for search. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_search_ui_refresh",
+      "domain": "search",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Visual refresh of search screens. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_search_help_content",
+      "domain": "search",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Help content for search. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_reviews_automation",
+      "domain": "reviews",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_reviews_core"
+      ],
+      "description": "Automated reviews workflows. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_reviews_insights",
+      "domain": "reviews",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_reviews_core",
+        "s200_reviews_data_platform"
+      ],
+      "description": "reviews insights and reporting. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_reviews_self_service",
+      "domain": "reviews",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_reviews_core",
+        "s200_reviews_data_platform",
+        "s200_returns_core"
+      ],
+      "description": "Customer self-service for reviews. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_reviews_notifications",
+      "domain": "reviews",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_reviews_core",
+        "s200_reviews_data_platform",
+        "s200_notifications_core",
+        "s200_notifications_data_platform"
+      ],
+      "description": "reviews event notifications. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_reviews_api_v2",
+      "domain": "reviews",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_reviews_core"
+      ],
+      "description": "Public API v2 for reviews. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_reviews_bulk_actions",
+      "domain": "reviews",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_reviews_core",
+        "s200_reviews_data_platform"
+      ],
+      "description": "Bulk operations for reviews. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_reviews_ui_refresh",
+      "domain": "reviews",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Visual refresh of reviews screens. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_reviews_help_content",
+      "domain": "reviews",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Help content for reviews. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_pricing_automation",
+      "domain": "pricing",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_pricing_core",
+        "s200_pricing_data_platform",
+        "s200_tax_core"
+      ],
+      "description": "Automated pricing workflows. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_pricing_insights",
+      "domain": "pricing",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_pricing_core",
+        "s200_pricing_data_platform",
+        "s200_returns_core",
+        "s200_returns_data_platform"
+      ],
+      "description": "pricing insights and reporting. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_pricing_self_service",
+      "domain": "pricing",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_pricing_core"
+      ],
+      "description": "Customer self-service for pricing. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_pricing_notifications",
+      "domain": "pricing",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_pricing_core",
+        "s200_pricing_data_platform"
+      ],
+      "description": "pricing event notifications. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_pricing_api_v2",
+      "domain": "pricing",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_pricing_core",
+        "s200_pricing_data_platform",
+        "s200_b2b_core"
+      ],
+      "description": "Public API v2 for pricing. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_pricing_bulk_actions",
+      "domain": "pricing",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_pricing_core",
+        "s200_pricing_data_platform",
+        "s200_marketplace_core",
+        "s200_marketplace_data_platform"
+      ],
+      "description": "Bulk operations for pricing. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_pricing_ui_refresh",
+      "domain": "pricing",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Visual refresh of pricing screens. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_pricing_help_content",
+      "domain": "pricing",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Help content for pricing. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_tax_automation",
+      "domain": "tax",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_tax_core"
+      ],
+      "description": "Automated tax workflows. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_tax_insights",
+      "domain": "tax",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_tax_core",
+        "s200_tax_data_platform"
+      ],
+      "description": "tax insights and reporting. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_tax_self_service",
+      "domain": "tax",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_tax_core",
+        "s200_tax_data_platform",
+        "s200_analytics_core"
+      ],
+      "description": "Customer self-service for tax. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_tax_notifications",
+      "domain": "tax",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_tax_core",
+        "s200_tax_data_platform",
+        "s200_b2b_core",
+        "s200_b2b_data_platform"
+      ],
+      "description": "tax event notifications. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_tax_api_v2",
+      "domain": "tax",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_tax_core"
+      ],
+      "description": "Public API v2 for tax. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_tax_bulk_actions",
+      "domain": "tax",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_tax_core",
+        "s200_tax_data_platform"
+      ],
+      "description": "Bulk operations for tax. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_tax_ui_refresh",
+      "domain": "tax",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Visual refresh of tax screens. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_tax_help_content",
+      "domain": "tax",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Help content for tax. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_returns_automation",
+      "domain": "returns",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_returns_core",
+        "s200_returns_data_platform",
+        "s200_notifications_core"
+      ],
+      "description": "Automated returns workflows. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_returns_insights",
+      "domain": "returns",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_returns_core",
+        "s200_returns_data_platform",
+        "s200_analytics_core",
+        "s200_analytics_data_platform"
+      ],
+      "description": "returns insights and reporting. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_returns_self_service",
+      "domain": "returns",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_returns_core"
+      ],
+      "description": "Customer self-service for returns. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_returns_notifications",
+      "domain": "returns",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_returns_core",
+        "s200_returns_data_platform"
+      ],
+      "description": "returns event notifications. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_returns_api_v2",
+      "domain": "returns",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_returns_core",
+        "s200_returns_data_platform",
+        "s200_subscriptions_core"
+      ],
+      "description": "Public API v2 for returns. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_returns_bulk_actions",
+      "domain": "returns",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_returns_core",
+        "s200_returns_data_platform",
+        "s200_gift_cards_core",
+        "s200_gift_cards_data_platform"
+      ],
+      "description": "Bulk operations for returns. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_returns_ui_refresh",
+      "domain": "returns",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Visual refresh of returns screens. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_returns_help_content",
+      "domain": "returns",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Help content for returns. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_notifications_automation",
+      "domain": "notifications",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_notifications_core"
+      ],
+      "description": "Automated notifications workflows. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_notifications_insights",
+      "domain": "notifications",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_notifications_core",
+        "s200_notifications_data_platform"
+      ],
+      "description": "notifications insights and reporting. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_notifications_self_service",
+      "domain": "notifications",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_notifications_core",
+        "s200_notifications_data_platform",
+        "s200_marketplace_core"
+      ],
+      "description": "Customer self-service for notifications. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_notifications_notifications",
+      "domain": "notifications",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_notifications_core",
+        "s200_notifications_data_platform",
+        "s200_subscriptions_core",
+        "s200_subscriptions_data_platform"
+      ],
+      "description": "notifications event notifications. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_notifications_api_v2",
+      "domain": "notifications",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_notifications_core"
+      ],
+      "description": "Public API v2 for notifications. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_notifications_bulk_actions",
+      "domain": "notifications",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_notifications_core",
+        "s200_notifications_data_platform"
+      ],
+      "description": "Bulk operations for notifications. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_notifications_ui_refresh",
+      "domain": "notifications",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Visual refresh of notifications screens. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_notifications_help_content",
+      "domain": "notifications",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Help content for notifications. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_analytics_automation",
+      "domain": "analytics",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_analytics_core",
+        "s200_analytics_data_platform",
+        "s200_b2b_core"
+      ],
+      "description": "Automated analytics workflows. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_analytics_insights",
+      "domain": "analytics",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_analytics_core",
+        "s200_analytics_data_platform",
+        "s200_marketplace_core",
+        "s200_marketplace_data_platform"
+      ],
+      "description": "analytics insights and reporting. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_analytics_self_service",
+      "domain": "analytics",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_analytics_core"
+      ],
+      "description": "Customer self-service for analytics. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_analytics_notifications",
+      "domain": "analytics",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_analytics_core",
+        "s200_analytics_data_platform"
+      ],
+      "description": "analytics event notifications. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_analytics_api_v2",
+      "domain": "analytics",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_analytics_core",
+        "s200_analytics_data_platform",
+        "s200_localization_core"
+      ],
+      "description": "Public API v2 for analytics. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_analytics_bulk_actions",
+      "domain": "analytics",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_analytics_core",
+        "s200_analytics_data_platform",
+        "s200_support_core",
+        "s200_support_data_platform"
+      ],
+      "description": "Bulk operations for analytics. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_analytics_ui_refresh",
+      "domain": "analytics",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Visual refresh of analytics screens. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_analytics_help_content",
+      "domain": "analytics",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Help content for analytics. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_b2b_automation",
+      "domain": "b2b",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_b2b_core"
+      ],
+      "description": "Automated b2b workflows. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_b2b_insights",
+      "domain": "b2b",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_b2b_core",
+        "s200_b2b_data_platform"
+      ],
+      "description": "b2b insights and reporting. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_b2b_self_service",
+      "domain": "b2b",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_b2b_core",
+        "s200_b2b_data_platform",
+        "s200_gift_cards_core"
+      ],
+      "description": "Customer self-service for b2b. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_b2b_notifications",
+      "domain": "b2b",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_b2b_core",
+        "s200_b2b_data_platform",
+        "s200_localization_core",
+        "s200_localization_data_platform"
+      ],
+      "description": "b2b event notifications. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_b2b_api_v2",
+      "domain": "b2b",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_b2b_core"
+      ],
+      "description": "Public API v2 for b2b. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_b2b_bulk_actions",
+      "domain": "b2b",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_b2b_core",
+        "s200_b2b_data_platform"
+      ],
+      "description": "Bulk operations for b2b. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_b2b_ui_refresh",
+      "domain": "b2b",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Visual refresh of b2b screens. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_b2b_help_content",
+      "domain": "b2b",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Help content for b2b. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_marketplace_automation",
+      "domain": "marketplace",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_marketplace_core",
+        "s200_marketplace_data_platform",
+        "s200_subscriptions_core"
+      ],
+      "description": "Automated marketplace workflows. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_marketplace_insights",
+      "domain": "marketplace",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_marketplace_core",
+        "s200_marketplace_data_platform",
+        "s200_gift_cards_core",
+        "s200_gift_cards_data_platform"
+      ],
+      "description": "marketplace insights and reporting. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_marketplace_self_service",
+      "domain": "marketplace",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_marketplace_core"
+      ],
+      "description": "Customer self-service for marketplace. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_marketplace_notifications",
+      "domain": "marketplace",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_marketplace_core",
+        "s200_marketplace_data_platform"
+      ],
+      "description": "marketplace event notifications. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_marketplace_api_v2",
+      "domain": "marketplace",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_marketplace_core",
+        "s200_marketplace_data_platform",
+        "s200_payments_core"
+      ],
+      "description": "Public API v2 for marketplace. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_marketplace_bulk_actions",
+      "domain": "marketplace",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_marketplace_core",
+        "s200_marketplace_data_platform",
+        "s200_checkout_core",
+        "s200_checkout_data_platform"
+      ],
+      "description": "Bulk operations for marketplace. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_marketplace_ui_refresh",
+      "domain": "marketplace",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Visual refresh of marketplace screens. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_marketplace_help_content",
+      "domain": "marketplace",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Help content for marketplace. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_subscriptions_automation",
+      "domain": "subscriptions",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_subscriptions_core"
+      ],
+      "description": "Automated subscriptions workflows. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_subscriptions_insights",
+      "domain": "subscriptions",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_subscriptions_core",
+        "s200_subscriptions_data_platform"
+      ],
+      "description": "subscriptions insights and reporting. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_subscriptions_self_service",
+      "domain": "subscriptions",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_subscriptions_core",
+        "s200_subscriptions_data_platform",
+        "s200_support_core"
+      ],
+      "description": "Customer self-service for subscriptions. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_subscriptions_notifications",
+      "domain": "subscriptions",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_subscriptions_core",
+        "s200_subscriptions_data_platform",
+        "s200_payments_core",
+        "s200_payments_data_platform"
+      ],
+      "description": "subscriptions event notifications. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_subscriptions_api_v2",
+      "domain": "subscriptions",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_subscriptions_core"
+      ],
+      "description": "Public API v2 for subscriptions. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_subscriptions_bulk_actions",
+      "domain": "subscriptions",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_subscriptions_core",
+        "s200_subscriptions_data_platform"
+      ],
+      "description": "Bulk operations for subscriptions. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_subscriptions_ui_refresh",
+      "domain": "subscriptions",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Visual refresh of subscriptions screens. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_subscriptions_help_content",
+      "domain": "subscriptions",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Help content for subscriptions. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_gift_cards_automation",
+      "domain": "gift_cards",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_gift_cards_core",
+        "s200_gift_cards_data_platform",
+        "s200_localization_core"
+      ],
+      "description": "Automated gift cards workflows. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_gift_cards_insights",
+      "domain": "gift_cards",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_gift_cards_core",
+        "s200_gift_cards_data_platform",
+        "s200_support_core",
+        "s200_support_data_platform"
+      ],
+      "description": "gift cards insights and reporting. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_gift_cards_self_service",
+      "domain": "gift_cards",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_gift_cards_core"
+      ],
+      "description": "Customer self-service for gift cards. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_gift_cards_notifications",
+      "domain": "gift_cards",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_gift_cards_core",
+        "s200_gift_cards_data_platform"
+      ],
+      "description": "gift cards event notifications. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_gift_cards_api_v2",
+      "domain": "gift_cards",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_gift_cards_core",
+        "s200_gift_cards_data_platform",
+        "s200_inventory_core"
+      ],
+      "description": "Public API v2 for gift cards. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_gift_cards_bulk_actions",
+      "domain": "gift_cards",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_gift_cards_core",
+        "s200_gift_cards_data_platform",
+        "s200_shipping_core",
+        "s200_shipping_data_platform"
+      ],
+      "description": "Bulk operations for gift cards. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_gift_cards_ui_refresh",
+      "domain": "gift_cards",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Visual refresh of gift cards screens. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_gift_cards_help_content",
+      "domain": "gift_cards",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Help content for gift cards. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_localization_automation",
+      "domain": "localization",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_localization_core"
+      ],
+      "description": "Automated localization workflows. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_localization_insights",
+      "domain": "localization",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_localization_core",
+        "s200_localization_data_platform"
+      ],
+      "description": "localization insights and reporting. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_localization_self_service",
+      "domain": "localization",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_localization_core",
+        "s200_localization_data_platform",
+        "s200_checkout_core"
+      ],
+      "description": "Customer self-service for localization. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_localization_notifications",
+      "domain": "localization",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_localization_core",
+        "s200_localization_data_platform",
+        "s200_inventory_core",
+        "s200_inventory_data_platform"
+      ],
+      "description": "localization event notifications. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_localization_api_v2",
+      "domain": "localization",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_localization_core"
+      ],
+      "description": "Public API v2 for localization. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_localization_bulk_actions",
+      "domain": "localization",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_localization_core",
+        "s200_localization_data_platform"
+      ],
+      "description": "Bulk operations for localization. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_localization_ui_refresh",
+      "domain": "localization",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Visual refresh of localization screens. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_localization_help_content",
+      "domain": "localization",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Help content for localization. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_support_automation",
+      "domain": "support",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_support_core",
+        "s200_support_data_platform",
+        "s200_payments_core"
+      ],
+      "description": "Automated support workflows. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_support_insights",
+      "domain": "support",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_support_core",
+        "s200_support_data_platform",
+        "s200_checkout_core",
+        "s200_checkout_data_platform"
+      ],
+      "description": "support insights and reporting. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_support_self_service",
+      "domain": "support",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_support_core"
+      ],
+      "description": "Customer self-service for support. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_support_notifications",
+      "domain": "support",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_support_core",
+        "s200_support_data_platform"
+      ],
+      "description": "support event notifications. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_support_api_v2",
+      "domain": "support",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_support_core",
+        "s200_support_data_platform",
+        "s200_security_core"
+      ],
+      "description": "Public API v2 for support. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_support_bulk_actions",
+      "domain": "support",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [
+        "s200_support_core",
+        "s200_support_data_platform",
+        "s200_marketing_core",
+        "s200_marketing_data_platform"
+      ],
+      "description": "Bulk operations for support. Synthetic large stress-test dependent."
+    },
+    {
+      "name": "s200_support_ui_refresh",
+      "domain": "support",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Visual refresh of support screens. Synthetic large stress-test independent."
+    },
+    {
+      "name": "s200_support_help_content",
+      "domain": "support",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [],
+      "prerequisites": [],
+      "description": "Help content for support. Synthetic large stress-test independent."
+    }
+  ]
+}

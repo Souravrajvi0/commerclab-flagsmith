@@ -1,0 +1,65 @@
+{
+  "environment": "production-demo",
+  "name": "Production Demo",
+  "purpose": "Conservative release configuration for demonstration only (not a real production system). Stable foundations ON; recommendation_engine, campaign_management and customer_engagement_platform are not yet released; most experiments OFF; stricter prerequisites on payment, checkout and promotion features.",
+  "default_enabled": false,
+  "enabled": [
+    "payment_v2",
+    "refund_infrastructure",
+    "new_checkout",
+    "cart_engine_v2",
+    "inventory_v2",
+    "warehouse_management",
+    "shipping_v2",
+    "logistics_integration",
+    "authentication_v2",
+    "security_engine",
+    "promotion_engine",
+    "customer_accounts",
+    "search_v2",
+
+    "wallet_payments",
+    "saved_payment_methods",
+    "payment_retry",
+    "express_checkout",
+    "guest_checkout",
+    "checkout_address_validation",
+    "checkout_order_summary",
+    "real_time_stock",
+    "inventory_reservation",
+    "low_stock_alerts",
+    "delivery_estimates",
+    "order_tracking",
+    "express_shipping",
+    "fraud_detection",
+    "two_factor_authentication",
+    "secure_checkout",
+    "discount_engine",
+    "coupon_codes",
+    "smart_search",
+    "recommendations_v2",
+    "loyalty_rewards",
+
+    "payment_receipt_redesign",
+    "payment_help_center",
+    "checkout_progress_indicator",
+    "shipping_banner",
+    "delivery_help_center",
+    "security_notice",
+    "homepage_headline",
+    "customer_help_widget"
+  ],
+  "values": {
+    "homepage_headline": "Good days start with great finds ✦"
+  },
+  "prerequisite_changes": {
+    "add": [
+      { "feature": "express_checkout", "prerequisite": "authentication_v2", "reason": "Production requires authenticated customers for express checkout." },
+      { "feature": "express_checkout", "prerequisite": "security_engine", "reason": "Production express checkout is risk-screened." },
+      { "feature": "wallet_payments", "prerequisite": "security_engine", "reason": "Production wallet payments are risk-screened." },
+      { "feature": "coupon_codes", "prerequisite": "security_engine", "reason": "Coupon abuse protection required before coupons go live." },
+      { "feature": "discount_engine", "prerequisite": "cart_engine_v2", "reason": "Production discounts are only computed by the v2 cart engine." }
+    ],
+    "remove": []
+  }
+}

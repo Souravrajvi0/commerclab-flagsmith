@@ -2,6 +2,8 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { PremiumSupport } from './premium-support'
+import { useCapability } from '@/hooks/useCapability'
 
 const NAV = [
   { href: '/', label: 'Home' },
@@ -12,6 +14,7 @@ const NAV = [
 
 export function StoreShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
+  const premium = useCapability('premiumSupport')
 
   return (
     <div className="min-h-screen text-stone-800">
@@ -48,8 +51,10 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
       </header>
       <main className="mx-auto min-h-[70vh] max-w-6xl px-6 py-10">{children}</main>
       <footer className="border-t border-stone-200 bg-white/60 px-6 py-8 text-center text-xs text-stone-500">
-        © {new Date().getFullYear()} CommerceLab · Secure checkout · Customer support 24/7
+        © {new Date().getFullYear()} CommerceLab · Demo checkout ·{' '}
+        {premium ? 'Premium support available' : 'Customer support 24/7'}
       </footer>
+      <PremiumSupport />
     </div>
   )
 }

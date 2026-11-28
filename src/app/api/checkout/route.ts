@@ -2,17 +2,40 @@ import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
 import { placeStandardOrder } from '@/lib/checkout/placeOrder'
 import { clearCart, getCartLines } from '@/lib/checkout/cart'
+import { CheckoutRequest, runEnterpriseCheckout } from '@/lib/checkout/enterprise'
 import { evaluateFlagsForIdentity } from '@/lib/flagsmith/evaluate'
+import { getFlagProfile, getServerCapabilities } from '@/lib/flagsmith/server-capabilities'
 import { runAdvancedCheckoutPipeline } from '@/lib/workflow/runPipeline'
 import { FLAGS } from '@/lib/flags/names'
 import { db } from '@/lib/db/client'
 import { orders } from '@/lib/db/schema'
-export async function POST() {
+
+export async function POST(req: Request) {
   const cookieStore = await cookies()
   const cartId = cookieStore.get('cl_cart')?.value
   if (!cartId) {
     return NextResponse.json({ success: false, error: 'Your cart is empty.' }, { status: 400 })
   }
+
+  if (getFlagProfile() === 'enterprise') {
+    const raw = await req.json().catch(() => ({}))
+    const parsed = CheckoutRequest.safeParse(raw ?? {})
+    if (!parsed.success) {
+      return NextResponse.json(
+        { success: false, error: parsed.error.issues[0]?.message || 'Invalid checkout request.' },
+        { status: 400 },
+      )
+    }
+    const { caps, source } = await getServerCapabilities()
+    const result = runEnterpriseCheckout(cartId, parsed.data, caps)
+    return NextResponse.json({ ...result.body, flagSource: source }, { status: result.status })
+  }
+
+  return legacyCheckout(cartId)
+}
+
+/** Original CommerceLab Store behaviour (store profile) — unchanged. */
+async function legacyCheckout(cartId: string) {
   const { totalCents } = getCartLines(cartId)
   if (totalCents <= 0) {
     return NextResponse.json({ success: false, error: 'Your cart is empty.' }, { status: 400 })

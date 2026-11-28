@@ -44,3 +44,9 @@ npm run test
 - `FEATURE_DEPENDENCY_CATALOG.md`
 - `DEMO_SCENARIOS.md`
 - `ARCHITECTURE.md`
+## CommerceLab Enterprise (80-flag Flag Atlas demo dataset)
+
+Manifest-driven provisioning, verification and demo tooling for an 80-feature / 120-relationship
+Flagsmith project lives in [`commercelab-enterprise/`](commercelab-enterprise/README.md).
+Run the storefront against it with `COMMERCELAB_FLAG_PROFILE=enterprise` (see `.env.example`).
+Deployment steps for the VM agent: [`VM_AGENT_INSTRUCTIONS.md`](VM_AGENT_INSTRUCTIONS.md).

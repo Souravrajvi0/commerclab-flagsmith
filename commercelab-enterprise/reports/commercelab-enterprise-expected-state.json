@@ -1,0 +1,2473 @@
+{
+  "development": {
+    "summary": {
+      "environment": "Development",
+      "total_features": 80,
+      "connected_features": 64,
+      "unconnected_features": 16,
+      "relationships": 120,
+      "foundations": 16,
+      "dependents": 48,
+      "independents": 16,
+      "prerequisite_distribution": {
+        "1": 12,
+        "2": 12,
+        "3": 12,
+        "4": 12
+      },
+      "top5_depended_on": [
+        {
+          "feature": "customer_accounts",
+          "dependents": 17
+        },
+        {
+          "feature": "payment_v2",
+          "dependents": 13
+        },
+        {
+          "feature": "inventory_v2",
+          "dependents": 10
+        },
+        {
+          "feature": "new_checkout",
+          "dependents": 9
+        },
+        {
+          "feature": "customer_engagement_platform",
+          "dependents": 8
+        }
+      ],
+      "configured_enabled": 68,
+      "configured_disabled": 12,
+      "effectively_enabled": 59,
+      "blocked": 9,
+      "blocked_features": [
+        "backorder_management",
+        "express_shipping",
+        "inventory_reservation",
+        "multi_warehouse_stock",
+        "order_tracking",
+        "same_day_delivery",
+        "scheduled_delivery",
+        "smart_shipping_quotes",
+        "stock_aware_checkout"
+      ],
+      "unknown": 0
+    },
+    "states": {
+      "payment_v2": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "refund_infrastructure": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "wallet_payments": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "payment_v2"
+        ],
+        "unsatisfied": []
+      },
+      "saved_payment_methods": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "customer_accounts",
+          "payment_v2"
+        ],
+        "unsatisfied": []
+      },
+      "installment_payments": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "customer_accounts",
+          "payment_v2",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "instant_refunds": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "customer_accounts",
+          "payment_v2",
+          "refund_infrastructure",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "payment_retry": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "payment_v2"
+        ],
+        "unsatisfied": []
+      },
+      "one_click_payment": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "authentication_v2",
+          "customer_accounts",
+          "payment_v2",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "payment_receipt_redesign": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "payment_help_center": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "new_checkout": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "cart_engine_v2": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "express_checkout": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "new_checkout",
+          "payment_v2"
+        ],
+        "unsatisfied": []
+      },
+      "guest_checkout": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "new_checkout"
+        ],
+        "unsatisfied": []
+      },
+      "one_click_purchase": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "cart_engine_v2",
+          "customer_accounts",
+          "new_checkout",
+          "payment_v2"
+        ],
+        "unsatisfied": []
+      },
+      "checkout_address_validation": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "new_checkout",
+          "shipping_v2"
+        ],
+        "unsatisfied": []
+      },
+      "checkout_order_summary": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "cart_engine_v2",
+          "new_checkout",
+          "shipping_v2"
+        ],
+        "unsatisfied": []
+      },
+      "checkout_recovery": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "cart_engine_v2",
+          "customer_engagement_platform",
+          "new_checkout"
+        ],
+        "unsatisfied": []
+      },
+      "checkout_button_redesign": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "checkout_progress_indicator": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "inventory_v2": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "warehouse_management": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "real_time_stock": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "inventory_v2"
+        ],
+        "unsatisfied": []
+      },
+      "inventory_reservation": {
+        "configured": true,
+        "effective": false,
+        "status": "blocked",
+        "prerequisites": [
+          "inventory_v2",
+          "warehouse_management"
+        ],
+        "unsatisfied": [
+          "warehouse_management"
+        ]
+      },
+      "low_stock_alerts": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "customer_engagement_platform",
+          "inventory_v2"
+        ],
+        "unsatisfied": []
+      },
+      "multi_warehouse_stock": {
+        "configured": true,
+        "effective": false,
+        "status": "blocked",
+        "prerequisites": [
+          "inventory_v2",
+          "logistics_integration",
+          "warehouse_management"
+        ],
+        "unsatisfied": [
+          "logistics_integration",
+          "warehouse_management"
+        ]
+      },
+      "backorder_management": {
+        "configured": true,
+        "effective": false,
+        "status": "blocked",
+        "prerequisites": [
+          "customer_engagement_platform",
+          "inventory_v2",
+          "warehouse_management"
+        ],
+        "unsatisfied": [
+          "warehouse_management"
+        ]
+      },
+      "stock_aware_checkout": {
+        "configured": true,
+        "effective": false,
+        "status": "blocked",
+        "prerequisites": [
+          "cart_engine_v2",
+          "inventory_v2",
+          "new_checkout",
+          "warehouse_management"
+        ],
+        "unsatisfied": [
+          "warehouse_management"
+        ]
+      },
+      "inventory_badges": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "stock_display_redesign": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "shipping_v2": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "logistics_integration": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "order_tracking": {
+        "configured": true,
+        "effective": false,
+        "status": "blocked",
+        "prerequisites": [
+          "logistics_integration",
+          "shipping_v2"
+        ],
+        "unsatisfied": [
+          "logistics_integration"
+        ]
+      },
+      "same_day_delivery": {
+        "configured": true,
+        "effective": false,
+        "status": "blocked",
+        "prerequisites": [
+          "inventory_v2",
+          "logistics_integration",
+          "shipping_v2",
+          "warehouse_management"
+        ],
+        "unsatisfied": [
+          "logistics_integration",
+          "warehouse_management"
+        ]
+      },
+      "delivery_estimates": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "shipping_v2"
+        ],
+        "unsatisfied": []
+      },
+      "express_shipping": {
+        "configured": true,
+        "effective": false,
+        "status": "blocked",
+        "prerequisites": [
+          "logistics_integration",
+          "shipping_v2"
+        ],
+        "unsatisfied": [
+          "logistics_integration"
+        ]
+      },
+      "scheduled_delivery": {
+        "configured": true,
+        "effective": false,
+        "status": "blocked",
+        "prerequisites": [
+          "logistics_integration",
+          "shipping_v2",
+          "warehouse_management"
+        ],
+        "unsatisfied": [
+          "logistics_integration",
+          "warehouse_management"
+        ]
+      },
+      "smart_shipping_quotes": {
+        "configured": true,
+        "effective": false,
+        "status": "blocked",
+        "prerequisites": [
+          "cart_engine_v2",
+          "logistics_integration",
+          "shipping_v2"
+        ],
+        "unsatisfied": [
+          "logistics_integration"
+        ]
+      },
+      "shipping_banner": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "delivery_help_center": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "authentication_v2": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "security_engine": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "fraud_detection": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "payment_v2",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "two_factor_authentication": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "authentication_v2"
+        ],
+        "unsatisfied": []
+      },
+      "secure_checkout": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "authentication_v2",
+          "new_checkout",
+          "payment_v2",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "trusted_devices": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "authentication_v2",
+          "customer_accounts"
+        ],
+        "unsatisfied": []
+      },
+      "account_risk_scoring": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "authentication_v2",
+          "customer_accounts",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "high_value_order_verification": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "authentication_v2",
+          "customer_accounts",
+          "payment_v2",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "security_notice": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "privacy_center_redesign": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "promotion_engine": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "campaign_management": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "discount_engine": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "promotion_engine"
+        ],
+        "unsatisfied": []
+      },
+      "coupon_codes": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "cart_engine_v2",
+          "promotion_engine"
+        ],
+        "unsatisfied": []
+      },
+      "flash_sales": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "campaign_management",
+          "inventory_v2",
+          "promotion_engine"
+        ],
+        "unsatisfied": []
+      },
+      "personalized_offers": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "campaign_management",
+          "customer_accounts",
+          "promotion_engine",
+          "recommendation_engine"
+        ],
+        "unsatisfied": []
+      },
+      "cart_abandonment_campaigns": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "campaign_management",
+          "cart_engine_v2",
+          "customer_accounts",
+          "customer_engagement_platform"
+        ],
+        "unsatisfied": []
+      },
+      "dynamic_checkout_discounts": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "promotion_engine"
+        ],
+        "unsatisfied": []
+      },
+      "homepage_headline": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "seasonal_theme": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "customer_accounts": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "customer_engagement_platform": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "loyalty_rewards": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "customer_accounts",
+          "customer_engagement_platform"
+        ],
+        "unsatisfied": []
+      },
+      "premium_support": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "customer_engagement_platform"
+        ],
+        "unsatisfied": []
+      },
+      "customer_wallet": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "customer_accounts",
+          "payment_v2",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "personalized_dashboard": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "customer_accounts"
+        ],
+        "unsatisfied": []
+      },
+      "vip_checkout": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "customer_accounts",
+          "customer_engagement_platform",
+          "new_checkout",
+          "payment_v2"
+        ],
+        "unsatisfied": []
+      },
+      "reward_redemption": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "customer_accounts",
+          "customer_engagement_platform",
+          "promotion_engine"
+        ],
+        "unsatisfied": []
+      },
+      "customer_help_widget": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "customer_dashboard_redesign": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "search_v2": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "recommendation_engine": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "smart_search": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "search_v2"
+        ],
+        "unsatisfied": []
+      },
+      "recommendations_v2": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "recommendation_engine"
+        ],
+        "unsatisfied": []
+      },
+      "personalized_search": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "customer_accounts",
+          "recommendation_engine",
+          "search_v2"
+        ],
+        "unsatisfied": []
+      },
+      "stock_aware_recommendations": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "inventory_v2",
+          "recommendation_engine"
+        ],
+        "unsatisfied": []
+      },
+      "promoted_products": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "campaign_management",
+          "promotion_engine",
+          "recommendation_engine",
+          "search_v2"
+        ],
+        "unsatisfied": []
+      },
+      "contextual_product_discovery": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "customer_accounts",
+          "inventory_v2",
+          "recommendation_engine",
+          "search_v2"
+        ],
+        "unsatisfied": []
+      },
+      "product_card_redesign": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "category_navigation_v2": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      }
+    },
+    "values": {
+      "homepage_headline": "CommerceLab Enterprise \u2014 every capability behind a feature flag"
+    },
+    "prerequisite_changes": {
+      "add": [],
+      "remove": []
+    }
+  },
+  "staging": {
+    "summary": {
+      "environment": "Staging",
+      "total_features": 80,
+      "connected_features": 64,
+      "unconnected_features": 16,
+      "relationships": 123,
+      "foundations": 16,
+      "dependents": 48,
+      "independents": 16,
+      "prerequisite_distribution": {
+        "1": 11,
+        "2": 11,
+        "3": 14,
+        "4": 12
+      },
+      "top5_depended_on": [
+        {
+          "feature": "customer_accounts",
+          "dependents": 17
+        },
+        {
+          "feature": "payment_v2",
+          "dependents": 13
+        },
+        {
+          "feature": "inventory_v2",
+          "dependents": 10
+        },
+        {
+          "feature": "security_engine",
+          "dependents": 10
+        },
+        {
+          "feature": "new_checkout",
+          "dependents": 9
+        }
+      ],
+      "configured_enabled": 69,
+      "configured_disabled": 11,
+      "effectively_enabled": 68,
+      "blocked": 1,
+      "blocked_features": [
+        "instant_refunds"
+      ],
+      "unknown": 0
+    },
+    "states": {
+      "payment_v2": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "refund_infrastructure": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "wallet_payments": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "payment_v2",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "saved_payment_methods": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "customer_accounts",
+          "payment_v2",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "installment_payments": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "customer_accounts",
+          "payment_v2",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "instant_refunds": {
+        "configured": true,
+        "effective": false,
+        "status": "blocked",
+        "prerequisites": [
+          "customer_accounts",
+          "payment_v2",
+          "refund_infrastructure",
+          "security_engine"
+        ],
+        "unsatisfied": [
+          "refund_infrastructure"
+        ]
+      },
+      "payment_retry": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "payment_v2"
+        ],
+        "unsatisfied": []
+      },
+      "one_click_payment": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "authentication_v2",
+          "customer_accounts",
+          "payment_v2",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "payment_receipt_redesign": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "payment_help_center": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "new_checkout": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "cart_engine_v2": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "express_checkout": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "authentication_v2",
+          "new_checkout",
+          "payment_v2"
+        ],
+        "unsatisfied": []
+      },
+      "guest_checkout": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "new_checkout"
+        ],
+        "unsatisfied": []
+      },
+      "one_click_purchase": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "cart_engine_v2",
+          "customer_accounts",
+          "new_checkout",
+          "payment_v2"
+        ],
+        "unsatisfied": []
+      },
+      "checkout_address_validation": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "new_checkout",
+          "shipping_v2"
+        ],
+        "unsatisfied": []
+      },
+      "checkout_order_summary": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "cart_engine_v2",
+          "new_checkout",
+          "shipping_v2"
+        ],
+        "unsatisfied": []
+      },
+      "checkout_recovery": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "cart_engine_v2",
+          "customer_engagement_platform",
+          "new_checkout"
+        ],
+        "unsatisfied": []
+      },
+      "checkout_button_redesign": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "checkout_progress_indicator": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "inventory_v2": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "warehouse_management": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "real_time_stock": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "inventory_v2"
+        ],
+        "unsatisfied": []
+      },
+      "inventory_reservation": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "inventory_v2",
+          "warehouse_management"
+        ],
+        "unsatisfied": []
+      },
+      "low_stock_alerts": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "customer_engagement_platform",
+          "inventory_v2"
+        ],
+        "unsatisfied": []
+      },
+      "multi_warehouse_stock": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "inventory_v2",
+          "logistics_integration",
+          "warehouse_management"
+        ],
+        "unsatisfied": []
+      },
+      "backorder_management": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "customer_engagement_platform",
+          "inventory_v2",
+          "warehouse_management"
+        ],
+        "unsatisfied": []
+      },
+      "stock_aware_checkout": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "cart_engine_v2",
+          "inventory_v2",
+          "new_checkout",
+          "warehouse_management"
+        ],
+        "unsatisfied": []
+      },
+      "inventory_badges": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "stock_display_redesign": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "shipping_v2": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "logistics_integration": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "order_tracking": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "logistics_integration",
+          "shipping_v2"
+        ],
+        "unsatisfied": []
+      },
+      "same_day_delivery": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "inventory_v2",
+          "logistics_integration",
+          "shipping_v2",
+          "warehouse_management"
+        ],
+        "unsatisfied": []
+      },
+      "delivery_estimates": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "shipping_v2"
+        ],
+        "unsatisfied": []
+      },
+      "express_shipping": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "logistics_integration",
+          "shipping_v2"
+        ],
+        "unsatisfied": []
+      },
+      "scheduled_delivery": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "logistics_integration",
+          "shipping_v2",
+          "warehouse_management"
+        ],
+        "unsatisfied": []
+      },
+      "smart_shipping_quotes": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "cart_engine_v2",
+          "logistics_integration",
+          "shipping_v2"
+        ],
+        "unsatisfied": []
+      },
+      "shipping_banner": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "delivery_help_center": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "authentication_v2": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "security_engine": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "fraud_detection": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "payment_v2",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "two_factor_authentication": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "authentication_v2"
+        ],
+        "unsatisfied": []
+      },
+      "secure_checkout": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "authentication_v2",
+          "new_checkout",
+          "payment_v2",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "trusted_devices": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "authentication_v2",
+          "customer_accounts"
+        ],
+        "unsatisfied": []
+      },
+      "account_risk_scoring": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "authentication_v2",
+          "customer_accounts",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "high_value_order_verification": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "authentication_v2",
+          "customer_accounts",
+          "payment_v2",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "security_notice": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "privacy_center_redesign": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "promotion_engine": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "campaign_management": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "discount_engine": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "promotion_engine"
+        ],
+        "unsatisfied": []
+      },
+      "coupon_codes": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "cart_engine_v2",
+          "promotion_engine"
+        ],
+        "unsatisfied": []
+      },
+      "flash_sales": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "campaign_management",
+          "inventory_v2",
+          "promotion_engine"
+        ],
+        "unsatisfied": []
+      },
+      "personalized_offers": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "campaign_management",
+          "customer_accounts",
+          "promotion_engine",
+          "recommendation_engine"
+        ],
+        "unsatisfied": []
+      },
+      "cart_abandonment_campaigns": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "campaign_management",
+          "cart_engine_v2",
+          "customer_accounts",
+          "customer_engagement_platform"
+        ],
+        "unsatisfied": []
+      },
+      "dynamic_checkout_discounts": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "promotion_engine"
+        ],
+        "unsatisfied": []
+      },
+      "homepage_headline": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "seasonal_theme": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "customer_accounts": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "customer_engagement_platform": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "loyalty_rewards": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "customer_accounts",
+          "customer_engagement_platform"
+        ],
+        "unsatisfied": []
+      },
+      "premium_support": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "customer_engagement_platform"
+        ],
+        "unsatisfied": []
+      },
+      "customer_wallet": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "customer_accounts",
+          "payment_v2",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "personalized_dashboard": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "customer_accounts"
+        ],
+        "unsatisfied": []
+      },
+      "vip_checkout": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "customer_accounts",
+          "customer_engagement_platform",
+          "new_checkout",
+          "payment_v2"
+        ],
+        "unsatisfied": []
+      },
+      "reward_redemption": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "customer_accounts",
+          "customer_engagement_platform",
+          "promotion_engine"
+        ],
+        "unsatisfied": []
+      },
+      "customer_help_widget": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "customer_dashboard_redesign": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "search_v2": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "recommendation_engine": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "smart_search": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "search_v2"
+        ],
+        "unsatisfied": []
+      },
+      "recommendations_v2": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "recommendation_engine"
+        ],
+        "unsatisfied": []
+      },
+      "personalized_search": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "customer_accounts",
+          "recommendation_engine",
+          "search_v2"
+        ],
+        "unsatisfied": []
+      },
+      "stock_aware_recommendations": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "inventory_v2",
+          "recommendation_engine"
+        ],
+        "unsatisfied": []
+      },
+      "promoted_products": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "campaign_management",
+          "promotion_engine",
+          "recommendation_engine",
+          "search_v2"
+        ],
+        "unsatisfied": []
+      },
+      "contextual_product_discovery": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "customer_accounts",
+          "inventory_v2",
+          "recommendation_engine",
+          "search_v2"
+        ],
+        "unsatisfied": []
+      },
+      "product_card_redesign": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "category_navigation_v2": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      }
+    },
+    "values": {
+      "homepage_headline": "Staging preview: next season's finds"
+    },
+    "prerequisite_changes": {
+      "add": [
+        {
+          "feature": "express_checkout",
+          "prerequisite": "authentication_v2",
+          "reason": "Staging release requires signed-in customers for express checkout."
+        },
+        {
+          "feature": "wallet_payments",
+          "prerequisite": "security_engine",
+          "reason": "Wallet payments are risk-screened before the next release."
+        },
+        {
+          "feature": "saved_payment_methods",
+          "prerequisite": "security_engine",
+          "reason": "Stored payment methods must pass risk evaluation in the upcoming release."
+        }
+      ],
+      "remove": []
+    }
+  },
+  "production-demo": {
+    "summary": {
+      "environment": "Production Demo",
+      "total_features": 80,
+      "connected_features": 64,
+      "unconnected_features": 16,
+      "relationships": 125,
+      "foundations": 16,
+      "dependents": 48,
+      "independents": 16,
+      "prerequisite_distribution": {
+        "1": 10,
+        "2": 12,
+        "3": 13,
+        "4": 13
+      },
+      "top5_depended_on": [
+        {
+          "feature": "customer_accounts",
+          "dependents": 17
+        },
+        {
+          "feature": "payment_v2",
+          "dependents": 13
+        },
+        {
+          "feature": "security_engine",
+          "dependents": 11
+        },
+        {
+          "feature": "inventory_v2",
+          "dependents": 10
+        },
+        {
+          "feature": "new_checkout",
+          "dependents": 9
+        }
+      ],
+      "configured_enabled": 42,
+      "configured_disabled": 38,
+      "effectively_enabled": 39,
+      "blocked": 3,
+      "blocked_features": [
+        "low_stock_alerts",
+        "loyalty_rewards",
+        "recommendations_v2"
+      ],
+      "unknown": 0
+    },
+    "states": {
+      "payment_v2": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "refund_infrastructure": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "wallet_payments": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "payment_v2",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "saved_payment_methods": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "customer_accounts",
+          "payment_v2"
+        ],
+        "unsatisfied": []
+      },
+      "installment_payments": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "customer_accounts",
+          "payment_v2",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "instant_refunds": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "customer_accounts",
+          "payment_v2",
+          "refund_infrastructure",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "payment_retry": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "payment_v2"
+        ],
+        "unsatisfied": []
+      },
+      "one_click_payment": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "authentication_v2",
+          "customer_accounts",
+          "payment_v2",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "payment_receipt_redesign": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "payment_help_center": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "new_checkout": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "cart_engine_v2": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "express_checkout": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "authentication_v2",
+          "new_checkout",
+          "payment_v2",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "guest_checkout": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "new_checkout"
+        ],
+        "unsatisfied": []
+      },
+      "one_click_purchase": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "cart_engine_v2",
+          "customer_accounts",
+          "new_checkout",
+          "payment_v2"
+        ],
+        "unsatisfied": []
+      },
+      "checkout_address_validation": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "new_checkout",
+          "shipping_v2"
+        ],
+        "unsatisfied": []
+      },
+      "checkout_order_summary": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "cart_engine_v2",
+          "new_checkout",
+          "shipping_v2"
+        ],
+        "unsatisfied": []
+      },
+      "checkout_recovery": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "cart_engine_v2",
+          "customer_engagement_platform",
+          "new_checkout"
+        ],
+        "unsatisfied": [
+          "customer_engagement_platform"
+        ]
+      },
+      "checkout_button_redesign": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "checkout_progress_indicator": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "inventory_v2": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "warehouse_management": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "real_time_stock": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "inventory_v2"
+        ],
+        "unsatisfied": []
+      },
+      "inventory_reservation": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "inventory_v2",
+          "warehouse_management"
+        ],
+        "unsatisfied": []
+      },
+      "low_stock_alerts": {
+        "configured": true,
+        "effective": false,
+        "status": "blocked",
+        "prerequisites": [
+          "customer_engagement_platform",
+          "inventory_v2"
+        ],
+        "unsatisfied": [
+          "customer_engagement_platform"
+        ]
+      },
+      "multi_warehouse_stock": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "inventory_v2",
+          "logistics_integration",
+          "warehouse_management"
+        ],
+        "unsatisfied": []
+      },
+      "backorder_management": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "customer_engagement_platform",
+          "inventory_v2",
+          "warehouse_management"
+        ],
+        "unsatisfied": [
+          "customer_engagement_platform"
+        ]
+      },
+      "stock_aware_checkout": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "cart_engine_v2",
+          "inventory_v2",
+          "new_checkout",
+          "warehouse_management"
+        ],
+        "unsatisfied": []
+      },
+      "inventory_badges": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "stock_display_redesign": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "shipping_v2": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "logistics_integration": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "order_tracking": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "logistics_integration",
+          "shipping_v2"
+        ],
+        "unsatisfied": []
+      },
+      "same_day_delivery": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "inventory_v2",
+          "logistics_integration",
+          "shipping_v2",
+          "warehouse_management"
+        ],
+        "unsatisfied": []
+      },
+      "delivery_estimates": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "shipping_v2"
+        ],
+        "unsatisfied": []
+      },
+      "express_shipping": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "logistics_integration",
+          "shipping_v2"
+        ],
+        "unsatisfied": []
+      },
+      "scheduled_delivery": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "logistics_integration",
+          "shipping_v2",
+          "warehouse_management"
+        ],
+        "unsatisfied": []
+      },
+      "smart_shipping_quotes": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "cart_engine_v2",
+          "logistics_integration",
+          "shipping_v2"
+        ],
+        "unsatisfied": []
+      },
+      "shipping_banner": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "delivery_help_center": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "authentication_v2": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "security_engine": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "fraud_detection": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "payment_v2",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "two_factor_authentication": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "authentication_v2"
+        ],
+        "unsatisfied": []
+      },
+      "secure_checkout": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "authentication_v2",
+          "new_checkout",
+          "payment_v2",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "trusted_devices": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "authentication_v2",
+          "customer_accounts"
+        ],
+        "unsatisfied": []
+      },
+      "account_risk_scoring": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "authentication_v2",
+          "customer_accounts",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "high_value_order_verification": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "authentication_v2",
+          "customer_accounts",
+          "payment_v2",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "security_notice": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "privacy_center_redesign": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "promotion_engine": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "campaign_management": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "discount_engine": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "cart_engine_v2",
+          "promotion_engine"
+        ],
+        "unsatisfied": []
+      },
+      "coupon_codes": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "cart_engine_v2",
+          "promotion_engine",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "flash_sales": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "campaign_management",
+          "inventory_v2",
+          "promotion_engine"
+        ],
+        "unsatisfied": [
+          "campaign_management"
+        ]
+      },
+      "personalized_offers": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "campaign_management",
+          "customer_accounts",
+          "promotion_engine",
+          "recommendation_engine"
+        ],
+        "unsatisfied": [
+          "campaign_management",
+          "recommendation_engine"
+        ]
+      },
+      "cart_abandonment_campaigns": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "campaign_management",
+          "cart_engine_v2",
+          "customer_accounts",
+          "customer_engagement_platform"
+        ],
+        "unsatisfied": [
+          "campaign_management",
+          "customer_engagement_platform"
+        ]
+      },
+      "dynamic_checkout_discounts": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "promotion_engine"
+        ],
+        "unsatisfied": []
+      },
+      "homepage_headline": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "seasonal_theme": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "customer_accounts": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "customer_engagement_platform": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "loyalty_rewards": {
+        "configured": true,
+        "effective": false,
+        "status": "blocked",
+        "prerequisites": [
+          "customer_accounts",
+          "customer_engagement_platform"
+        ],
+        "unsatisfied": [
+          "customer_engagement_platform"
+        ]
+      },
+      "premium_support": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "customer_engagement_platform"
+        ],
+        "unsatisfied": [
+          "customer_engagement_platform"
+        ]
+      },
+      "customer_wallet": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "customer_accounts",
+          "payment_v2",
+          "security_engine"
+        ],
+        "unsatisfied": []
+      },
+      "personalized_dashboard": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "customer_accounts"
+        ],
+        "unsatisfied": []
+      },
+      "vip_checkout": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "customer_accounts",
+          "customer_engagement_platform",
+          "new_checkout",
+          "payment_v2"
+        ],
+        "unsatisfied": [
+          "customer_engagement_platform"
+        ]
+      },
+      "reward_redemption": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "customer_accounts",
+          "customer_engagement_platform",
+          "promotion_engine"
+        ],
+        "unsatisfied": [
+          "customer_engagement_platform"
+        ]
+      },
+      "customer_help_widget": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "customer_dashboard_redesign": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "search_v2": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "recommendation_engine": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "smart_search": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "search_v2"
+        ],
+        "unsatisfied": []
+      },
+      "recommendations_v2": {
+        "configured": true,
+        "effective": false,
+        "status": "blocked",
+        "prerequisites": [
+          "recommendation_engine"
+        ],
+        "unsatisfied": [
+          "recommendation_engine"
+        ]
+      },
+      "personalized_search": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "customer_accounts",
+          "recommendation_engine",
+          "search_v2"
+        ],
+        "unsatisfied": [
+          "recommendation_engine"
+        ]
+      },
+      "stock_aware_recommendations": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "inventory_v2",
+          "recommendation_engine"
+        ],
+        "unsatisfied": [
+          "recommendation_engine"
+        ]
+      },
+      "promoted_products": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "campaign_management",
+          "promotion_engine",
+          "recommendation_engine",
+          "search_v2"
+        ],
+        "unsatisfied": [
+          "campaign_management",
+          "recommendation_engine"
+        ]
+      },
+      "contextual_product_discovery": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [
+          "customer_accounts",
+          "inventory_v2",
+          "recommendation_engine",
+          "search_v2"
+        ],
+        "unsatisfied": [
+          "recommendation_engine"
+        ]
+      },
+      "product_card_redesign": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      },
+      "category_navigation_v2": {
+        "configured": false,
+        "effective": false,
+        "status": "disabled",
+        "prerequisites": [],
+        "unsatisfied": []
+      }
+    },
+    "values": {
+      "homepage_headline": "Good days start with great finds \u2726"
+    },
+    "prerequisite_changes": {
+      "add": [
+        {
+          "feature": "express_checkout",
+          "prerequisite": "authentication_v2",
+          "reason": "Production requires authenticated customers for express checkout."
+        },
+        {
+          "feature": "express_checkout",
+          "prerequisite": "security_engine",
+          "reason": "Production express checkout is risk-screened."
+        },
+        {
+          "feature": "wallet_payments",
+          "prerequisite": "security_engine",
+          "reason": "Production wallet payments are risk-screened."
+        },
+        {
+          "feature": "coupon_codes",
+          "prerequisite": "security_engine",
+          "reason": "Coupon abuse protection required before coupons go live."
+        },
+        {
+          "feature": "discount_engine",
+          "prerequisite": "cart_engine_v2",
+          "reason": "Production discounts are only computed by the v2 cart engine."
+        }
+      ],
+      "remove": []
+    }
+  }
+}

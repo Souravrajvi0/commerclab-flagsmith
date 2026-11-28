@@ -24,6 +24,10 @@ CREATE TABLE IF NOT EXISTS orders (
   id TEXT PRIMARY KEY, cart_id TEXT NOT NULL, identity_id TEXT NOT NULL,
   total_cents INTEGER NOT NULL, status TEXT NOT NULL, pipeline TEXT NOT NULL, created_at TEXT NOT NULL
 );
+-- additive: per-order details for the Enterprise checkout (shipping, payment, discounts, flags used)
+CREATE TABLE IF NOT EXISTS order_details (
+  order_id TEXT PRIMARY KEY, details TEXT NOT NULL, created_at TEXT NOT NULL
+);
 `)
 
 export const db = drizzle(sqlite, { schema })

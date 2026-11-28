@@ -1,0 +1,29 @@
+{
+  "environment": "development",
+  "name": "Development",
+  "purpose": "Primary Flag Atlas demonstration environment. All 120 baseline relationships. Logistics and warehouse foundations are OFF to produce realistic dependency-blocked inventory and shipping features; four dependents are manually OFF to contrast manual disablement with dependency blocking.",
+  "default_enabled": true,
+  "disabled": [
+    "warehouse_management",
+    "logistics_integration",
+
+    "installment_payments",
+    "checkout_recovery",
+    "personalized_offers",
+    "premium_support",
+
+    "payment_help_center",
+    "checkout_button_redesign",
+    "stock_display_redesign",
+    "privacy_center_redesign",
+    "seasonal_theme",
+    "customer_dashboard_redesign"
+  ],
+  "values": {
+    "homepage_headline": "CommerceLab Enterprise — every capability behind a feature flag"
+  },
+  "prerequisite_changes": {
+    "add": [],
+    "remove": []
+  }
+}
