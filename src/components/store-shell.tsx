@@ -25,8 +25,13 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
               CL
             </span>
             <div>
-              <p className="text-base font-semibold tracking-tight text-stone-900">CommerceLab</p>
-              <p className="text-[11px] text-stone-500">Quality goods · Fast delivery</p>
+              <p className="text-base font-semibold tracking-tight text-stone-900">
+                CommerceLab
+                <span className="ms-2 rounded-md bg-violet-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-violet-800">
+                  Enterprise
+                </span>
+              </p>
+              <p className="text-[11px] text-stone-500">80-flag demo · Flags drive checkout & catalog</p>
             </div>
           </Link>
           <nav className="flex flex-wrap items-center gap-1 text-sm">

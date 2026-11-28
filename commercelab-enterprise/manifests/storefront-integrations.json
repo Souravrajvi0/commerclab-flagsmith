@@ -1,5 +1,5 @@
 {
-  "profile_env": "COMMERCELAB_FLAG_PROFILE=enterprise",
+  "profile_env": "FLAGSMITH_ENVIRONMENT_KEY=<CommerceLab Enterprise / Development>",
   "evaluation": "Effective flag state from the Flagsmith SDK: browser via flagsmith/react (src/hooks/useCapability.ts), server via flagsmith/isomorphic (src/lib/flagsmith/evaluate.ts -> getServerCapabilities). Native prerequisites are enforced by Flagsmith; the storefront never re-evaluates dependencies.",
   "fallback": "On Flagsmith error/timeout every capability resolves to off; store browsing, cart and legacy checkout keep working.",
   "status_legend": "test status values: not-run | pass | fail. Only the VM agent may change them after actually executing the test.",

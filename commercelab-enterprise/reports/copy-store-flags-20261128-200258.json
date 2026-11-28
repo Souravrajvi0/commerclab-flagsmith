@@ -1,0 +1,82 @@
+{
+  "ran_at": "2026-11-28T20:02:52.382671+00:00",
+  "store_feature_count": 13,
+  "copied": [
+    "discount_percentage",
+    "legacy_checkout",
+    "shipping_threshold",
+    "test"
+  ],
+  "updated_metadata": [],
+  "env_states_synced": [
+    {
+      "feature": "discount_percentage",
+      "patch": {
+        "enabled": true
+      }
+    },
+    {
+      "feature": "homepage_headline",
+      "patch": {
+        "feature_state_value": "Hello sourav"
+      }
+    },
+    {
+      "feature": "legacy_checkout",
+      "patch": {
+        "enabled": true
+      }
+    },
+    {
+      "feature": "premium_support",
+      "patch": {
+        "enabled": true
+      }
+    },
+    {
+      "feature": "shipping_threshold",
+      "patch": {
+        "enabled": true
+      }
+    }
+  ],
+  "skipped": [
+    {
+      "feature": "discount_engine",
+      "reason": "already present on Enterprise"
+    },
+    {
+      "feature": "express_checkout",
+      "reason": "already present on Enterprise"
+    },
+    {
+      "feature": "fraud_detection",
+      "reason": "already present on Enterprise"
+    },
+    {
+      "feature": "homepage_headline",
+      "reason": "already present on Enterprise"
+    },
+    {
+      "feature": "loyalty_rewards",
+      "reason": "already present on Enterprise"
+    },
+    {
+      "feature": "new_checkout",
+      "reason": "already present on Enterprise"
+    },
+    {
+      "feature": "payment_v2",
+      "reason": "already present on Enterprise"
+    },
+    {
+      "feature": "premium_support",
+      "reason": "already present on Enterprise"
+    },
+    {
+      "feature": "recommendations_v2",
+      "reason": "already present on Enterprise"
+    }
+  ],
+  "errors": []
+}

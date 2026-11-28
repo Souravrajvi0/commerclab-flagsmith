@@ -88,20 +88,14 @@ describe('delivery estimates', () => {
 })
 
 describe('capabilities', () => {
-  it('store profile keeps legacy constants and names', () => {
-    const caps = resolveCapabilities('store', { flash_sale_mode: true })
-    expect(caps.flashSales).toBe(true)
-    expect(caps.realTimeStock).toBe(true)
-    expect(caps.walletPayments).toBe(false)
-  })
-  it('enterprise profile reads only effective flag states and defaults to off', () => {
-    const caps = resolveCapabilities('enterprise', { express_checkout: true })
+  it('reads only effective flag states and defaults to off', () => {
+    const caps = resolveCapabilities({ express_checkout: true })
     expect(caps.expressCheckout).toBe(true)
     expect(caps.realTimeStock).toBe(false)
-    expect(Object.values(resolveCapabilities('enterprise', {})).every((v) => v === false)).toBe(true)
+    expect(Object.values(resolveCapabilities({})).every((v) => v === false)).toBe(true)
   })
-  it('enterprise profile references 19 distinct flags', () => {
-    expect(flagNamesForProfile('enterprise')).toHaveLength(19)
+  it('references 19 distinct flags', () => {
+    expect(flagNamesForProfile()).toHaveLength(19)
     expect(Object.keys(CAPABILITIES)).toHaveLength(20) // salePriceDisplay shares discount_engine
   })
 })
