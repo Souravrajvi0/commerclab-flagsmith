@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #faf9f7;
+  --foreground: #1c1917;
+  --accent: #0ea5e9;
+  --accent-warm: #f59e0b;
+  --card: #ffffff;
+  --border: #e7e5e4;
+  --muted: #78716c;
+}
+
+body {
+  color: var(--foreground);
+  background-color: var(--background);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  background-image:
+    radial-gradient(ellipse 90% 50% at 50% -20%, rgba(14, 165, 233, 0.12), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(251, 191, 36, 0.1), transparent),
+    radial-gradient(ellipse 50% 30% at 0% 100%, rgba(167, 243, 208, 0.15), transparent);
+  background-attachment: fixed;
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-2xl border border-stone-200/80 bg-white shadow-md shadow-stone-200/50;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-sky-500/30 transition hover:bg-sky-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-xl border border-stone-200 bg-white px-5 py-2.5 text-sm font-medium text-stone-700 shadow-sm transition hover:border-sky-200 hover:bg-sky-50 hover:text-sky-800;
+  }
+  .chip {
+    @apply rounded-full border border-stone-200 bg-white px-3 py-1 text-xs font-medium text-stone-600 shadow-sm;
+  }
+}
