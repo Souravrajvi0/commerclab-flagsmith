@@ -2,7 +2,8 @@ import { cookies } from 'next/headers'
 import Link from 'next/link'
 import { cartPricingLines } from '@/lib/commerce/catalog'
 import { buildQuote, formatCents } from '@/lib/commerce/pricing'
-import { getServerCapabilities } from '@/lib/flagsmith/server-capabilities'
+import { getServerCapabilities, getFlagProfile } from '@/lib/flagsmith/server-capabilities'
+import { CartFoundationNotes } from '@/components/enterprise/cart-foundation'
 
 export const dynamic = 'force-dynamic'
 
@@ -23,11 +24,13 @@ export default async function CartPage() {
     )
   }
   const { caps } = await getServerCapabilities()
+  const profile = getFlagProfile()
   const quote = buildQuote({ lines, caps })
 
   return (
     <div className="mx-auto max-w-2xl space-y-8">
       <h1 className="text-3xl font-bold text-stone-900">Your cart</h1>
+      {profile === 'enterprise' && <CartFoundationNotes caps={caps} />}
       <ul className="divide-y divide-stone-100 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
         {quote.lines.map((l) => (
           <li key={l.productId} className="flex flex-wrap items-center justify-between gap-4 px-5 py-4">

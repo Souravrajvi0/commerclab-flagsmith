@@ -42,6 +42,11 @@ export default async function ProductsPage({
           </p>
         )}
         <PersonalizedSearchNote caps={caps} />
+        {caps.searchV2 && (
+          <p data-testid="search-v2-foundation" className="text-[10px] text-stone-400">
+            search_v2 foundation on (gates smart_search when off in Flagsmith)
+          </p>
+        )}
       </header>
       <PromotedProductsRow caps={caps} names={rows.slice(0, 5).map((p) => p.name)} />
       <ProductsToolbarSuspense

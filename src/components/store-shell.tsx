@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { PremiumSupport } from './premium-support'
 import { EnterpriseGlobalChrome } from './enterprise/global-chrome'
+import { EnterpriseFoundationStrip } from './enterprise/foundation-strip'
 import { useCapability, useFlagProfile } from '@/hooks/useCapability'
 
 const NAV = [
@@ -66,6 +67,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       <main className="mx-auto min-h-[70vh] max-w-6xl px-6 py-10">{children}</main>
+      <EnterpriseFoundationStrip />
       <footer className="border-t border-stone-200 bg-white/60 px-6 py-8 text-center text-xs text-stone-500">
         © {new Date().getFullYear()} CommerceLab · Demo checkout ·{' '}
         {premium ? 'Premium support available' : 'Customer support 24/7'}

@@ -86,6 +86,27 @@ export const CAPABILITIES = {
   trustedDevices: { enterprise: 'trusted_devices', store: false, behaviour: 'Trust this device checkbox' },
   highValueOrderVerification: { enterprise: 'high_value_order_verification', store: false, behaviour: 'High-value order confirmation step' },
   secureCheckout: { enterprise: 'secure_checkout', store: false, behaviour: 'Secure checkout trust row' },
+  // Bucket-two foundations (subtle UI + server gates; store profile: always off)
+  cartEngineV2: { enterprise: 'cart_engine_v2', store: false, behaviour: 'Cart calculation foundation' },
+  searchV2: { enterprise: 'search_v2', store: false, behaviour: 'Search foundation (gates smart_search)' },
+  recommendationEngine: { enterprise: 'recommendation_engine', store: false, behaviour: 'Recommendations foundation' },
+  inventoryV2: { enterprise: 'inventory_v2', store: false, behaviour: 'Inventory foundation' },
+  warehouseManagement: { enterprise: 'warehouse_management', store: false, behaviour: 'Warehouse foundation' },
+  inventoryReservation: { enterprise: 'inventory_reservation', store: false, behaviour: 'Reserve stock while checking out' },
+  stockAwareCheckout: { enterprise: 'stock_aware_checkout', store: false, behaviour: 'Block checkout when qty > stock' },
+  logisticsIntegration: { enterprise: 'logistics_integration', store: false, behaviour: 'Carrier integration foundation' },
+  shippingV2: { enterprise: 'shipping_v2', store: false, behaviour: 'Shipping foundation' },
+  paymentV2: { enterprise: 'payment_v2', store: false, behaviour: 'Payments foundation' },
+  refundInfrastructure: { enterprise: 'refund_infrastructure', store: false, behaviour: 'Refund processing foundation' },
+  fraudDetection: { enterprise: 'fraud_detection', store: false, behaviour: 'Simulated fraud screening copy on decline' },
+  securityEngine: { enterprise: 'security_engine', store: false, behaviour: 'Risk engine foundation' },
+  accountRiskScoring: { enterprise: 'account_risk_scoring', store: false, behaviour: 'Account risk foundation' },
+  authenticationV2: { enterprise: 'authentication_v2', store: false, behaviour: 'Auth foundation (demo)' },
+  customerAccounts: { enterprise: 'customer_accounts', store: false, behaviour: 'Customer profile foundation' },
+  customerEngagementPlatform: { enterprise: 'customer_engagement_platform', store: false, behaviour: 'Engagement/loyalty foundation' },
+  stockAwareRecommendations: { enterprise: 'stock_aware_recommendations', store: false, behaviour: 'Hide OOS from recommendation sections' },
+  stockDisplayRedesign: { enterprise: 'stock_display_redesign', store: false, behaviour: 'Alternate stock line styling' },
+  testFlag: { enterprise: 'test', store: false, behaviour: 'Internal test flag indicator' },
 } as const satisfies Record<string, CapabilityDef>
 
 export type CapabilityId = keyof typeof CAPABILITIES

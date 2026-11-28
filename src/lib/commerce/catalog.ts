@@ -12,8 +12,9 @@ export function allProducts(): Product[] {
 }
 
 /** Deterministic "recommendations": same category first (excluding the product), then top rated. */
-export function recommendationsFor(product: Product | null, limit = 4): Product[] {
-  const rows = allProducts().filter((p) => !product || p.id !== product.id)
+export function recommendationsFor(product: Product | null, limit = 4, opts?: { hideOutOfStock?: boolean }): Product[] {
+  let rows = allProducts().filter((p) => !product || p.id !== product.id)
+  if (opts?.hideOutOfStock) rows = rows.filter((p) => p.stock > 0)
   return rows
     .sort((a, b) => {
       const ca = product && a.category === product.category ? 1 : 0
@@ -37,6 +38,23 @@ export function categoryCounts(): Record<string, number> {
 }
 
 /** Cart rows joined with products, grouped per product, ready for buildQuote. */
+export function cartStockIssues(cartId: string): { productId: string; name: string; quantity: number; stock: number }[] {
+  const lines = db
+    .select()
+    .from(cartItems)
+    .where(eq(cartItems.cartId, cartId))
+    .all()
+  const out: { productId: string; name: string; quantity: number; stock: number }[] = []
+  for (const line of lines) {
+    const p = db.select().from(products).where(eq(products.id, line.productId)).get()
+    if (!p) continue
+    if (line.quantity > p.stock) {
+      out.push({ productId: p.id, name: p.name, quantity: line.quantity, stock: p.stock })
+    }
+  }
+  return out
+}
+
 export function cartPricingLines(cartId: string): PricingInputLine[] {
   const items = db.select().from(cartItems).where(eq(cartItems.cartId, cartId)).all()
   const lines: PricingInputLine[] = []

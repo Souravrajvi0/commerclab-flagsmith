@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { db } from '@/lib/db/client'
 import { orderDetails, orders } from '@/lib/db/schema'
 import { clearCart } from '@/lib/checkout/cart'
-import { cartPricingLines } from '@/lib/commerce/catalog'
+import { cartPricingLines, cartStockIssues } from '@/lib/commerce/catalog'
 import { estimateDelivery } from '@/lib/commerce/delivery'
 import { buildQuote, type Quote } from '@/lib/commerce/pricing'
 import type { Capabilities } from '@/lib/flags/capabilities'
@@ -89,15 +89,25 @@ export function runEnterpriseCheckout(cartId: string, input: CheckoutRequest, ca
   if (quote.lines.length === 0) return fail(400, 'Your cart is empty.')
   if (quote.couponError) return fail(422, quote.couponError, { capability: 'coupon_codes' })
 
+  if (caps.stockAwareCheckout) {
+    const issues = cartStockIssues(cartId)
+    if (issues.length > 0) {
+      const names = issues.map((i) => `${i.name} (asked ${i.quantity}, ${i.stock} left)`).join('; ')
+      return fail(422, `Stock-aware checkout blocked: ${names}`, { capability: 'stock_aware_checkout', stockIssues: issues })
+    }
+  }
+
   // Simulated payment outcome. Cart is retained on decline.
   if (input.simulateDecline && mode !== 'legacy') {
-    return fail(402, 'The demo payment was declined (simulated).', {
+    const fraudNote = caps.fraudDetection ? ' Fraud screening flagged this attempt (fraud_detection).' : ''
+    return fail(402, `The demo payment was declined (simulated).${fraudNote}`, {
       declined: true,
       retryable: caps.paymentRetry,
       attempt: input.attempt,
       hint: caps.paymentRetry
         ? 'Payment retry is available — your cart and details are kept.'
         : 'Payment retry is unavailable. Return to your cart and start checkout again.',
+      fraudDetection: caps.fraudDetection,
     })
   }
 

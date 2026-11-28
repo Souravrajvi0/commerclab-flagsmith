@@ -10,7 +10,9 @@ export async function HomeFeatured() {
   const display = cardDisplayFrom(caps)
   const featured = db.select().from(products).limit(6).all()
   const flash = caps.flashSales ? flashSaleProducts(3) : []
-  const recs = caps.recommendationsV2 ? recommendationsFor(null, 3) : []
+  const recs = caps.recommendationsV2
+    ? recommendationsFor(null, 3, { hideOutOfStock: caps.stockAwareRecommendations })
+    : []
 
   return (
     <>

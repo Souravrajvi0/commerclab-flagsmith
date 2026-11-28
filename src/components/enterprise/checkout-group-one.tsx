@@ -173,6 +173,7 @@ export function OrderConfirmationExtras({ caps, orderId }: { caps: Capabilities;
       {caps.instantRefunds && (
         <Link href={`/track?order=${orderId}`} data-testid="instant-refunds" className="text-sm font-medium text-sky-700 underline">
           Request instant refund (demo) — instant_refunds
+          {caps.refundInfrastructure ? ' · refund_infrastructure ready' : ' · refund_infrastructure off'}
         </Link>
       )}
       {caps.orderTracking && (

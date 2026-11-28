@@ -25,6 +25,7 @@ export type CardDisplay = {
   lowStock?: boolean // low_stock_alerts
   lowStockThreshold?: number
   inventoryBadges?: boolean // inventory_badges
+  stockDisplayRedesign?: boolean // stock_display_redesign
 }
 
 const LEGACY_DISPLAY: CardDisplay = { salePrice: true, lowStock: true, lowStockThreshold: 10 }
@@ -34,6 +35,16 @@ function prices(product: ProductRow, showSale: boolean) {
   const sale =
     showSale && product.discountPct && product.discountPct > 0 ? price * (1 - product.discountPct / 100) : null
   return { price, sale }
+}
+
+function StockCountLine({ product, display }: { product: ProductRow; display: CardDisplay }) {
+  if (!display.stockCount) return null
+  const redesign = display.stockDisplayRedesign
+  return (
+    <p className={redesign ? 'text-xs font-mono font-semibold uppercase tracking-wide text-indigo-700' : 'text-xs text-emerald-700'}>
+      {product.stock} in stock{redesign ? ' · stock_display_redesign' : ''}
+    </p>
+  )
 }
 
 export function ProductCard({ product, display = LEGACY_DISPLAY }: { product: ProductRow; display?: CardDisplay }) {
@@ -77,7 +88,7 @@ export function ProductCard({ product, display = LEGACY_DISPLAY }: { product: Pr
           <Link href={`/products/${product.slug}`} className="text-lg font-semibold leading-snug text-stone-900 hover:text-sky-700">
             {product.name}
           </Link>
-          {display.stockCount && <p className="text-xs text-emerald-700">{product.stock} in stock</p>}
+          <StockCountLine product={product} display={display} />
           <div className="mt-auto flex items-center justify-between gap-3 pt-3">
             <div className="flex items-baseline gap-2">
               <span className="text-xl font-bold text-stone-900">${(sale ?? price).toFixed(2)}</span>
@@ -120,7 +131,7 @@ export function ProductCard({ product, display = LEGACY_DISPLAY }: { product: Pr
         <p className="text-[11px] font-semibold uppercase tracking-wider text-sky-600">{product.category}</p>
         <h3 className="font-semibold text-stone-900 leading-snug group-hover:text-sky-700">{product.name}</h3>
         <p className="text-sm text-stone-500 line-clamp-2 leading-relaxed">{product.description}</p>
-        {display.stockCount && <p className="text-xs text-emerald-700">{product.stock} in stock</p>}
+        <StockCountLine product={product} display={display} />
         <div className="flex items-center justify-between pt-2">
           <div className="flex items-baseline gap-2">
             {sale ? (
@@ -146,6 +157,7 @@ export function cardDisplayFrom(caps: {
   realTimeStock: boolean
   lowStockAlerts: boolean
   inventoryBadges?: boolean
+  stockDisplayRedesign?: boolean
 }): CardDisplay {
   return {
     redesign: caps.productCardRedesign,
@@ -154,5 +166,6 @@ export function cardDisplayFrom(caps: {
     lowStock: caps.lowStockAlerts,
     lowStockThreshold: 8,
     inventoryBadges: caps.inventoryBadges,
+    stockDisplayRedesign: caps.stockDisplayRedesign,
   }
 }

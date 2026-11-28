@@ -20,6 +20,17 @@ export default async function AccountPage() {
       {caps.customerDashboardRedesign && (
         <p className="text-sm text-violet-700">Dashboard layout v2 — customer_dashboard_redesign</p>
       )}
+      {(caps.authenticationV2 || caps.customerAccounts) && (
+        <p data-testid="account-foundations" className="text-xs text-stone-500">
+          {caps.authenticationV2 && 'authentication_v2 on · '}
+          {caps.customerAccounts && 'customer_accounts on'}
+        </p>
+      )}
+      {caps.customerEngagementPlatform && (
+        <p data-testid="engagement-foundation" className="text-xs text-violet-700">
+          customer_engagement_platform active — loyalty and engagement features can use this foundation.
+        </p>
+      )}
       {caps.personalizedDashboard && (
         <section data-testid="personalized-dashboard" className="grid gap-4 sm:grid-cols-2">
           <div className="glass-panel p-5">

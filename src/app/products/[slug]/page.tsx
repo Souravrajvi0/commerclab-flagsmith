@@ -21,7 +21,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   const price = row.priceCents / 100
   const sale = caps.salePriceDisplay && row.discountPct ? price * (1 - row.discountPct / 100) : null
   const low = caps.lowStockAlerts && row.stock > 0 && row.stock <= LOW_STOCK_THRESHOLD
-  const recs = caps.recommendationsV2 ? recommendationsFor(row, 4) : []
+  const recs = caps.recommendationsV2 ? recommendationsFor(row, 4, { hideOutOfStock: caps.stockAwareRecommendations }) : []
   const standard = caps.deliveryEstimates ? estimateDelivery('standard') : null
   const express = caps.deliveryEstimates && caps.expressShipping ? estimateDelivery('express') : null
 
@@ -48,7 +48,10 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
               </span>
             ) : null}
           </div>
-          <p data-testid="stock-line" className="text-sm text-stone-500">
+          <p
+            data-testid="stock-line"
+            className={`text-sm ${caps.stockDisplayRedesign ? 'rounded-lg border border-indigo-100 bg-indigo-50/80 px-3 py-2 font-mono text-indigo-900' : 'text-stone-500'}`}
+          >
             {caps.realTimeStock ? `${row.stock} in stock` : row.stock > 0 ? 'Available' : 'Currently unavailable'} · ★{' '}
             {row.rating.toFixed(1)} ({row.reviewCount} reviews)
           </p>
