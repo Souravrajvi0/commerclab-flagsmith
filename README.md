@@ -5,7 +5,8 @@ Production-style e-commerce demo for **Flag Atlas** (native Flagsmith dependency
 ## Quick start (this VM)
 
 ```bash
-cd ~/commercelab-ultimate
+git clone https://github.com/Souravrajvi0/commerclab-flagsmith.git
+cd commerclab-flagsmith
 cp .env.example .env.local   # or symlink secrets from ~/flagsmith-validate/.env
 npm run seed
 npm run build
