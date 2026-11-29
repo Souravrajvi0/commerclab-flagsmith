@@ -1,20 +1,8 @@
 {
   "relationships": [
     {
-      "feature": "account_risk_scoring",
-      "prerequisite": "security_engine"
-    },
-    {
-      "feature": "backorder_management",
-      "prerequisite": "inventory_v2"
-    },
-    {
       "feature": "backorder_management",
       "prerequisite": "warehouse_management"
-    },
-    {
-      "feature": "cart_abandonment_campaigns",
-      "prerequisite": "campaign_management"
     },
     {
       "feature": "checkout_address_validation",
@@ -25,24 +13,8 @@
       "prerequisite": "new_checkout"
     },
     {
-      "feature": "checkout_recovery",
-      "prerequisite": "new_checkout"
-    },
-    {
-      "feature": "contextual_product_discovery",
-      "prerequisite": "search_v2"
-    },
-    {
       "feature": "coupon_codes",
       "prerequisite": "cart_engine_v2"
-    },
-    {
-      "feature": "coupon_codes",
-      "prerequisite": "promotion_engine"
-    },
-    {
-      "feature": "customer_wallet",
-      "prerequisite": "payment_v2"
     },
     {
       "feature": "delivery_estimates",
@@ -53,24 +25,12 @@
       "prerequisite": "promotion_engine"
     },
     {
-      "feature": "dynamic_checkout_discounts",
-      "prerequisite": "promotion_engine"
-    },
-    {
-      "feature": "express_checkout",
-      "prerequisite": "new_checkout"
-    },
-    {
       "feature": "express_checkout",
       "prerequisite": "payment_v2"
     },
     {
       "feature": "express_shipping",
       "prerequisite": "logistics_integration"
-    },
-    {
-      "feature": "express_shipping",
-      "prerequisite": "shipping_v2"
     },
     {
       "feature": "flash_sales",
@@ -81,22 +41,6 @@
       "prerequisite": "promotion_engine"
     },
     {
-      "feature": "fraud_detection",
-      "prerequisite": "security_engine"
-    },
-    {
-      "feature": "guest_checkout",
-      "prerequisite": "new_checkout"
-    },
-    {
-      "feature": "high_value_order_verification",
-      "prerequisite": "security_engine"
-    },
-    {
-      "feature": "installment_payments",
-      "prerequisite": "payment_v2"
-    },
-    {
       "feature": "instant_refunds",
       "prerequisite": "refund_infrastructure"
     },
@@ -105,16 +49,8 @@
       "prerequisite": "inventory_v2"
     },
     {
-      "feature": "inventory_reservation",
-      "prerequisite": "warehouse_management"
-    },
-    {
       "feature": "low_stock_alerts",
       "prerequisite": "customer_engagement_platform"
-    },
-    {
-      "feature": "low_stock_alerts",
-      "prerequisite": "inventory_v2"
     },
     {
       "feature": "loyalty_rewards",
@@ -122,27 +58,11 @@
     },
     {
       "feature": "multi_warehouse_stock",
-      "prerequisite": "inventory_v2"
-    },
-    {
-      "feature": "multi_warehouse_stock",
-      "prerequisite": "logistics_integration"
-    },
-    {
-      "feature": "one_click_payment",
-      "prerequisite": "payment_v2"
-    },
-    {
-      "feature": "one_click_purchase",
-      "prerequisite": "new_checkout"
-    },
-    {
-      "feature": "order_tracking",
       "prerequisite": "logistics_integration"
     },
     {
       "feature": "order_tracking",
-      "prerequisite": "shipping_v2"
+      "prerequisite": "logistics_integration"
     },
     {
       "feature": "payment_retry",
@@ -153,20 +73,8 @@
       "prerequisite": "customer_accounts"
     },
     {
-      "feature": "personalized_offers",
-      "prerequisite": "promotion_engine"
-    },
-    {
-      "feature": "personalized_search",
-      "prerequisite": "search_v2"
-    },
-    {
       "feature": "premium_support",
       "prerequisite": "customer_engagement_platform"
-    },
-    {
-      "feature": "promoted_products",
-      "prerequisite": "promotion_engine"
     },
     {
       "feature": "real_time_stock",
@@ -177,16 +85,8 @@
       "prerequisite": "recommendation_engine"
     },
     {
-      "feature": "reward_redemption",
-      "prerequisite": "customer_engagement_platform"
-    },
-    {
       "feature": "same_day_delivery",
       "prerequisite": "logistics_integration"
-    },
-    {
-      "feature": "same_day_delivery",
-      "prerequisite": "shipping_v2"
     },
     {
       "feature": "saved_payment_methods",
@@ -195,10 +95,6 @@
     {
       "feature": "scheduled_delivery",
       "prerequisite": "logistics_integration"
-    },
-    {
-      "feature": "scheduled_delivery",
-      "prerequisite": "shipping_v2"
     },
     {
       "feature": "secure_checkout",
@@ -214,27 +110,11 @@
     },
     {
       "feature": "stock_aware_checkout",
-      "prerequisite": "inventory_v2"
-    },
-    {
-      "feature": "stock_aware_checkout",
       "prerequisite": "new_checkout"
-    },
-    {
-      "feature": "stock_aware_recommendations",
-      "prerequisite": "recommendation_engine"
-    },
-    {
-      "feature": "trusted_devices",
-      "prerequisite": "authentication_v2"
     },
     {
       "feature": "two_factor_authentication",
       "prerequisite": "authentication_v2"
-    },
-    {
-      "feature": "vip_checkout",
-      "prerequisite": "new_checkout"
     },
     {
       "feature": "wallet_payments",
@@ -242,15 +122,8 @@
     }
   ],
   "prerequisites": {
-    "account_risk_scoring": [
-      "security_engine"
-    ],
     "backorder_management": [
-      "inventory_v2",
       "warehouse_management"
-    ],
-    "cart_abandonment_campaigns": [
-      "campaign_management"
     ],
     "checkout_address_validation": [
       "new_checkout"
@@ -258,18 +131,8 @@
     "checkout_order_summary": [
       "new_checkout"
     ],
-    "checkout_recovery": [
-      "new_checkout"
-    ],
-    "contextual_product_discovery": [
-      "search_v2"
-    ],
     "coupon_codes": [
-      "cart_engine_v2",
-      "promotion_engine"
-    ],
-    "customer_wallet": [
-      "payment_v2"
+      "cart_engine_v2"
     ],
     "delivery_estimates": [
       "shipping_v2"
@@ -277,60 +140,33 @@
     "discount_engine": [
       "promotion_engine"
     ],
-    "dynamic_checkout_discounts": [
-      "promotion_engine"
-    ],
     "express_checkout": [
-      "new_checkout",
       "payment_v2"
     ],
     "express_shipping": [
-      "logistics_integration",
-      "shipping_v2"
+      "logistics_integration"
     ],
     "flash_sales": [
       "campaign_management",
       "promotion_engine"
     ],
-    "fraud_detection": [
-      "security_engine"
-    ],
-    "guest_checkout": [
-      "new_checkout"
-    ],
-    "high_value_order_verification": [
-      "security_engine"
-    ],
-    "installment_payments": [
-      "payment_v2"
-    ],
     "instant_refunds": [
       "refund_infrastructure"
     ],
     "inventory_reservation": [
-      "inventory_v2",
-      "warehouse_management"
+      "inventory_v2"
     ],
     "low_stock_alerts": [
-      "customer_engagement_platform",
-      "inventory_v2"
+      "customer_engagement_platform"
     ],
     "loyalty_rewards": [
       "customer_engagement_platform"
     ],
     "multi_warehouse_stock": [
-      "inventory_v2",
       "logistics_integration"
     ],
-    "one_click_payment": [
-      "payment_v2"
-    ],
-    "one_click_purchase": [
-      "new_checkout"
-    ],
     "order_tracking": [
-      "logistics_integration",
-      "shipping_v2"
+      "logistics_integration"
     ],
     "payment_retry": [
       "payment_v2"
@@ -338,17 +174,8 @@
     "personalized_dashboard": [
       "customer_accounts"
     ],
-    "personalized_offers": [
-      "promotion_engine"
-    ],
-    "personalized_search": [
-      "search_v2"
-    ],
     "premium_support": [
       "customer_engagement_platform"
-    ],
-    "promoted_products": [
-      "promotion_engine"
     ],
     "real_time_stock": [
       "inventory_v2"
@@ -356,19 +183,14 @@
     "recommendations_v2": [
       "recommendation_engine"
     ],
-    "reward_redemption": [
-      "customer_engagement_platform"
-    ],
     "same_day_delivery": [
-      "logistics_integration",
-      "shipping_v2"
+      "logistics_integration"
     ],
     "saved_payment_methods": [
       "payment_v2"
     ],
     "scheduled_delivery": [
-      "logistics_integration",
-      "shipping_v2"
+      "logistics_integration"
     ],
     "secure_checkout": [
       "security_engine"
@@ -380,90 +202,40 @@
       "shipping_v2"
     ],
     "stock_aware_checkout": [
-      "inventory_v2",
       "new_checkout"
-    ],
-    "stock_aware_recommendations": [
-      "recommendation_engine"
-    ],
-    "trusted_devices": [
-      "authentication_v2"
     ],
     "two_factor_authentication": [
       "authentication_v2"
-    ],
-    "vip_checkout": [
-      "new_checkout"
     ],
     "wallet_payments": [
       "payment_v2"
     ]
   },
   "dependents": {
-    "security_engine": [
-      "account_risk_scoring",
-      "fraud_detection",
-      "high_value_order_verification",
-      "secure_checkout"
-    ],
-    "inventory_v2": [
-      "backorder_management",
-      "inventory_reservation",
-      "low_stock_alerts",
-      "multi_warehouse_stock",
-      "real_time_stock",
-      "stock_aware_checkout"
-    ],
     "warehouse_management": [
-      "backorder_management",
-      "inventory_reservation"
-    ],
-    "campaign_management": [
-      "cart_abandonment_campaigns",
-      "flash_sales"
+      "backorder_management"
     ],
     "new_checkout": [
       "checkout_address_validation",
       "checkout_order_summary",
-      "checkout_recovery",
-      "express_checkout",
-      "guest_checkout",
-      "one_click_purchase",
-      "stock_aware_checkout",
-      "vip_checkout"
-    ],
-    "search_v2": [
-      "contextual_product_discovery",
-      "personalized_search",
-      "smart_search"
+      "stock_aware_checkout"
     ],
     "cart_engine_v2": [
       "coupon_codes"
     ],
+    "shipping_v2": [
+      "delivery_estimates",
+      "smart_shipping_quotes"
+    ],
     "promotion_engine": [
-      "coupon_codes",
       "discount_engine",
-      "dynamic_checkout_discounts",
-      "flash_sales",
-      "personalized_offers",
-      "promoted_products"
+      "flash_sales"
     ],
     "payment_v2": [
-      "customer_wallet",
       "express_checkout",
-      "installment_payments",
-      "one_click_payment",
       "payment_retry",
       "saved_payment_methods",
       "wallet_payments"
-    ],
-    "shipping_v2": [
-      "delivery_estimates",
-      "express_shipping",
-      "order_tracking",
-      "same_day_delivery",
-      "scheduled_delivery",
-      "smart_shipping_quotes"
     ],
     "logistics_integration": [
       "express_shipping",
@@ -472,24 +244,34 @@
       "same_day_delivery",
       "scheduled_delivery"
     ],
+    "campaign_management": [
+      "flash_sales"
+    ],
     "refund_infrastructure": [
       "instant_refunds"
+    ],
+    "inventory_v2": [
+      "inventory_reservation",
+      "real_time_stock"
     ],
     "customer_engagement_platform": [
       "low_stock_alerts",
       "loyalty_rewards",
-      "premium_support",
-      "reward_redemption"
+      "premium_support"
     ],
     "customer_accounts": [
       "personalized_dashboard"
     ],
     "recommendation_engine": [
-      "recommendations_v2",
-      "stock_aware_recommendations"
+      "recommendations_v2"
+    ],
+    "security_engine": [
+      "secure_checkout"
+    ],
+    "search_v2": [
+      "smart_search"
     ],
     "authentication_v2": [
-      "trusted_devices",
       "two_factor_authentication"
     ]
   }

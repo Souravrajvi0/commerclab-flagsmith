@@ -2,7 +2,7 @@
 
 A realistic, reproducible feature-flag ecosystem for demonstrating **Flag Atlas** (visual dependency
 management inside Flagsmith) at a scale where dependency management actually gets hard:
-**80 flags, 8 domains, 60 native prerequisite relationships**, three environments, and 19 flags
+**80 flags, 8 domains, 30 native prerequisite relationships**, three environments, and 19 flags
 that control real, observable behaviour in the CommerceLab storefront.
 
 CommerceLab Enterprise is a supporting demo environment. Flag Atlas is the actual submission.
@@ -65,8 +65,8 @@ CommerceLab storefront ◀──────┘ flagsmith SDK (browser + server)
 | Foundations (prerequisite targets only) | 16 (2 per domain) |
 | Dependents | 48 (6 per domain) |
 | Independent | 16 (2 per domain) |
-| Development relationships | 60 |
-| Prerequisite distribution | 36 × 1, 12 × 2 |
+| Development relationships | 30 |
+| Prerequisite distribution | 28 × 1, 1 × 2 (on `flash_sales`) |
 
 Domains: payments, checkout, inventory, shipping, security, marketing, customer-experience, discovery.
 The topology is bipartite (dependent → foundation), following the native one-layer rule.
@@ -88,7 +88,7 @@ foundations only), `experimental`, `customer-facing` or `internal-capability`.
 
 | | Development | Staging | Production Demo |
 |---|---|---|---|
-| Relationships | 60 | 63 | 65 |
+| Relationships | 30 | 33 | 35 |
 | Configured ON | 68 | 69 | 42 |
 | Effectively ON | 59 | 68 | 39 |
 | Blocked | 9 | 1 | 3 |

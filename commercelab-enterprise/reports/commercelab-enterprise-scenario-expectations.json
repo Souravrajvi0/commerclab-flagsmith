@@ -4,17 +4,13 @@
       "payment_v2": false
     },
     "newly_blocked": [
-      "customer_wallet",
       "express_checkout",
-      "one_click_payment",
       "payment_retry",
       "saved_payment_methods",
       "wallet_payments"
     ],
     "newly_enabled": [],
-    "already_disabled_dependents": [
-      "installment_payments"
-    ],
+    "already_disabled_dependents": [],
     "still_blocked_dependents": []
   },
   "scenario_2_logistics_on": {
@@ -41,7 +37,6 @@
     "newly_enabled": [
       "backorder_management",
       "express_shipping",
-      "inventory_reservation",
       "multi_warehouse_stock",
       "order_tracking",
       "same_day_delivery",
@@ -51,7 +46,6 @@
     "still_blocked_dependents": []
   },
   "scenario_4_same_day_delivery_prerequisites": [
-    "logistics_integration",
-    "shipping_v2"
+    "logistics_integration"
   ]
 }

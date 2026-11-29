@@ -49,18 +49,13 @@
   "targets": {
     "features": 80,
     "per_domain": 10,
-    "per_domain_roles": {
-      "foundation": 2,
-      "dependent": 6,
-      "independent": 2
-    },
     "foundation": 16,
-    "dependent": 48,
-    "independent": 16,
-    "development_relationships": 60,
+    "dependent": 29,
+    "independent": 35,
+    "development_relationships": 30,
     "prerequisite_distribution": {
-      "1": 36,
-      "2": 12
+      "1": 28,
+      "2": 1
     }
   },
   "adjustments": [
@@ -83,6 +78,11 @@
       "feature": "high_value_order_verification",
       "change": "removed prerequisites customer_accounts and authentication_v2 (4 -> 2)",
       "reason": "Step-up verification is modelled on the security and payment foundations; customer context is application-level in the demo storefront."
+    },
+    {
+      "feature": "enterprise-baseline-30-2026-11-29",
+      "change": "30 Development relationships: 30 dependents with native prerequisites, 18 simulated flags reclassified independent",
+      "reason": "Flag Atlas focus mode and readable graph; storefront-live dependency demos preserved."
     }
   ],
   "features": [
@@ -138,15 +138,13 @@
     {
       "name": "installment_payments",
       "domain": "payments",
-      "role": "dependent",
+      "role": "independent",
       "implementation": "simulated-demo",
       "extra_tags": [
         "customer-facing",
         "experimental"
       ],
-      "prerequisites": [
-        "payment_v2"
-      ],
+      "prerequisites": [],
       "description": "Split a purchase into installments. Requires payment processing, customer profiles and risk evaluation. Intentionally switched off in Development to contrast manual disablement with dependency blocking."
     },
     {
@@ -178,15 +176,13 @@
     {
       "name": "one_click_payment",
       "domain": "payments",
-      "role": "dependent",
+      "role": "independent",
       "implementation": "simulated-demo",
       "extra_tags": [
         "customer-facing",
         "experimental"
       ],
-      "prerequisites": [
-        "payment_v2"
-      ],
+      "prerequisites": [],
       "description": "Single-tap payment using stored customer details. Requires payments, customer profiles, modern authentication and transaction security."
     },
     {
@@ -244,7 +240,6 @@
         "customer-facing"
       ],
       "prerequisites": [
-        "new_checkout",
         "payment_v2"
       ],
       "description": "Enables the simplified checkout experience when the required checkout and payment foundations are available. In the storefront it offers a reduced-step express path."
@@ -252,28 +247,24 @@
     {
       "name": "guest_checkout",
       "domain": "checkout",
-      "role": "dependent",
+      "role": "independent",
       "implementation": "simulated-demo",
       "extra_tags": [
         "customer-facing"
       ],
-      "prerequisites": [
-        "new_checkout"
-      ],
+      "prerequisites": [],
       "description": "Checkout without creating an account. Requires the modern checkout."
     },
     {
       "name": "one_click_purchase",
       "domain": "checkout",
-      "role": "dependent",
+      "role": "independent",
       "implementation": "simulated-demo",
       "extra_tags": [
         "customer-facing",
         "experimental"
       ],
-      "prerequisites": [
-        "new_checkout"
-      ],
+      "prerequisites": [],
       "description": "Buy a product in one click from the product page. Requires checkout, payments, customer profiles and the cart engine."
     },
     {
@@ -305,15 +296,13 @@
     {
       "name": "checkout_recovery",
       "domain": "checkout",
-      "role": "dependent",
+      "role": "independent",
       "implementation": "simulated-demo",
       "extra_tags": [
         "customer-facing",
         "experimental"
       ],
-      "prerequisites": [
-        "new_checkout"
-      ],
+      "prerequisites": [],
       "description": "Recovers interrupted checkouts via reminders. Intentionally switched off in Development."
     },
     {
@@ -384,8 +373,7 @@
         "internal-capability"
       ],
       "prerequisites": [
-        "inventory_v2",
-        "warehouse_management"
+        "inventory_v2"
       ],
       "description": "Reserves stock while a customer checks out. Requires inventory tracking and warehouse management."
     },
@@ -398,7 +386,6 @@
         "customer-facing"
       ],
       "prerequisites": [
-        "inventory_v2",
         "customer_engagement_platform"
       ],
       "description": "Shows 'only N left' alerts for products with limited demo inventory. Requires inventory tracking and the engagement platform."
@@ -412,7 +399,6 @@
         "internal-capability"
       ],
       "prerequisites": [
-        "inventory_v2",
         "logistics_integration"
       ],
       "description": "Aggregates stock across multiple warehouses. Requires inventory, warehouse management and logistics integration."
@@ -426,7 +412,6 @@
         "customer-facing"
       ],
       "prerequisites": [
-        "inventory_v2",
         "warehouse_management"
       ],
       "description": "Accepts orders for out-of-stock items and notifies customers on restock."
@@ -440,7 +425,6 @@
         "customer-facing"
       ],
       "prerequisites": [
-        "inventory_v2",
         "new_checkout"
       ],
       "description": "Prevents checkout of items that are no longer available. Requires inventory, warehouses, cart engine and checkout."
@@ -500,7 +484,6 @@
         "customer-facing"
       ],
       "prerequisites": [
-        "shipping_v2",
         "logistics_integration"
       ],
       "description": "Live order tracking. Requires shipping and carrier integration."
@@ -515,7 +498,6 @@
         "experimental"
       ],
       "prerequisites": [
-        "shipping_v2",
         "logistics_integration"
       ],
       "description": "Same-day delivery option. Requires shipping, logistics, inventory and warehouse management - all four must be satisfied."
@@ -542,7 +524,6 @@
         "customer-facing"
       ],
       "prerequisites": [
-        "shipping_v2",
         "logistics_integration"
       ],
       "description": "Offers a simulated express (1-2 business day) shipping option at checkout. Requires shipping and carrier integration."
@@ -557,7 +538,6 @@
         "experimental"
       ],
       "prerequisites": [
-        "shipping_v2",
         "logistics_integration"
       ],
       "description": "Lets customers choose a delivery slot. Requires shipping, logistics and warehouse management."
@@ -625,14 +605,12 @@
     {
       "name": "fraud_detection",
       "domain": "security",
-      "role": "dependent",
+      "role": "independent",
       "implementation": "simulated-demo",
       "extra_tags": [
         "internal-capability"
       ],
-      "prerequisites": [
-        "security_engine"
-      ],
+      "prerequisites": [],
       "description": "Simulated fraud screening of payments. Demonstration capability, not real fraud prevention."
     },
     {
@@ -664,41 +642,35 @@
     {
       "name": "trusted_devices",
       "domain": "security",
-      "role": "dependent",
+      "role": "independent",
       "implementation": "simulated-demo",
       "extra_tags": [
         "customer-facing",
         "experimental"
       ],
-      "prerequisites": [
-        "authentication_v2"
-      ],
+      "prerequisites": [],
       "description": "Remember trusted devices to skip repeat verification."
     },
     {
       "name": "account_risk_scoring",
       "domain": "security",
-      "role": "dependent",
+      "role": "independent",
       "implementation": "simulated-demo",
       "extra_tags": [
         "internal-capability"
       ],
-      "prerequisites": [
-        "security_engine"
-      ],
+      "prerequisites": [],
       "description": "Scores accounts for risk. Demonstration capability."
     },
     {
       "name": "high_value_order_verification",
       "domain": "security",
-      "role": "dependent",
+      "role": "independent",
       "implementation": "simulated-demo",
       "extra_tags": [
         "customer-facing"
       ],
-      "prerequisites": [
-        "security_engine"
-      ],
+      "prerequisites": [],
       "description": "Step-up verification for high-value orders. Requires security, payments, customer profiles and authentication (authentication_v2 added as a documented manifest adjustment)."
     },
     {
@@ -768,7 +740,6 @@
         "customer-facing"
       ],
       "prerequisites": [
-        "promotion_engine",
         "cart_engine_v2"
       ],
       "description": "Shows a coupon field at checkout and validates mock codes (DEMO10, SHIPFREE) server-side. Requires promotions and the cart engine."
@@ -790,42 +761,36 @@
     {
       "name": "personalized_offers",
       "domain": "marketing",
-      "role": "dependent",
+      "role": "independent",
       "implementation": "simulated-demo",
       "extra_tags": [
         "customer-facing",
         "experimental"
       ],
-      "prerequisites": [
-        "promotion_engine"
-      ],
+      "prerequisites": [],
       "description": "Personalised offers per customer. Intentionally switched off in Development."
     },
     {
       "name": "cart_abandonment_campaigns",
       "domain": "marketing",
-      "role": "dependent",
+      "role": "independent",
       "implementation": "simulated-demo",
       "extra_tags": [
         "internal-capability"
       ],
-      "prerequisites": [
-        "campaign_management"
-      ],
+      "prerequisites": [],
       "description": "Campaigns targeting abandoned carts."
     },
     {
       "name": "dynamic_checkout_discounts",
       "domain": "marketing",
-      "role": "dependent",
+      "role": "independent",
       "implementation": "simulated-demo",
       "extra_tags": [
         "customer-facing",
         "experimental"
       ],
-      "prerequisites": [
-        "promotion_engine"
-      ],
+      "prerequisites": [],
       "description": "Context-aware discounts at checkout. promotion_engine is the capability prerequisite; the checkout itself may impose additional application-level requirements that are not native Flagsmith relationships."
     },
     {
@@ -904,15 +869,13 @@
     {
       "name": "customer_wallet",
       "domain": "customer-experience",
-      "role": "dependent",
+      "role": "independent",
       "implementation": "simulated-demo",
       "extra_tags": [
         "customer-facing",
         "experimental"
       ],
-      "prerequisites": [
-        "payment_v2"
-      ],
+      "prerequisites": [],
       "description": "Stored customer balance / store credit."
     },
     {
@@ -931,28 +894,24 @@
     {
       "name": "vip_checkout",
       "domain": "customer-experience",
-      "role": "dependent",
+      "role": "independent",
       "implementation": "simulated-demo",
       "extra_tags": [
         "customer-facing",
         "experimental"
       ],
-      "prerequisites": [
-        "new_checkout"
-      ],
+      "prerequisites": [],
       "description": "Dedicated checkout lane for VIP customers."
     },
     {
       "name": "reward_redemption",
       "domain": "customer-experience",
-      "role": "dependent",
+      "role": "independent",
       "implementation": "simulated-demo",
       "extra_tags": [
         "customer-facing"
       ],
-      "prerequisites": [
-        "customer_engagement_platform"
-      ],
+      "prerequisites": [],
       "description": "Redeem reward points for discounts."
     },
     {
@@ -1029,56 +988,48 @@
     {
       "name": "personalized_search",
       "domain": "discovery",
-      "role": "dependent",
+      "role": "independent",
       "implementation": "simulated-demo",
       "extra_tags": [
         "customer-facing",
         "experimental"
       ],
-      "prerequisites": [
-        "search_v2"
-      ],
+      "prerequisites": [],
       "description": "Search ranking personalised per customer."
     },
     {
       "name": "stock_aware_recommendations",
       "domain": "discovery",
-      "role": "dependent",
+      "role": "independent",
       "implementation": "simulated-demo",
       "extra_tags": [
         "customer-facing",
         "experimental"
       ],
-      "prerequisites": [
-        "recommendation_engine"
-      ],
+      "prerequisites": [],
       "description": "Recommendations that skip out-of-stock products."
     },
     {
       "name": "promoted_products",
       "domain": "discovery",
-      "role": "dependent",
+      "role": "independent",
       "implementation": "simulated-demo",
       "extra_tags": [
         "customer-facing"
       ],
-      "prerequisites": [
-        "promotion_engine"
-      ],
+      "prerequisites": [],
       "description": "Sponsored / promoted placements in search and recommendations."
     },
     {
       "name": "contextual_product_discovery",
       "domain": "discovery",
-      "role": "dependent",
+      "role": "independent",
       "implementation": "simulated-demo",
       "extra_tags": [
         "customer-facing",
         "experimental"
       ],
-      "prerequisites": [
-        "search_v2"
-      ],
+      "prerequisites": [],
       "description": "Context-driven product discovery feeds."
     },
     {
