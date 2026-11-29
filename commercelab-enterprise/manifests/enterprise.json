@@ -1,25 +1,67 @@
 {
   "schema_version": 1,
   "project": "CommerceLab Enterprise",
-  "protected_projects": ["CommerceLab Store"],
-  "environments": [
-    { "key": "development", "name": "Development", "file": "development.json" },
-    { "key": "staging", "name": "Staging", "file": "staging.json" },
-    { "key": "production-demo", "name": "Production Demo", "file": "production-demo.json" }
+  "protected_projects": [
+    "CommerceLab Store"
   ],
-  "domains": ["payments", "checkout", "inventory", "shipping", "security", "marketing", "customer-experience", "discovery"],
-  "roles": ["foundation", "dependent", "independent"],
-  "implementations": ["storefront-live", "simulated-demo"],
-  "extra_tag_vocabulary": ["critical-infrastructure", "experimental", "customer-facing", "internal-capability"],
+  "environments": [
+    {
+      "key": "development",
+      "name": "Development",
+      "file": "development.json"
+    },
+    {
+      "key": "staging",
+      "name": "Staging",
+      "file": "staging.json"
+    },
+    {
+      "key": "production-demo",
+      "name": "Production Demo",
+      "file": "production-demo.json"
+    }
+  ],
+  "domains": [
+    "payments",
+    "checkout",
+    "inventory",
+    "shipping",
+    "security",
+    "marketing",
+    "customer-experience",
+    "discovery"
+  ],
+  "roles": [
+    "foundation",
+    "dependent",
+    "independent"
+  ],
+  "implementations": [
+    "storefront-live",
+    "simulated-demo"
+  ],
+  "extra_tag_vocabulary": [
+    "critical-infrastructure",
+    "experimental",
+    "customer-facing",
+    "internal-capability"
+  ],
   "targets": {
     "features": 80,
     "per_domain": 10,
-    "per_domain_roles": { "foundation": 2, "dependent": 6, "independent": 2 },
+    "per_domain_roles": {
+      "foundation": 2,
+      "dependent": 6,
+      "independent": 2
+    },
     "foundation": 16,
     "dependent": 48,
     "independent": 16,
-    "development_relationships": 120,
-    "prerequisite_distribution": { "1": 12, "2": 12, "3": 12, "4": 12 }
+    "development_relationships": 60,
+    "prerequisite_distribution": {
+      "1": 36,
+      "2": 12
+    }
   },
   "adjustments": [
     {
@@ -31,175 +73,1037 @@
       "feature": "high_value_order_verification",
       "change": "added prerequisite authentication_v2 (3 -> 4 prerequisites)",
       "reason": "High-value order verification is a step-up verification flow, which requires the modern authentication foundation in addition to risk evaluation, payments and customer profiles. Restores the required 12/12/12/12 distribution with total relationships unchanged at 120."
+    },
+    {
+      "feature": "enterprise-baseline-slim-2026-11-29",
+      "change": "reduced Development baseline relationships to 60 for Flag Atlas readability",
+      "reason": "Several dependents carried three or four native prerequisites only to hit an artificial 12/12/12/12 distribution. Each feature now keeps one or two capability foundations that match storefront integrations and the warehouse/logistics outage demo."
+    },
+    {
+      "feature": "high_value_order_verification",
+      "change": "removed prerequisites customer_accounts and authentication_v2 (4 -> 2)",
+      "reason": "Step-up verification is modelled on the security and payment foundations; customer context is application-level in the demo storefront."
     }
   ],
   "features": [
-    { "name": "payment_v2", "domain": "payments", "role": "foundation", "implementation": "simulated-demo", "extra_tags": ["critical-infrastructure", "internal-capability"], "prerequisites": [],
-      "description": "Foundational payment capability used by checkout, wallet, refund and customer payment features in CommerceLab Enterprise. Demonstration infrastructure, not a real payment processing system." },
-    { "name": "refund_infrastructure", "domain": "payments", "role": "foundation", "implementation": "simulated-demo", "extra_tags": ["internal-capability"], "prerequisites": [],
-      "description": "Foundational refund request and refund processing capability. Required by instant refunds. Demonstration infrastructure only." },
-    { "name": "wallet_payments", "domain": "payments", "role": "dependent", "implementation": "storefront-live", "extra_tags": ["customer-facing"], "prerequisites": ["payment_v2"],
-      "description": "Offers a simulated digital wallet payment option at checkout when the core payment foundation is available. No real wallet provider is contacted." },
-    { "name": "saved_payment_methods", "domain": "payments", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing"], "prerequisites": ["payment_v2", "customer_accounts"],
-      "description": "Lets customers reuse previously saved (synthetic) payment methods. Requires payment processing and customer profiles." },
-    { "name": "installment_payments", "domain": "payments", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing", "experimental"], "prerequisites": ["payment_v2", "security_engine", "customer_accounts"],
-      "description": "Split a purchase into installments. Requires payment processing, customer profiles and risk evaluation. Intentionally switched off in Development to contrast manual disablement with dependency blocking." },
-    { "name": "instant_refunds", "domain": "payments", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing"], "prerequisites": ["refund_infrastructure", "payment_v2", "security_engine", "customer_accounts"],
-      "description": "Issues refunds immediately instead of after review. Requires refund processing, transaction access, account verification and risk checks." },
-    { "name": "payment_retry", "domain": "payments", "role": "dependent", "implementation": "storefront-live", "extra_tags": ["customer-facing"], "prerequisites": ["payment_v2"],
-      "description": "When a simulated payment is declined, keeps the order open and offers a retry instead of failing the checkout. Requires the core payment foundation." },
-    { "name": "one_click_payment", "domain": "payments", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing", "experimental"], "prerequisites": ["payment_v2", "customer_accounts", "authentication_v2", "security_engine"],
-      "description": "Single-tap payment using stored customer details. Requires payments, customer profiles, modern authentication and transaction security." },
-    { "name": "payment_receipt_redesign", "domain": "payments", "role": "independent", "implementation": "simulated-demo", "extra_tags": ["customer-facing"], "prerequisites": [],
-      "description": "Refreshed visual layout for payment receipts. Purely presentational, no prerequisites." },
-    { "name": "payment_help_center", "domain": "payments", "role": "independent", "implementation": "simulated-demo", "extra_tags": ["customer-facing"], "prerequisites": [],
-      "description": "Payment FAQ and help articles. Independent today; used in the dependency-editing demo where a payment_v2 prerequisite is added and then removed." },
-
-    { "name": "new_checkout", "domain": "checkout", "role": "foundation", "implementation": "storefront-live", "extra_tags": ["critical-infrastructure", "customer-facing"], "prerequisites": [],
-      "description": "Foundational modern checkout. In the storefront it switches from the legacy one-button checkout to the multi-step checkout (contact, address, shipping, payment)." },
-    { "name": "cart_engine_v2", "domain": "checkout", "role": "foundation", "implementation": "simulated-demo", "extra_tags": ["critical-infrastructure", "internal-capability"], "prerequisites": [],
-      "description": "Foundational cart and cart-calculation capability used by checkout, coupons, inventory and marketing features." },
-    { "name": "express_checkout", "domain": "checkout", "role": "dependent", "implementation": "storefront-live", "extra_tags": ["customer-facing"], "prerequisites": ["new_checkout", "payment_v2"],
-      "description": "Enables the simplified checkout experience when the required checkout and payment foundations are available. In the storefront it offers a reduced-step express path." },
-    { "name": "guest_checkout", "domain": "checkout", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing"], "prerequisites": ["new_checkout"],
-      "description": "Checkout without creating an account. Requires the modern checkout." },
-    { "name": "one_click_purchase", "domain": "checkout", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing", "experimental"], "prerequisites": ["new_checkout", "payment_v2", "customer_accounts", "cart_engine_v2"],
-      "description": "Buy a product in one click from the product page. Requires checkout, payments, customer profiles and the cart engine." },
-    { "name": "checkout_address_validation", "domain": "checkout", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing"], "prerequisites": ["new_checkout", "shipping_v2"],
-      "description": "Validates shipping addresses during checkout. Requires the modern checkout and shipping foundation." },
-    { "name": "checkout_order_summary", "domain": "checkout", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing"], "prerequisites": ["new_checkout", "cart_engine_v2", "shipping_v2"],
-      "description": "Itemised order summary with shipping breakdown in checkout. Requires checkout, cart calculation and shipping." },
-    { "name": "checkout_recovery", "domain": "checkout", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing", "experimental"], "prerequisites": ["new_checkout", "cart_engine_v2", "customer_engagement_platform"],
-      "description": "Recovers interrupted checkouts via reminders. Intentionally switched off in Development." },
-    { "name": "checkout_button_redesign", "domain": "checkout", "role": "independent", "implementation": "simulated-demo", "extra_tags": ["customer-facing", "experimental"], "prerequisites": [],
-      "description": "Visual redesign of checkout buttons. Presentational only." },
-    { "name": "checkout_progress_indicator", "domain": "checkout", "role": "independent", "implementation": "storefront-live", "extra_tags": ["customer-facing"], "prerequisites": [],
-      "description": "Shows a step progress indicator at the top of the multi-step checkout. Independent presentational feature." },
-
-    { "name": "inventory_v2", "domain": "inventory", "role": "foundation", "implementation": "simulated-demo", "extra_tags": ["critical-infrastructure", "internal-capability"], "prerequisites": [],
-      "description": "Foundational inventory tracking capability used by stock display, reservations, flash sales, delivery and recommendations." },
-    { "name": "warehouse_management", "domain": "inventory", "role": "foundation", "implementation": "simulated-demo", "extra_tags": ["internal-capability"], "prerequisites": [],
-      "description": "Foundational warehouse availability and fulfilment capability. Disabled in Development to produce realistic blocked inventory and shipping features." },
-    { "name": "real_time_stock", "domain": "inventory", "role": "dependent", "implementation": "storefront-live", "extra_tags": ["customer-facing"], "prerequisites": ["inventory_v2"],
-      "description": "Shows live stock counts from the demo inventory on product pages and cards. Requires the inventory foundation." },
-    { "name": "inventory_reservation", "domain": "inventory", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["internal-capability"], "prerequisites": ["inventory_v2", "warehouse_management"],
-      "description": "Reserves stock while a customer checks out. Requires inventory tracking and warehouse management." },
-    { "name": "low_stock_alerts", "domain": "inventory", "role": "dependent", "implementation": "storefront-live", "extra_tags": ["customer-facing"], "prerequisites": ["inventory_v2", "customer_engagement_platform"],
-      "description": "Shows 'only N left' alerts for products with limited demo inventory. Requires inventory tracking and the engagement platform." },
-    { "name": "multi_warehouse_stock", "domain": "inventory", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["internal-capability"], "prerequisites": ["inventory_v2", "warehouse_management", "logistics_integration"],
-      "description": "Aggregates stock across multiple warehouses. Requires inventory, warehouse management and logistics integration." },
-    { "name": "backorder_management", "domain": "inventory", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing"], "prerequisites": ["inventory_v2", "warehouse_management", "customer_engagement_platform"],
-      "description": "Accepts orders for out-of-stock items and notifies customers on restock." },
-    { "name": "stock_aware_checkout", "domain": "inventory", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing"], "prerequisites": ["inventory_v2", "warehouse_management", "cart_engine_v2", "new_checkout"],
-      "description": "Prevents checkout of items that are no longer available. Requires inventory, warehouses, cart engine and checkout." },
-    { "name": "inventory_badges", "domain": "inventory", "role": "independent", "implementation": "simulated-demo", "extra_tags": ["customer-facing"], "prerequisites": [],
-      "description": "Decorative 'new' and 'popular' badges. Presentational only." },
-    { "name": "stock_display_redesign", "domain": "inventory", "role": "independent", "implementation": "simulated-demo", "extra_tags": ["customer-facing", "experimental"], "prerequisites": [],
-      "description": "Alternative visual style for stock information. Presentational only." },
-
-    { "name": "shipping_v2", "domain": "shipping", "role": "foundation", "implementation": "simulated-demo", "extra_tags": ["critical-infrastructure", "internal-capability"], "prerequisites": [],
-      "description": "Foundational shipping and delivery capability used by checkout, delivery estimates and all shipping options." },
-    { "name": "logistics_integration", "domain": "shipping", "role": "foundation", "implementation": "simulated-demo", "extra_tags": ["internal-capability"], "prerequisites": [],
-      "description": "Foundational integration with (simulated) carriers and logistics providers. Disabled in Development to demonstrate a shipping infrastructure outage." },
-    { "name": "order_tracking", "domain": "shipping", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing"], "prerequisites": ["shipping_v2", "logistics_integration"],
-      "description": "Live order tracking. Requires shipping and carrier integration." },
-    { "name": "same_day_delivery", "domain": "shipping", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing", "experimental"], "prerequisites": ["shipping_v2", "logistics_integration", "inventory_v2", "warehouse_management"],
-      "description": "Same-day delivery option. Requires shipping, logistics, inventory and warehouse management - all four must be satisfied." },
-    { "name": "delivery_estimates", "domain": "shipping", "role": "dependent", "implementation": "storefront-live", "extra_tags": ["customer-facing"], "prerequisites": ["shipping_v2"],
-      "description": "Shows estimated delivery date ranges on product pages and at checkout. Requires only the shipping foundation, so it stays available during a logistics outage." },
-    { "name": "express_shipping", "domain": "shipping", "role": "dependent", "implementation": "storefront-live", "extra_tags": ["customer-facing"], "prerequisites": ["shipping_v2", "logistics_integration"],
-      "description": "Offers a simulated express (1-2 business day) shipping option at checkout. Requires shipping and carrier integration." },
-    { "name": "scheduled_delivery", "domain": "shipping", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing", "experimental"], "prerequisites": ["shipping_v2", "logistics_integration", "warehouse_management"],
-      "description": "Lets customers choose a delivery slot. Requires shipping, logistics and warehouse management." },
-    { "name": "smart_shipping_quotes", "domain": "shipping", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing", "experimental"], "prerequisites": ["shipping_v2", "logistics_integration", "cart_engine_v2"],
-      "description": "Carrier-quoted shipping prices based on cart contents." },
-    { "name": "shipping_banner", "domain": "shipping", "role": "independent", "implementation": "simulated-demo", "extra_tags": ["customer-facing"], "prerequisites": [],
-      "description": "Promotional shipping banner. Presentational only." },
-    { "name": "delivery_help_center", "domain": "shipping", "role": "independent", "implementation": "simulated-demo", "extra_tags": ["customer-facing"], "prerequisites": [],
-      "description": "Delivery FAQ and help articles." },
-
-    { "name": "authentication_v2", "domain": "security", "role": "foundation", "implementation": "simulated-demo", "extra_tags": ["critical-infrastructure", "internal-capability"], "prerequisites": [],
-      "description": "Foundational modern authentication capability (demonstration only - CommerceLab has no real customer login)." },
-    { "name": "security_engine", "domain": "security", "role": "foundation", "implementation": "simulated-demo", "extra_tags": ["critical-infrastructure", "internal-capability"], "prerequisites": [],
-      "description": "Foundational security and risk-evaluation capability (demonstration only - not a real fraud or risk system)." },
-    { "name": "fraud_detection", "domain": "security", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["internal-capability"], "prerequisites": ["security_engine", "payment_v2"],
-      "description": "Simulated fraud screening of payments. Demonstration capability, not real fraud prevention." },
-    { "name": "two_factor_authentication", "domain": "security", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing"], "prerequisites": ["authentication_v2"],
-      "description": "Two-factor sign-in. Demonstration capability." },
-    { "name": "secure_checkout", "domain": "security", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing"], "prerequisites": ["security_engine", "authentication_v2", "payment_v2", "new_checkout"],
-      "description": "Hardened checkout with risk checks. Requires security, authentication, payments and checkout. Demonstration capability." },
-    { "name": "trusted_devices", "domain": "security", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing", "experimental"], "prerequisites": ["authentication_v2", "customer_accounts"],
-      "description": "Remember trusted devices to skip repeat verification." },
-    { "name": "account_risk_scoring", "domain": "security", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["internal-capability"], "prerequisites": ["security_engine", "authentication_v2", "customer_accounts"],
-      "description": "Scores accounts for risk. Demonstration capability." },
-    { "name": "high_value_order_verification", "domain": "security", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing"], "prerequisites": ["security_engine", "payment_v2", "customer_accounts", "authentication_v2"],
-      "description": "Step-up verification for high-value orders. Requires security, payments, customer profiles and authentication (authentication_v2 added as a documented manifest adjustment)." },
-    { "name": "security_notice", "domain": "security", "role": "independent", "implementation": "simulated-demo", "extra_tags": ["customer-facing"], "prerequisites": [],
-      "description": "Informational security notice banner." },
-    { "name": "privacy_center_redesign", "domain": "security", "role": "independent", "implementation": "simulated-demo", "extra_tags": ["customer-facing", "experimental"], "prerequisites": [],
-      "description": "Redesigned privacy settings page. Presentational only." },
-
-    { "name": "promotion_engine", "domain": "marketing", "role": "foundation", "implementation": "simulated-demo", "extra_tags": ["internal-capability"], "prerequisites": [],
-      "description": "Foundational promotional-rules capability used by discounts, coupons, flash sales and rewards." },
-    { "name": "campaign_management", "domain": "marketing", "role": "foundation", "implementation": "simulated-demo", "extra_tags": ["internal-capability"], "prerequisites": [],
-      "description": "Foundational campaign scheduling and configuration capability." },
-    { "name": "discount_engine", "domain": "marketing", "role": "dependent", "implementation": "storefront-live", "extra_tags": ["customer-facing"], "prerequisites": ["promotion_engine"],
-      "description": "Applies product sale discounts to cart and checkout totals (server-side). When off, items are charged at list price." },
-    { "name": "coupon_codes", "domain": "marketing", "role": "dependent", "implementation": "storefront-live", "extra_tags": ["customer-facing"], "prerequisites": ["promotion_engine", "cart_engine_v2"],
-      "description": "Shows a coupon field at checkout and validates mock codes (DEMO10, SHIPFREE) server-side. Requires promotions and the cart engine." },
-    { "name": "flash_sales", "domain": "marketing", "role": "dependent", "implementation": "storefront-live", "extra_tags": ["customer-facing"], "prerequisites": ["promotion_engine", "campaign_management", "inventory_v2"],
-      "description": "Shows the flash-sale banner and a strip of discounted products on the homepage. Requires promotions, campaigns and inventory." },
-    { "name": "personalized_offers", "domain": "marketing", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing", "experimental"], "prerequisites": ["promotion_engine", "campaign_management", "customer_accounts", "recommendation_engine"],
-      "description": "Personalised offers per customer. Intentionally switched off in Development." },
-    { "name": "cart_abandonment_campaigns", "domain": "marketing", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["internal-capability"], "prerequisites": ["campaign_management", "cart_engine_v2", "customer_engagement_platform", "customer_accounts"],
-      "description": "Campaigns targeting abandoned carts." },
-    { "name": "dynamic_checkout_discounts", "domain": "marketing", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing", "experimental"], "prerequisites": ["promotion_engine"],
-      "description": "Context-aware discounts at checkout. promotion_engine is the capability prerequisite; the checkout itself may impose additional application-level requirements that are not native Flagsmith relationships." },
-    { "name": "homepage_headline", "domain": "marketing", "role": "independent", "implementation": "storefront-live", "extra_tags": ["customer-facing"], "prerequisites": [], "initial_value": "Good days start with great finds ✦",
-      "description": "Remote-configurable homepage hero headline. When enabled, the flag value replaces the default headline." },
-    { "name": "seasonal_theme", "domain": "marketing", "role": "independent", "implementation": "simulated-demo", "extra_tags": ["customer-facing", "experimental"], "prerequisites": [],
-      "description": "Seasonal colour theme. Presentational only." },
-
-    { "name": "customer_accounts", "domain": "customer-experience", "role": "foundation", "implementation": "simulated-demo", "extra_tags": ["critical-infrastructure", "internal-capability"], "prerequisites": [],
-      "description": "Foundational customer profile and account capability used across payments, security, marketing and discovery." },
-    { "name": "customer_engagement_platform", "domain": "customer-experience", "role": "foundation", "implementation": "simulated-demo", "extra_tags": ["internal-capability"], "prerequisites": [],
-      "description": "Foundational loyalty, notification and engagement capability." },
-    { "name": "loyalty_rewards", "domain": "customer-experience", "role": "dependent", "implementation": "storefront-live", "extra_tags": ["customer-facing"], "prerequisites": ["customer_engagement_platform", "customer_accounts"],
-      "description": "Shows mock reward points earned at checkout and records them with the order. Requires the engagement platform and customer profiles." },
-    { "name": "premium_support", "domain": "customer-experience", "role": "dependent", "implementation": "storefront-live", "extra_tags": ["customer-facing"], "prerequisites": ["customer_engagement_platform"],
-      "description": "Shows the premium support panel with a priority (mock) support form. Intentionally switched off in Development." },
-    { "name": "customer_wallet", "domain": "customer-experience", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing", "experimental"], "prerequisites": ["customer_accounts", "payment_v2", "security_engine"],
-      "description": "Stored customer balance / store credit." },
-    { "name": "personalized_dashboard", "domain": "customer-experience", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing"], "prerequisites": ["customer_accounts"],
-      "description": "Personalised customer dashboard. Requires customer profiles (recommendation widgets are an optional enhancement - see manifest adjustments)." },
-    { "name": "vip_checkout", "domain": "customer-experience", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing", "experimental"], "prerequisites": ["customer_accounts", "customer_engagement_platform", "new_checkout", "payment_v2"],
-      "description": "Dedicated checkout lane for VIP customers." },
-    { "name": "reward_redemption", "domain": "customer-experience", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing"], "prerequisites": ["customer_engagement_platform", "customer_accounts", "promotion_engine"],
-      "description": "Redeem reward points for discounts." },
-    { "name": "customer_help_widget", "domain": "customer-experience", "role": "independent", "implementation": "simulated-demo", "extra_tags": ["customer-facing"], "prerequisites": [],
-      "description": "Floating help widget. Presentational only." },
-    { "name": "customer_dashboard_redesign", "domain": "customer-experience", "role": "independent", "implementation": "simulated-demo", "extra_tags": ["customer-facing", "experimental"], "prerequisites": [],
-      "description": "Visual redesign of the customer dashboard." },
-
-    { "name": "search_v2", "domain": "discovery", "role": "foundation", "implementation": "simulated-demo", "extra_tags": ["internal-capability"], "prerequisites": [],
-      "description": "Foundational product search capability." },
-    { "name": "recommendation_engine", "domain": "discovery", "role": "foundation", "implementation": "simulated-demo", "extra_tags": ["internal-capability"], "prerequisites": [],
-      "description": "Foundational product recommendation capability." },
-    { "name": "smart_search", "domain": "discovery", "role": "dependent", "implementation": "storefront-live", "extra_tags": ["customer-facing"], "prerequisites": ["search_v2"],
-      "description": "Enhanced catalog search: matches category, description and tags, tolerates small typos and ranks results. When off, search matches name and brand substrings only." },
-    { "name": "recommendations_v2", "domain": "discovery", "role": "dependent", "implementation": "storefront-live", "extra_tags": ["customer-facing"], "prerequisites": ["recommendation_engine"],
-      "description": "Shows 'You may also like' and homepage recommended-product sections built from the demo catalog." },
-    { "name": "personalized_search", "domain": "discovery", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing", "experimental"], "prerequisites": ["search_v2", "recommendation_engine", "customer_accounts"],
-      "description": "Search ranking personalised per customer." },
-    { "name": "stock_aware_recommendations", "domain": "discovery", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing", "experimental"], "prerequisites": ["recommendation_engine", "inventory_v2"],
-      "description": "Recommendations that skip out-of-stock products." },
-    { "name": "promoted_products", "domain": "discovery", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing"], "prerequisites": ["search_v2", "recommendation_engine", "campaign_management", "promotion_engine"],
-      "description": "Sponsored / promoted placements in search and recommendations." },
-    { "name": "contextual_product_discovery", "domain": "discovery", "role": "dependent", "implementation": "simulated-demo", "extra_tags": ["customer-facing", "experimental"], "prerequisites": ["search_v2", "recommendation_engine", "inventory_v2", "customer_accounts"],
-      "description": "Context-driven product discovery feeds." },
-    { "name": "product_card_redesign", "domain": "discovery", "role": "independent", "implementation": "storefront-live", "extra_tags": ["customer-facing", "experimental"], "prerequisites": [],
-      "description": "Alternative product card layout with brand, rating and a quick add-to-cart button." },
-    { "name": "category_navigation_v2", "domain": "discovery", "role": "independent", "implementation": "storefront-live", "extra_tags": ["customer-facing", "experimental"], "prerequisites": [],
-      "description": "Alternative category navigation on the Shop page: category tiles with product counts instead of chips." }
+    {
+      "name": "payment_v2",
+      "domain": "payments",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "critical-infrastructure",
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Foundational payment capability used by checkout, wallet, refund and customer payment features in CommerceLab Enterprise. Demonstration infrastructure, not a real payment processing system."
+    },
+    {
+      "name": "refund_infrastructure",
+      "domain": "payments",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Foundational refund request and refund processing capability. Required by instant refunds. Demonstration infrastructure only."
+    },
+    {
+      "name": "wallet_payments",
+      "domain": "payments",
+      "role": "dependent",
+      "implementation": "storefront-live",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "payment_v2"
+      ],
+      "description": "Offers a simulated digital wallet payment option at checkout when the core payment foundation is available. No real wallet provider is contacted."
+    },
+    {
+      "name": "saved_payment_methods",
+      "domain": "payments",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "payment_v2"
+      ],
+      "description": "Lets customers reuse previously saved (synthetic) payment methods. Requires payment processing and customer profiles."
+    },
+    {
+      "name": "installment_payments",
+      "domain": "payments",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing",
+        "experimental"
+      ],
+      "prerequisites": [
+        "payment_v2"
+      ],
+      "description": "Split a purchase into installments. Requires payment processing, customer profiles and risk evaluation. Intentionally switched off in Development to contrast manual disablement with dependency blocking."
+    },
+    {
+      "name": "instant_refunds",
+      "domain": "payments",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "refund_infrastructure"
+      ],
+      "description": "Issues refunds immediately instead of after review. Requires refund processing, transaction access, account verification and risk checks."
+    },
+    {
+      "name": "payment_retry",
+      "domain": "payments",
+      "role": "dependent",
+      "implementation": "storefront-live",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "payment_v2"
+      ],
+      "description": "When a simulated payment is declined, keeps the order open and offers a retry instead of failing the checkout. Requires the core payment foundation."
+    },
+    {
+      "name": "one_click_payment",
+      "domain": "payments",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing",
+        "experimental"
+      ],
+      "prerequisites": [
+        "payment_v2"
+      ],
+      "description": "Single-tap payment using stored customer details. Requires payments, customer profiles, modern authentication and transaction security."
+    },
+    {
+      "name": "payment_receipt_redesign",
+      "domain": "payments",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [],
+      "description": "Refreshed visual layout for payment receipts. Purely presentational, no prerequisites."
+    },
+    {
+      "name": "payment_help_center",
+      "domain": "payments",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [],
+      "description": "Payment FAQ and help articles. Independent today; used in the dependency-editing demo where a payment_v2 prerequisite is added and then removed."
+    },
+    {
+      "name": "new_checkout",
+      "domain": "checkout",
+      "role": "foundation",
+      "implementation": "storefront-live",
+      "extra_tags": [
+        "critical-infrastructure",
+        "customer-facing"
+      ],
+      "prerequisites": [],
+      "description": "Foundational modern checkout. In the storefront it switches from the legacy one-button checkout to the multi-step checkout (contact, address, shipping, payment)."
+    },
+    {
+      "name": "cart_engine_v2",
+      "domain": "checkout",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "critical-infrastructure",
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Foundational cart and cart-calculation capability used by checkout, coupons, inventory and marketing features."
+    },
+    {
+      "name": "express_checkout",
+      "domain": "checkout",
+      "role": "dependent",
+      "implementation": "storefront-live",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "new_checkout",
+        "payment_v2"
+      ],
+      "description": "Enables the simplified checkout experience when the required checkout and payment foundations are available. In the storefront it offers a reduced-step express path."
+    },
+    {
+      "name": "guest_checkout",
+      "domain": "checkout",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "new_checkout"
+      ],
+      "description": "Checkout without creating an account. Requires the modern checkout."
+    },
+    {
+      "name": "one_click_purchase",
+      "domain": "checkout",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing",
+        "experimental"
+      ],
+      "prerequisites": [
+        "new_checkout"
+      ],
+      "description": "Buy a product in one click from the product page. Requires checkout, payments, customer profiles and the cart engine."
+    },
+    {
+      "name": "checkout_address_validation",
+      "domain": "checkout",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "new_checkout"
+      ],
+      "description": "Validates shipping addresses during checkout. Requires the modern checkout and shipping foundation."
+    },
+    {
+      "name": "checkout_order_summary",
+      "domain": "checkout",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "new_checkout"
+      ],
+      "description": "Itemised order summary with shipping breakdown in checkout. Requires checkout, cart calculation and shipping."
+    },
+    {
+      "name": "checkout_recovery",
+      "domain": "checkout",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing",
+        "experimental"
+      ],
+      "prerequisites": [
+        "new_checkout"
+      ],
+      "description": "Recovers interrupted checkouts via reminders. Intentionally switched off in Development."
+    },
+    {
+      "name": "checkout_button_redesign",
+      "domain": "checkout",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing",
+        "experimental"
+      ],
+      "prerequisites": [],
+      "description": "Visual redesign of checkout buttons. Presentational only."
+    },
+    {
+      "name": "checkout_progress_indicator",
+      "domain": "checkout",
+      "role": "independent",
+      "implementation": "storefront-live",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [],
+      "description": "Shows a step progress indicator at the top of the multi-step checkout. Independent presentational feature."
+    },
+    {
+      "name": "inventory_v2",
+      "domain": "inventory",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "critical-infrastructure",
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Foundational inventory tracking capability used by stock display, reservations, flash sales, delivery and recommendations."
+    },
+    {
+      "name": "warehouse_management",
+      "domain": "inventory",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Foundational warehouse availability and fulfilment capability. Disabled in Development to produce realistic blocked inventory and shipping features."
+    },
+    {
+      "name": "real_time_stock",
+      "domain": "inventory",
+      "role": "dependent",
+      "implementation": "storefront-live",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "inventory_v2"
+      ],
+      "description": "Shows live stock counts from the demo inventory on product pages and cards. Requires the inventory foundation."
+    },
+    {
+      "name": "inventory_reservation",
+      "domain": "inventory",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [
+        "inventory_v2",
+        "warehouse_management"
+      ],
+      "description": "Reserves stock while a customer checks out. Requires inventory tracking and warehouse management."
+    },
+    {
+      "name": "low_stock_alerts",
+      "domain": "inventory",
+      "role": "dependent",
+      "implementation": "storefront-live",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "inventory_v2",
+        "customer_engagement_platform"
+      ],
+      "description": "Shows 'only N left' alerts for products with limited demo inventory. Requires inventory tracking and the engagement platform."
+    },
+    {
+      "name": "multi_warehouse_stock",
+      "domain": "inventory",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [
+        "inventory_v2",
+        "logistics_integration"
+      ],
+      "description": "Aggregates stock across multiple warehouses. Requires inventory, warehouse management and logistics integration."
+    },
+    {
+      "name": "backorder_management",
+      "domain": "inventory",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "inventory_v2",
+        "warehouse_management"
+      ],
+      "description": "Accepts orders for out-of-stock items and notifies customers on restock."
+    },
+    {
+      "name": "stock_aware_checkout",
+      "domain": "inventory",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "inventory_v2",
+        "new_checkout"
+      ],
+      "description": "Prevents checkout of items that are no longer available. Requires inventory, warehouses, cart engine and checkout."
+    },
+    {
+      "name": "inventory_badges",
+      "domain": "inventory",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [],
+      "description": "Decorative 'new' and 'popular' badges. Presentational only."
+    },
+    {
+      "name": "stock_display_redesign",
+      "domain": "inventory",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing",
+        "experimental"
+      ],
+      "prerequisites": [],
+      "description": "Alternative visual style for stock information. Presentational only."
+    },
+    {
+      "name": "shipping_v2",
+      "domain": "shipping",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "critical-infrastructure",
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Foundational shipping and delivery capability used by checkout, delivery estimates and all shipping options."
+    },
+    {
+      "name": "logistics_integration",
+      "domain": "shipping",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Foundational integration with (simulated) carriers and logistics providers. Disabled in Development to demonstrate a shipping infrastructure outage."
+    },
+    {
+      "name": "order_tracking",
+      "domain": "shipping",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "shipping_v2",
+        "logistics_integration"
+      ],
+      "description": "Live order tracking. Requires shipping and carrier integration."
+    },
+    {
+      "name": "same_day_delivery",
+      "domain": "shipping",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing",
+        "experimental"
+      ],
+      "prerequisites": [
+        "shipping_v2",
+        "logistics_integration"
+      ],
+      "description": "Same-day delivery option. Requires shipping, logistics, inventory and warehouse management - all four must be satisfied."
+    },
+    {
+      "name": "delivery_estimates",
+      "domain": "shipping",
+      "role": "dependent",
+      "implementation": "storefront-live",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "shipping_v2"
+      ],
+      "description": "Shows estimated delivery date ranges on product pages and at checkout. Requires only the shipping foundation, so it stays available during a logistics outage."
+    },
+    {
+      "name": "express_shipping",
+      "domain": "shipping",
+      "role": "dependent",
+      "implementation": "storefront-live",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "shipping_v2",
+        "logistics_integration"
+      ],
+      "description": "Offers a simulated express (1-2 business day) shipping option at checkout. Requires shipping and carrier integration."
+    },
+    {
+      "name": "scheduled_delivery",
+      "domain": "shipping",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing",
+        "experimental"
+      ],
+      "prerequisites": [
+        "shipping_v2",
+        "logistics_integration"
+      ],
+      "description": "Lets customers choose a delivery slot. Requires shipping, logistics and warehouse management."
+    },
+    {
+      "name": "smart_shipping_quotes",
+      "domain": "shipping",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing",
+        "experimental"
+      ],
+      "prerequisites": [
+        "shipping_v2"
+      ],
+      "description": "Carrier-quoted shipping prices based on cart contents."
+    },
+    {
+      "name": "shipping_banner",
+      "domain": "shipping",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [],
+      "description": "Promotional shipping banner. Presentational only."
+    },
+    {
+      "name": "delivery_help_center",
+      "domain": "shipping",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [],
+      "description": "Delivery FAQ and help articles."
+    },
+    {
+      "name": "authentication_v2",
+      "domain": "security",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "critical-infrastructure",
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Foundational modern authentication capability (demonstration only - CommerceLab has no real customer login)."
+    },
+    {
+      "name": "security_engine",
+      "domain": "security",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "critical-infrastructure",
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Foundational security and risk-evaluation capability (demonstration only - not a real fraud or risk system)."
+    },
+    {
+      "name": "fraud_detection",
+      "domain": "security",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [
+        "security_engine"
+      ],
+      "description": "Simulated fraud screening of payments. Demonstration capability, not real fraud prevention."
+    },
+    {
+      "name": "two_factor_authentication",
+      "domain": "security",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "authentication_v2"
+      ],
+      "description": "Two-factor sign-in. Demonstration capability."
+    },
+    {
+      "name": "secure_checkout",
+      "domain": "security",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "security_engine"
+      ],
+      "description": "Hardened checkout with risk checks. Requires security, authentication, payments and checkout. Demonstration capability."
+    },
+    {
+      "name": "trusted_devices",
+      "domain": "security",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing",
+        "experimental"
+      ],
+      "prerequisites": [
+        "authentication_v2"
+      ],
+      "description": "Remember trusted devices to skip repeat verification."
+    },
+    {
+      "name": "account_risk_scoring",
+      "domain": "security",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [
+        "security_engine"
+      ],
+      "description": "Scores accounts for risk. Demonstration capability."
+    },
+    {
+      "name": "high_value_order_verification",
+      "domain": "security",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "security_engine"
+      ],
+      "description": "Step-up verification for high-value orders. Requires security, payments, customer profiles and authentication (authentication_v2 added as a documented manifest adjustment)."
+    },
+    {
+      "name": "security_notice",
+      "domain": "security",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [],
+      "description": "Informational security notice banner."
+    },
+    {
+      "name": "privacy_center_redesign",
+      "domain": "security",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing",
+        "experimental"
+      ],
+      "prerequisites": [],
+      "description": "Redesigned privacy settings page. Presentational only."
+    },
+    {
+      "name": "promotion_engine",
+      "domain": "marketing",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Foundational promotional-rules capability used by discounts, coupons, flash sales and rewards."
+    },
+    {
+      "name": "campaign_management",
+      "domain": "marketing",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Foundational campaign scheduling and configuration capability."
+    },
+    {
+      "name": "discount_engine",
+      "domain": "marketing",
+      "role": "dependent",
+      "implementation": "storefront-live",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "promotion_engine"
+      ],
+      "description": "Applies product sale discounts to cart and checkout totals (server-side). When off, items are charged at list price."
+    },
+    {
+      "name": "coupon_codes",
+      "domain": "marketing",
+      "role": "dependent",
+      "implementation": "storefront-live",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "promotion_engine",
+        "cart_engine_v2"
+      ],
+      "description": "Shows a coupon field at checkout and validates mock codes (DEMO10, SHIPFREE) server-side. Requires promotions and the cart engine."
+    },
+    {
+      "name": "flash_sales",
+      "domain": "marketing",
+      "role": "dependent",
+      "implementation": "storefront-live",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "promotion_engine",
+        "campaign_management"
+      ],
+      "description": "Shows the flash-sale banner and a strip of discounted products on the homepage. Requires promotions, campaigns and inventory."
+    },
+    {
+      "name": "personalized_offers",
+      "domain": "marketing",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing",
+        "experimental"
+      ],
+      "prerequisites": [
+        "promotion_engine"
+      ],
+      "description": "Personalised offers per customer. Intentionally switched off in Development."
+    },
+    {
+      "name": "cart_abandonment_campaigns",
+      "domain": "marketing",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [
+        "campaign_management"
+      ],
+      "description": "Campaigns targeting abandoned carts."
+    },
+    {
+      "name": "dynamic_checkout_discounts",
+      "domain": "marketing",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing",
+        "experimental"
+      ],
+      "prerequisites": [
+        "promotion_engine"
+      ],
+      "description": "Context-aware discounts at checkout. promotion_engine is the capability prerequisite; the checkout itself may impose additional application-level requirements that are not native Flagsmith relationships."
+    },
+    {
+      "name": "homepage_headline",
+      "domain": "marketing",
+      "role": "independent",
+      "implementation": "storefront-live",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [],
+      "initial_value": "Good days start with great finds \u2726",
+      "description": "Remote-configurable homepage hero headline. When enabled, the flag value replaces the default headline."
+    },
+    {
+      "name": "seasonal_theme",
+      "domain": "marketing",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing",
+        "experimental"
+      ],
+      "prerequisites": [],
+      "description": "Seasonal colour theme. Presentational only."
+    },
+    {
+      "name": "customer_accounts",
+      "domain": "customer-experience",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "critical-infrastructure",
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Foundational customer profile and account capability used across payments, security, marketing and discovery."
+    },
+    {
+      "name": "customer_engagement_platform",
+      "domain": "customer-experience",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Foundational loyalty, notification and engagement capability."
+    },
+    {
+      "name": "loyalty_rewards",
+      "domain": "customer-experience",
+      "role": "dependent",
+      "implementation": "storefront-live",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "customer_engagement_platform"
+      ],
+      "description": "Shows mock reward points earned at checkout and records them with the order. Requires the engagement platform and customer profiles."
+    },
+    {
+      "name": "premium_support",
+      "domain": "customer-experience",
+      "role": "dependent",
+      "implementation": "storefront-live",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "customer_engagement_platform"
+      ],
+      "description": "Shows the premium support panel with a priority (mock) support form. Intentionally switched off in Development."
+    },
+    {
+      "name": "customer_wallet",
+      "domain": "customer-experience",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing",
+        "experimental"
+      ],
+      "prerequisites": [
+        "payment_v2"
+      ],
+      "description": "Stored customer balance / store credit."
+    },
+    {
+      "name": "personalized_dashboard",
+      "domain": "customer-experience",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "customer_accounts"
+      ],
+      "description": "Personalised customer dashboard. Requires customer profiles (recommendation widgets are an optional enhancement - see manifest adjustments)."
+    },
+    {
+      "name": "vip_checkout",
+      "domain": "customer-experience",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing",
+        "experimental"
+      ],
+      "prerequisites": [
+        "new_checkout"
+      ],
+      "description": "Dedicated checkout lane for VIP customers."
+    },
+    {
+      "name": "reward_redemption",
+      "domain": "customer-experience",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "customer_engagement_platform"
+      ],
+      "description": "Redeem reward points for discounts."
+    },
+    {
+      "name": "customer_help_widget",
+      "domain": "customer-experience",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [],
+      "description": "Floating help widget. Presentational only."
+    },
+    {
+      "name": "customer_dashboard_redesign",
+      "domain": "customer-experience",
+      "role": "independent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing",
+        "experimental"
+      ],
+      "prerequisites": [],
+      "description": "Visual redesign of the customer dashboard."
+    },
+    {
+      "name": "search_v2",
+      "domain": "discovery",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Foundational product search capability."
+    },
+    {
+      "name": "recommendation_engine",
+      "domain": "discovery",
+      "role": "foundation",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "internal-capability"
+      ],
+      "prerequisites": [],
+      "description": "Foundational product recommendation capability."
+    },
+    {
+      "name": "smart_search",
+      "domain": "discovery",
+      "role": "dependent",
+      "implementation": "storefront-live",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "search_v2"
+      ],
+      "description": "Enhanced catalog search: matches category, description and tags, tolerates small typos and ranks results. When off, search matches name and brand substrings only."
+    },
+    {
+      "name": "recommendations_v2",
+      "domain": "discovery",
+      "role": "dependent",
+      "implementation": "storefront-live",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "recommendation_engine"
+      ],
+      "description": "Shows 'You may also like' and homepage recommended-product sections built from the demo catalog."
+    },
+    {
+      "name": "personalized_search",
+      "domain": "discovery",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing",
+        "experimental"
+      ],
+      "prerequisites": [
+        "search_v2"
+      ],
+      "description": "Search ranking personalised per customer."
+    },
+    {
+      "name": "stock_aware_recommendations",
+      "domain": "discovery",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing",
+        "experimental"
+      ],
+      "prerequisites": [
+        "recommendation_engine"
+      ],
+      "description": "Recommendations that skip out-of-stock products."
+    },
+    {
+      "name": "promoted_products",
+      "domain": "discovery",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing"
+      ],
+      "prerequisites": [
+        "promotion_engine"
+      ],
+      "description": "Sponsored / promoted placements in search and recommendations."
+    },
+    {
+      "name": "contextual_product_discovery",
+      "domain": "discovery",
+      "role": "dependent",
+      "implementation": "simulated-demo",
+      "extra_tags": [
+        "customer-facing",
+        "experimental"
+      ],
+      "prerequisites": [
+        "search_v2"
+      ],
+      "description": "Context-driven product discovery feeds."
+    },
+    {
+      "name": "product_card_redesign",
+      "domain": "discovery",
+      "role": "independent",
+      "implementation": "storefront-live",
+      "extra_tags": [
+        "customer-facing",
+        "experimental"
+      ],
+      "prerequisites": [],
+      "description": "Alternative product card layout with brand, rating and a quick add-to-cart button."
+    },
+    {
+      "name": "category_navigation_v2",
+      "domain": "discovery",
+      "role": "independent",
+      "implementation": "storefront-live",
+      "extra_tags": [
+        "customer-facing",
+        "experimental"
+      ],
+      "prerequisites": [],
+      "description": "Alternative category navigation on the Shop page: category tiles with product counts instead of chips."
+    }
   ]
 }

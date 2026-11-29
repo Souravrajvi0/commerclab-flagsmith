@@ -5,42 +5,40 @@
       "total_features": 80,
       "connected_features": 64,
       "unconnected_features": 16,
-      "relationships": 120,
+      "relationships": 60,
       "foundations": 16,
       "dependents": 48,
       "independents": 16,
       "prerequisite_distribution": {
-        "1": 12,
-        "2": 12,
-        "3": 12,
-        "4": 12
+        "1": 36,
+        "2": 12
       },
       "top5_depended_on": [
         {
-          "feature": "customer_accounts",
-          "dependents": 17
+          "feature": "new_checkout",
+          "dependents": 8
         },
         {
           "feature": "payment_v2",
-          "dependents": 13
+          "dependents": 7
         },
         {
           "feature": "inventory_v2",
-          "dependents": 10
+          "dependents": 6
         },
         {
-          "feature": "new_checkout",
-          "dependents": 9
+          "feature": "promotion_engine",
+          "dependents": 6
         },
         {
-          "feature": "customer_engagement_platform",
-          "dependents": 8
+          "feature": "shipping_v2",
+          "dependents": 6
         }
       ],
       "configured_enabled": 68,
       "configured_disabled": 12,
-      "effectively_enabled": 59,
-      "blocked": 9,
+      "effectively_enabled": 61,
+      "blocked": 7,
       "blocked_features": [
         "backorder_management",
         "express_shipping",
@@ -48,9 +46,7 @@
         "multi_warehouse_stock",
         "order_tracking",
         "same_day_delivery",
-        "scheduled_delivery",
-        "smart_shipping_quotes",
-        "stock_aware_checkout"
+        "scheduled_delivery"
       ],
       "unknown": 0
     },
@@ -83,7 +79,6 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "customer_accounts",
           "payment_v2"
         ],
         "unsatisfied": []
@@ -93,9 +88,7 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "customer_accounts",
-          "payment_v2",
-          "security_engine"
+          "payment_v2"
         ],
         "unsatisfied": []
       },
@@ -104,10 +97,7 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "customer_accounts",
-          "payment_v2",
-          "refund_infrastructure",
-          "security_engine"
+          "refund_infrastructure"
         ],
         "unsatisfied": []
       },
@@ -125,10 +115,7 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "authentication_v2",
-          "customer_accounts",
-          "payment_v2",
-          "security_engine"
+          "payment_v2"
         ],
         "unsatisfied": []
       },
@@ -184,10 +171,7 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "cart_engine_v2",
-          "customer_accounts",
-          "new_checkout",
-          "payment_v2"
+          "new_checkout"
         ],
         "unsatisfied": []
       },
@@ -196,8 +180,7 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "new_checkout",
-          "shipping_v2"
+          "new_checkout"
         ],
         "unsatisfied": []
       },
@@ -206,9 +189,7 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "cart_engine_v2",
-          "new_checkout",
-          "shipping_v2"
+          "new_checkout"
         ],
         "unsatisfied": []
       },
@@ -217,8 +198,6 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "cart_engine_v2",
-          "customer_engagement_platform",
           "new_checkout"
         ],
         "unsatisfied": []
@@ -288,12 +267,10 @@
         "status": "blocked",
         "prerequisites": [
           "inventory_v2",
-          "logistics_integration",
-          "warehouse_management"
+          "logistics_integration"
         ],
         "unsatisfied": [
-          "logistics_integration",
-          "warehouse_management"
+          "logistics_integration"
         ]
       },
       "backorder_management": {
@@ -301,7 +278,6 @@
         "effective": false,
         "status": "blocked",
         "prerequisites": [
-          "customer_engagement_platform",
           "inventory_v2",
           "warehouse_management"
         ],
@@ -311,17 +287,13 @@
       },
       "stock_aware_checkout": {
         "configured": true,
-        "effective": false,
-        "status": "blocked",
+        "effective": true,
+        "status": "enabled",
         "prerequisites": [
-          "cart_engine_v2",
           "inventory_v2",
-          "new_checkout",
-          "warehouse_management"
+          "new_checkout"
         ],
-        "unsatisfied": [
-          "warehouse_management"
-        ]
+        "unsatisfied": []
       },
       "inventory_badges": {
         "configured": true,
@@ -368,14 +340,11 @@
         "effective": false,
         "status": "blocked",
         "prerequisites": [
-          "inventory_v2",
           "logistics_integration",
-          "shipping_v2",
-          "warehouse_management"
+          "shipping_v2"
         ],
         "unsatisfied": [
-          "logistics_integration",
-          "warehouse_management"
+          "logistics_integration"
         ]
       },
       "delivery_estimates": {
@@ -405,26 +374,20 @@
         "status": "blocked",
         "prerequisites": [
           "logistics_integration",
-          "shipping_v2",
-          "warehouse_management"
-        ],
-        "unsatisfied": [
-          "logistics_integration",
-          "warehouse_management"
-        ]
-      },
-      "smart_shipping_quotes": {
-        "configured": true,
-        "effective": false,
-        "status": "blocked",
-        "prerequisites": [
-          "cart_engine_v2",
-          "logistics_integration",
           "shipping_v2"
         ],
         "unsatisfied": [
           "logistics_integration"
         ]
+      },
+      "smart_shipping_quotes": {
+        "configured": true,
+        "effective": true,
+        "status": "enabled",
+        "prerequisites": [
+          "shipping_v2"
+        ],
+        "unsatisfied": []
       },
       "shipping_banner": {
         "configured": true,
@@ -459,7 +422,6 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "payment_v2",
           "security_engine"
         ],
         "unsatisfied": []
@@ -478,9 +440,6 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "authentication_v2",
-          "new_checkout",
-          "payment_v2",
           "security_engine"
         ],
         "unsatisfied": []
@@ -490,8 +449,7 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "authentication_v2",
-          "customer_accounts"
+          "authentication_v2"
         ],
         "unsatisfied": []
       },
@@ -500,8 +458,6 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "authentication_v2",
-          "customer_accounts",
           "security_engine"
         ],
         "unsatisfied": []
@@ -511,9 +467,6 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "authentication_v2",
-          "customer_accounts",
-          "payment_v2",
           "security_engine"
         ],
         "unsatisfied": []
@@ -571,7 +524,6 @@
         "status": "enabled",
         "prerequisites": [
           "campaign_management",
-          "inventory_v2",
           "promotion_engine"
         ],
         "unsatisfied": []
@@ -581,10 +533,7 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "campaign_management",
-          "customer_accounts",
-          "promotion_engine",
-          "recommendation_engine"
+          "promotion_engine"
         ],
         "unsatisfied": []
       },
@@ -593,10 +542,7 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "campaign_management",
-          "cart_engine_v2",
-          "customer_accounts",
-          "customer_engagement_platform"
+          "campaign_management"
         ],
         "unsatisfied": []
       },
@@ -642,7 +588,6 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "customer_accounts",
           "customer_engagement_platform"
         ],
         "unsatisfied": []
@@ -661,9 +606,7 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "customer_accounts",
-          "payment_v2",
-          "security_engine"
+          "payment_v2"
         ],
         "unsatisfied": []
       },
@@ -681,10 +624,7 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "customer_accounts",
-          "customer_engagement_platform",
-          "new_checkout",
-          "payment_v2"
+          "new_checkout"
         ],
         "unsatisfied": []
       },
@@ -693,9 +633,7 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "customer_accounts",
-          "customer_engagement_platform",
-          "promotion_engine"
+          "customer_engagement_platform"
         ],
         "unsatisfied": []
       },
@@ -750,8 +688,6 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "customer_accounts",
-          "recommendation_engine",
           "search_v2"
         ],
         "unsatisfied": []
@@ -761,7 +697,6 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "inventory_v2",
           "recommendation_engine"
         ],
         "unsatisfied": []
@@ -771,10 +706,7 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "campaign_management",
-          "promotion_engine",
-          "recommendation_engine",
-          "search_v2"
+          "promotion_engine"
         ],
         "unsatisfied": []
       },
@@ -783,9 +715,6 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "customer_accounts",
-          "inventory_v2",
-          "recommendation_engine",
           "search_v2"
         ],
         "unsatisfied": []
@@ -819,36 +748,35 @@
       "total_features": 80,
       "connected_features": 64,
       "unconnected_features": 16,
-      "relationships": 123,
+      "relationships": 63,
       "foundations": 16,
       "dependents": 48,
       "independents": 16,
       "prerequisite_distribution": {
-        "1": 11,
-        "2": 11,
-        "3": 14,
-        "4": 12
+        "1": 34,
+        "2": 13,
+        "3": 1
       },
       "top5_depended_on": [
         {
-          "feature": "customer_accounts",
-          "dependents": 17
+          "feature": "new_checkout",
+          "dependents": 8
         },
         {
           "feature": "payment_v2",
-          "dependents": 13
+          "dependents": 7
         },
         {
           "feature": "inventory_v2",
-          "dependents": 10
+          "dependents": 6
+        },
+        {
+          "feature": "promotion_engine",
+          "dependents": 6
         },
         {
           "feature": "security_engine",
-          "dependents": 10
-        },
-        {
-          "feature": "new_checkout",
-          "dependents": 9
+          "dependents": 6
         }
       ],
       "configured_enabled": 69,
@@ -890,7 +818,6 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "customer_accounts",
           "payment_v2",
           "security_engine"
         ],
@@ -901,9 +828,7 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "customer_accounts",
-          "payment_v2",
-          "security_engine"
+          "payment_v2"
         ],
         "unsatisfied": []
       },
@@ -912,10 +837,7 @@
         "effective": false,
         "status": "blocked",
         "prerequisites": [
-          "customer_accounts",
-          "payment_v2",
-          "refund_infrastructure",
-          "security_engine"
+          "refund_infrastructure"
         ],
         "unsatisfied": [
           "refund_infrastructure"
@@ -935,10 +857,7 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "authentication_v2",
-          "customer_accounts",
-          "payment_v2",
-          "security_engine"
+          "payment_v2"
         ],
         "unsatisfied": []
       },
@@ -995,10 +914,7 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "cart_engine_v2",
-          "customer_accounts",
-          "new_checkout",
-          "payment_v2"
+          "new_checkout"
         ],
         "unsatisfied": []
       },
@@ -1007,8 +923,7 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "new_checkout",
-          "shipping_v2"
+          "new_checkout"
         ],
         "unsatisfied": []
       },
@@ -1017,9 +932,7 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "cart_engine_v2",
-          "new_checkout",
-          "shipping_v2"
+          "new_checkout"
         ],
         "unsatisfied": []
       },
@@ -1028,8 +941,6 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "cart_engine_v2",
-          "customer_engagement_platform",
           "new_checkout"
         ],
         "unsatisfied": []
@@ -1097,8 +1008,7 @@
         "status": "enabled",
         "prerequisites": [
           "inventory_v2",
-          "logistics_integration",
-          "warehouse_management"
+          "logistics_integration"
         ],
         "unsatisfied": []
       },
@@ -1107,7 +1017,6 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "customer_engagement_platform",
           "inventory_v2",
           "warehouse_management"
         ],
@@ -1118,10 +1027,8 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "cart_engine_v2",
           "inventory_v2",
-          "new_checkout",
-          "warehouse_management"
+          "new_checkout"
         ],
         "unsatisfied": []
       },
@@ -1168,10 +1075,8 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "inventory_v2",
           "logistics_integration",
-          "shipping_v2",
-          "warehouse_management"
+          "shipping_v2"
         ],
         "unsatisfied": []
       },
@@ -1200,8 +1105,7 @@
         "status": "enabled",
         "prerequisites": [
           "logistics_integration",
-          "shipping_v2",
-          "warehouse_management"
+          "shipping_v2"
         ],
         "unsatisfied": []
       },
@@ -1210,8 +1114,6 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "cart_engine_v2",
-          "logistics_integration",
           "shipping_v2"
         ],
         "unsatisfied": []
@@ -1249,7 +1151,6 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "payment_v2",
           "security_engine"
         ],
         "unsatisfied": []
@@ -1268,9 +1169,6 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "authentication_v2",
-          "new_checkout",
-          "payment_v2",
           "security_engine"
         ],
         "unsatisfied": []
@@ -1280,8 +1178,7 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "authentication_v2",
-          "customer_accounts"
+          "authentication_v2"
         ],
         "unsatisfied": []
       },
@@ -1290,8 +1187,6 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "authentication_v2",
-          "customer_accounts",
           "security_engine"
         ],
         "unsatisfied": []
@@ -1301,9 +1196,6 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "authentication_v2",
-          "customer_accounts",
-          "payment_v2",
           "security_engine"
         ],
         "unsatisfied": []
@@ -1361,7 +1253,6 @@
         "status": "enabled",
         "prerequisites": [
           "campaign_management",
-          "inventory_v2",
           "promotion_engine"
         ],
         "unsatisfied": []
@@ -1371,10 +1262,7 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "campaign_management",
-          "customer_accounts",
-          "promotion_engine",
-          "recommendation_engine"
+          "promotion_engine"
         ],
         "unsatisfied": []
       },
@@ -1383,10 +1271,7 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "campaign_management",
-          "cart_engine_v2",
-          "customer_accounts",
-          "customer_engagement_platform"
+          "campaign_management"
         ],
         "unsatisfied": []
       },
@@ -1432,7 +1317,6 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "customer_accounts",
           "customer_engagement_platform"
         ],
         "unsatisfied": []
@@ -1451,9 +1335,7 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "customer_accounts",
-          "payment_v2",
-          "security_engine"
+          "payment_v2"
         ],
         "unsatisfied": []
       },
@@ -1471,10 +1353,7 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "customer_accounts",
-          "customer_engagement_platform",
-          "new_checkout",
-          "payment_v2"
+          "new_checkout"
         ],
         "unsatisfied": []
       },
@@ -1483,9 +1362,7 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "customer_accounts",
-          "customer_engagement_platform",
-          "promotion_engine"
+          "customer_engagement_platform"
         ],
         "unsatisfied": []
       },
@@ -1540,8 +1417,6 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "customer_accounts",
-          "recommendation_engine",
           "search_v2"
         ],
         "unsatisfied": []
@@ -1551,7 +1426,6 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "inventory_v2",
           "recommendation_engine"
         ],
         "unsatisfied": []
@@ -1561,10 +1435,7 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "campaign_management",
-          "promotion_engine",
-          "recommendation_engine",
-          "search_v2"
+          "promotion_engine"
         ],
         "unsatisfied": []
       },
@@ -1573,9 +1444,6 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "customer_accounts",
-          "inventory_v2",
-          "recommendation_engine",
           "search_v2"
         ],
         "unsatisfied": []
@@ -1625,36 +1493,36 @@
       "total_features": 80,
       "connected_features": 64,
       "unconnected_features": 16,
-      "relationships": 125,
+      "relationships": 65,
       "foundations": 16,
       "dependents": 48,
       "independents": 16,
       "prerequisite_distribution": {
-        "1": 10,
+        "1": 34,
         "2": 12,
-        "3": 13,
-        "4": 13
+        "3": 1,
+        "4": 1
       },
       "top5_depended_on": [
         {
-          "feature": "customer_accounts",
-          "dependents": 17
+          "feature": "new_checkout",
+          "dependents": 8
         },
         {
           "feature": "payment_v2",
-          "dependents": 13
+          "dependents": 7
         },
         {
           "feature": "security_engine",
-          "dependents": 11
+          "dependents": 7
         },
         {
           "feature": "inventory_v2",
-          "dependents": 10
+          "dependents": 6
         },
         {
-          "feature": "new_checkout",
-          "dependents": 9
+          "feature": "promotion_engine",
+          "dependents": 6
         }
       ],
       "configured_enabled": 42,
@@ -1698,7 +1566,6 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "customer_accounts",
           "payment_v2"
         ],
         "unsatisfied": []
@@ -1708,9 +1575,7 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "customer_accounts",
-          "payment_v2",
-          "security_engine"
+          "payment_v2"
         ],
         "unsatisfied": []
       },
@@ -1719,10 +1584,7 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "customer_accounts",
-          "payment_v2",
-          "refund_infrastructure",
-          "security_engine"
+          "refund_infrastructure"
         ],
         "unsatisfied": []
       },
@@ -1740,10 +1602,7 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "authentication_v2",
-          "customer_accounts",
-          "payment_v2",
-          "security_engine"
+          "payment_v2"
         ],
         "unsatisfied": []
       },
@@ -1801,10 +1660,7 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "cart_engine_v2",
-          "customer_accounts",
-          "new_checkout",
-          "payment_v2"
+          "new_checkout"
         ],
         "unsatisfied": []
       },
@@ -1813,8 +1669,7 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "new_checkout",
-          "shipping_v2"
+          "new_checkout"
         ],
         "unsatisfied": []
       },
@@ -1823,9 +1678,7 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "cart_engine_v2",
-          "new_checkout",
-          "shipping_v2"
+          "new_checkout"
         ],
         "unsatisfied": []
       },
@@ -1834,13 +1687,9 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "cart_engine_v2",
-          "customer_engagement_platform",
           "new_checkout"
         ],
-        "unsatisfied": [
-          "customer_engagement_platform"
-        ]
+        "unsatisfied": []
       },
       "checkout_button_redesign": {
         "configured": false,
@@ -1907,8 +1756,7 @@
         "status": "disabled",
         "prerequisites": [
           "inventory_v2",
-          "logistics_integration",
-          "warehouse_management"
+          "logistics_integration"
         ],
         "unsatisfied": []
       },
@@ -1917,23 +1765,18 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "customer_engagement_platform",
           "inventory_v2",
           "warehouse_management"
         ],
-        "unsatisfied": [
-          "customer_engagement_platform"
-        ]
+        "unsatisfied": []
       },
       "stock_aware_checkout": {
         "configured": false,
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "cart_engine_v2",
           "inventory_v2",
-          "new_checkout",
-          "warehouse_management"
+          "new_checkout"
         ],
         "unsatisfied": []
       },
@@ -1980,10 +1823,8 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "inventory_v2",
           "logistics_integration",
-          "shipping_v2",
-          "warehouse_management"
+          "shipping_v2"
         ],
         "unsatisfied": []
       },
@@ -2012,8 +1853,7 @@
         "status": "disabled",
         "prerequisites": [
           "logistics_integration",
-          "shipping_v2",
-          "warehouse_management"
+          "shipping_v2"
         ],
         "unsatisfied": []
       },
@@ -2022,8 +1862,6 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "cart_engine_v2",
-          "logistics_integration",
           "shipping_v2"
         ],
         "unsatisfied": []
@@ -2061,7 +1899,6 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "payment_v2",
           "security_engine"
         ],
         "unsatisfied": []
@@ -2080,9 +1917,6 @@
         "effective": true,
         "status": "enabled",
         "prerequisites": [
-          "authentication_v2",
-          "new_checkout",
-          "payment_v2",
           "security_engine"
         ],
         "unsatisfied": []
@@ -2092,8 +1926,7 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "authentication_v2",
-          "customer_accounts"
+          "authentication_v2"
         ],
         "unsatisfied": []
       },
@@ -2102,8 +1935,6 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "authentication_v2",
-          "customer_accounts",
           "security_engine"
         ],
         "unsatisfied": []
@@ -2113,9 +1944,6 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "authentication_v2",
-          "customer_accounts",
-          "payment_v2",
           "security_engine"
         ],
         "unsatisfied": []
@@ -2175,7 +2003,6 @@
         "status": "disabled",
         "prerequisites": [
           "campaign_management",
-          "inventory_v2",
           "promotion_engine"
         ],
         "unsatisfied": [
@@ -2187,29 +2014,19 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "campaign_management",
-          "customer_accounts",
-          "promotion_engine",
-          "recommendation_engine"
+          "promotion_engine"
         ],
-        "unsatisfied": [
-          "campaign_management",
-          "recommendation_engine"
-        ]
+        "unsatisfied": []
       },
       "cart_abandonment_campaigns": {
         "configured": false,
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "campaign_management",
-          "cart_engine_v2",
-          "customer_accounts",
-          "customer_engagement_platform"
+          "campaign_management"
         ],
         "unsatisfied": [
-          "campaign_management",
-          "customer_engagement_platform"
+          "campaign_management"
         ]
       },
       "dynamic_checkout_discounts": {
@@ -2254,7 +2071,6 @@
         "effective": false,
         "status": "blocked",
         "prerequisites": [
-          "customer_accounts",
           "customer_engagement_platform"
         ],
         "unsatisfied": [
@@ -2277,9 +2093,7 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "customer_accounts",
-          "payment_v2",
-          "security_engine"
+          "payment_v2"
         ],
         "unsatisfied": []
       },
@@ -2297,23 +2111,16 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "customer_accounts",
-          "customer_engagement_platform",
-          "new_checkout",
-          "payment_v2"
+          "new_checkout"
         ],
-        "unsatisfied": [
-          "customer_engagement_platform"
-        ]
+        "unsatisfied": []
       },
       "reward_redemption": {
         "configured": false,
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "customer_accounts",
-          "customer_engagement_platform",
-          "promotion_engine"
+          "customer_engagement_platform"
         ],
         "unsatisfied": [
           "customer_engagement_platform"
@@ -2372,20 +2179,15 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "customer_accounts",
-          "recommendation_engine",
           "search_v2"
         ],
-        "unsatisfied": [
-          "recommendation_engine"
-        ]
+        "unsatisfied": []
       },
       "stock_aware_recommendations": {
         "configured": false,
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "inventory_v2",
           "recommendation_engine"
         ],
         "unsatisfied": [
@@ -2397,29 +2199,18 @@
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "campaign_management",
-          "promotion_engine",
-          "recommendation_engine",
-          "search_v2"
+          "promotion_engine"
         ],
-        "unsatisfied": [
-          "campaign_management",
-          "recommendation_engine"
-        ]
+        "unsatisfied": []
       },
       "contextual_product_discovery": {
         "configured": false,
         "effective": false,
         "status": "disabled",
         "prerequisites": [
-          "customer_accounts",
-          "inventory_v2",
-          "recommendation_engine",
           "search_v2"
         ],
-        "unsatisfied": [
-          "recommendation_engine"
-        ]
+        "unsatisfied": []
       },
       "product_card_redesign": {
         "configured": false,

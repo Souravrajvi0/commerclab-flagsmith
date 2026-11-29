@@ -6,15 +6,9 @@
     "newly_blocked": [
       "customer_wallet",
       "express_checkout",
-      "fraud_detection",
-      "high_value_order_verification",
-      "instant_refunds",
       "one_click_payment",
-      "one_click_purchase",
       "payment_retry",
       "saved_payment_methods",
-      "secure_checkout",
-      "vip_checkout",
       "wallet_payments"
     ],
     "newly_enabled": [],
@@ -30,30 +24,13 @@
     "newly_blocked": [],
     "newly_enabled": [
       "express_shipping",
+      "multi_warehouse_stock",
       "order_tracking",
-      "smart_shipping_quotes"
+      "same_day_delivery",
+      "scheduled_delivery"
     ],
     "already_disabled_dependents": [],
-    "still_blocked_dependents": [
-      {
-        "feature": "multi_warehouse_stock",
-        "unsatisfied_after": [
-          "warehouse_management"
-        ]
-      },
-      {
-        "feature": "same_day_delivery",
-        "unsatisfied_after": [
-          "warehouse_management"
-        ]
-      },
-      {
-        "feature": "scheduled_delivery",
-        "unsatisfied_after": [
-          "warehouse_management"
-        ]
-      }
-    ]
+    "still_blocked_dependents": []
   },
   "scenario_2_logistics_and_warehouse_on": {
     "changes": {
@@ -68,17 +45,13 @@
       "multi_warehouse_stock",
       "order_tracking",
       "same_day_delivery",
-      "scheduled_delivery",
-      "smart_shipping_quotes",
-      "stock_aware_checkout"
+      "scheduled_delivery"
     ],
     "already_disabled_dependents": [],
     "still_blocked_dependents": []
   },
   "scenario_4_same_day_delivery_prerequisites": [
-    "inventory_v2",
     "logistics_integration",
-    "shipping_v2",
-    "warehouse_management"
+    "shipping_v2"
   ]
 }

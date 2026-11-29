@@ -1,7 +1,7 @@
 {
   "environment": "development",
   "name": "Development",
-  "purpose": "Primary Flag Atlas demonstration environment. All 120 baseline relationships. Logistics and warehouse foundations are OFF to produce realistic dependency-blocked inventory and shipping features; four dependents are manually OFF to contrast manual disablement with dependency blocking.",
+  "purpose": "Primary Flag Atlas demonstration environment. 60 baseline native prerequisite relationships (slim topology). Logistics and warehouse foundations are OFF to produce realistic dependency-blocked inventory and shipping features; four dependents are manually OFF to contrast manual disablement with dependency blocking.",
   "default_enabled": true,
   "disabled": [
     "warehouse_management",

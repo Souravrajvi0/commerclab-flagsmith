@@ -2,17 +2,17 @@
 
 ## Development
 
-Primary Flag Atlas demonstration environment. All 120 baseline relationships. Logistics and warehouse foundations are OFF to produce realistic dependency-blocked inventory and shipping features; four dependents are manually OFF to contrast manual disablement with dependency blocking.
+Primary Flag Atlas demonstration environment. 79 baseline native prerequisite relationships (slim topology). Logistics and warehouse foundations are OFF to produce realistic dependency-blocked inventory and shipping features; four dependents are manually OFF to contrast manual disablement with dependency blocking.
 
 - total features: **80**
 - connected features: **64**
-- relationships: **120**
+- relationships: **60**
 - configured enabled: **68**
 - configured disabled: **12**
-- effectively enabled: **59**
-- blocked: **9**
-- prerequisite distribution: {1: 12, 2: 12, 3: 12, 4: 12}
-- top 5 depended-on: customer_accounts (17), payment_v2 (13), inventory_v2 (10), new_checkout (9), customer_engagement_platform (8)
+- effectively enabled: **61**
+- blocked: **7**
+- prerequisite distribution: {1: 36, 2: 12}
+- top 5 depended-on: new_checkout (8), payment_v2 (7), inventory_v2 (6), promotion_engine (6), shipping_v2 (6)
 
 | Feature | Configured | Effective | Status | Unsatisfied prerequisites |
 |---|---|---|---|---|
@@ -41,19 +41,19 @@ Primary Flag Atlas demonstration environment. All 120 baseline relationships. Lo
 | `real_time_stock` | on | on | enabled |  |
 | `inventory_reservation` | on | off | blocked | warehouse_management |
 | `low_stock_alerts` | on | on | enabled |  |
-| `multi_warehouse_stock` | on | off | blocked | logistics_integration, warehouse_management |
+| `multi_warehouse_stock` | on | off | blocked | logistics_integration |
 | `backorder_management` | on | off | blocked | warehouse_management |
-| `stock_aware_checkout` | on | off | blocked | warehouse_management |
+| `stock_aware_checkout` | on | on | enabled |  |
 | `inventory_badges` | on | on | enabled |  |
 | `stock_display_redesign` | off | off | disabled |  |
 | `shipping_v2` | on | on | enabled |  |
 | `logistics_integration` | off | off | disabled |  |
 | `order_tracking` | on | off | blocked | logistics_integration |
-| `same_day_delivery` | on | off | blocked | logistics_integration, warehouse_management |
+| `same_day_delivery` | on | off | blocked | logistics_integration |
 | `delivery_estimates` | on | on | enabled |  |
 | `express_shipping` | on | off | blocked | logistics_integration |
-| `scheduled_delivery` | on | off | blocked | logistics_integration, warehouse_management |
-| `smart_shipping_quotes` | on | off | blocked | logistics_integration |
+| `scheduled_delivery` | on | off | blocked | logistics_integration |
+| `smart_shipping_quotes` | on | on | enabled |  |
 | `shipping_banner` | on | on | enabled |  |
 | `delivery_help_center` | on | on | enabled |  |
 | `authentication_v2` | on | on | enabled |  |
@@ -103,13 +103,13 @@ Upcoming release. Warehouse and logistics foundations are ON (outage fixed), ref
 
 - total features: **80**
 - connected features: **64**
-- relationships: **123**
+- relationships: **63**
 - configured enabled: **69**
 - configured disabled: **11**
 - effectively enabled: **68**
 - blocked: **1**
-- prerequisite distribution: {1: 11, 2: 11, 3: 14, 4: 12}
-- top 5 depended-on: customer_accounts (17), payment_v2 (13), inventory_v2 (10), security_engine (10), new_checkout (9)
+- prerequisite distribution: {1: 34, 2: 13, 3: 1}
+- top 5 depended-on: new_checkout (8), payment_v2 (7), inventory_v2 (6), promotion_engine (6), security_engine (6)
 
 Prerequisite differences from the baseline:
 
@@ -206,13 +206,13 @@ Conservative release configuration for demonstration only (not a real production
 
 - total features: **80**
 - connected features: **64**
-- relationships: **125**
+- relationships: **65**
 - configured enabled: **42**
 - configured disabled: **38**
 - effectively enabled: **39**
 - blocked: **3**
-- prerequisite distribution: {1: 10, 2: 12, 3: 13, 4: 13}
-- top 5 depended-on: customer_accounts (17), payment_v2 (13), security_engine (11), inventory_v2 (10), new_checkout (9)
+- prerequisite distribution: {1: 34, 2: 12, 3: 1, 4: 1}
+- top 5 depended-on: new_checkout (8), payment_v2 (7), security_engine (7), inventory_v2 (6), promotion_engine (6)
 
 Prerequisite differences from the baseline:
 
@@ -241,7 +241,7 @@ Prerequisite differences from the baseline:
 | `one_click_purchase` | off | off | disabled |  |
 | `checkout_address_validation` | on | on | enabled |  |
 | `checkout_order_summary` | on | on | enabled |  |
-| `checkout_recovery` | off | off | disabled | customer_engagement_platform |
+| `checkout_recovery` | off | off | disabled |  |
 | `checkout_button_redesign` | off | off | disabled |  |
 | `checkout_progress_indicator` | on | on | enabled |  |
 | `inventory_v2` | on | on | enabled |  |
@@ -250,7 +250,7 @@ Prerequisite differences from the baseline:
 | `inventory_reservation` | on | on | enabled |  |
 | `low_stock_alerts` | on | off | blocked | customer_engagement_platform |
 | `multi_warehouse_stock` | off | off | disabled |  |
-| `backorder_management` | off | off | disabled | customer_engagement_platform |
+| `backorder_management` | off | off | disabled |  |
 | `stock_aware_checkout` | off | off | disabled |  |
 | `inventory_badges` | off | off | disabled |  |
 | `stock_display_redesign` | off | off | disabled |  |
@@ -279,8 +279,8 @@ Prerequisite differences from the baseline:
 | `discount_engine` | on | on | enabled |  |
 | `coupon_codes` | on | on | enabled |  |
 | `flash_sales` | off | off | disabled | campaign_management |
-| `personalized_offers` | off | off | disabled | campaign_management, recommendation_engine |
-| `cart_abandonment_campaigns` | off | off | disabled | campaign_management, customer_engagement_platform |
+| `personalized_offers` | off | off | disabled |  |
+| `cart_abandonment_campaigns` | off | off | disabled | campaign_management |
 | `dynamic_checkout_discounts` | off | off | disabled |  |
 | `homepage_headline` | on | on | enabled |  |
 | `seasonal_theme` | off | off | disabled |  |
@@ -290,7 +290,7 @@ Prerequisite differences from the baseline:
 | `premium_support` | off | off | disabled | customer_engagement_platform |
 | `customer_wallet` | off | off | disabled |  |
 | `personalized_dashboard` | off | off | disabled |  |
-| `vip_checkout` | off | off | disabled | customer_engagement_platform |
+| `vip_checkout` | off | off | disabled |  |
 | `reward_redemption` | off | off | disabled | customer_engagement_platform |
 | `customer_help_widget` | on | on | enabled |  |
 | `customer_dashboard_redesign` | off | off | disabled |  |
@@ -298,9 +298,9 @@ Prerequisite differences from the baseline:
 | `recommendation_engine` | off | off | disabled |  |
 | `smart_search` | on | on | enabled |  |
 | `recommendations_v2` | on | off | blocked | recommendation_engine |
-| `personalized_search` | off | off | disabled | recommendation_engine |
+| `personalized_search` | off | off | disabled |  |
 | `stock_aware_recommendations` | off | off | disabled | recommendation_engine |
-| `promoted_products` | off | off | disabled | campaign_management, recommendation_engine |
-| `contextual_product_discovery` | off | off | disabled | recommendation_engine |
+| `promoted_products` | off | off | disabled |  |
+| `contextual_product_discovery` | off | off | disabled |  |
 | `product_card_redesign` | off | off | disabled |  |
 | `category_navigation_v2` | off | off | disabled |  |
